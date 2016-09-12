@@ -1,0 +1,1317 @@
+
+___
+
+#sheet#N.xml
+
+This is the detailed persistent OMR data for sheet #N.
+
+####Example
+(this abstract is shortened at `system` level)
+
+    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    <sheet last-persistent-id="4295" number="1">
+        <picture width="2549" height="3299">
+            <tables>
+                <entry>
+                    <key>BINARY</key>
+                    <value path="BINARY.xml"/>
+                </entry>
+            </tables>
+        </picture>
+        <scale>
+            <line min="2" main="3" max="4"/>
+            <interline min="18" main="19" max="19"/>
+            <beam main-thickness="10" mean-distance="14.1" sigma-distance="0.3"/>
+            <stem main-thickness="2" max-thickness="4"/>
+        </scale>
+        <skew slope="0.0"/>
+        <page id="1" movement-start="true" measure-count="12" delta-measure-id="11">
+            <logical-part id="1" staff-count="1" name="Voice"/>
+            <logical-part id="2" staff-count="2" name="Piano"/>
+            <system id="1" indented="true">
+            ...
+            </system>
+            <system id="2">
+            ...
+            </system>
+            <system id="3">
+            ...
+            </system>
+        </page>
+        <glyph-index>
+            ...
+        </glyph-index>
+    </sheet>
+
+Elements:
+
+##<a name="sheet"></a>sheet
+This is the global wrapping element for a [Sheet class].
+
+children:
+[picture](#picture)
+[scale](#scale)
+[skew](#skew)
+[page](#page) 
+[glyph-index](#glyph-index) 
+
+###sheet.`number`
+Sheet number within containing book. This is a duplication of information, since this number already
+appears in the folder name and the file name, but this is meant for clarity.
+
+###sheet.`last-persistent-id`
+IDs of instances of `Glyph` and `Inter` (sub-)classes share the same scope within their containing 
+sheet.
+This attribute provides the last ID used so far in this sheet scope, so the next registered instance
+of either `Glyph` or `Inter`, if any in the following step, will be assigned the next ID value.
+
+##<a name="picture"></a>[sheet](#sheet)/picture
+Information about the sheet image and its various tables available in a [Picture class] instance.
+
+children:
+[tables](#tables)
+
+###picture.`width`
+Picture width, in pixels
+
+###picture.`height`
+Picture height, in pixels
+
+##<a name="tables"></a>[sheet](#sheet)/[picture](#picture)/tables
+Map of available tables.
+
+children:
+[entry](#entry)
+
+##<a name="entry"></a>[sheet](#sheet)/[picture](#picture)/[tables](#tables)/entry
+One entry per table
+
+children: [key](#key) [value](#value)
+
+##<a name="key"></a>[sheet](#sheet)/[picture](#picture)/[tables](#tables)/[entry](#entry)/key
+Entry key (`BINARY` or `HEAD_SPOTS`)
+
+##<a name="value"></a>[sheet](#sheet)/[picture](#picture)/[tables](#tables)/[entry](#entry)/value
+Entry value
+
+###value.`path`
+Path to the corresponding XML file within the sheet folder.
+
+<!-- scale -->
+
+##<a name="scale"></a>[sheet](#sheet)/scale
+All sheet scaling informations are gathered in an instance of [Scale class].
+
+children:
+[line](#line)
+[interline](#interline)
+[second-interline](#second-interline)
+[beam](#scale-beam)
+[stem](#scale-stem)
+
+##<a name="line"></a>[sheet](#sheet)/[scale](#scale)/line
+Staff line thickness, as a triplet of integer values in [LineScale class].
+###line.`min`
+Minimum value
+###line.`main`
+Most frequent value
+###line.`max`
+Maximum value
+
+##<a name="interline"></a>[sheet](#sheet)/[scale](#scale)/interline
+Most frequent staff interline, value measured from line center to line center.
+It is a triplet of integer values in [InterlineScale class].
+###interline.`min`
+Minimum value
+###interline.`main`
+Most frequent value
+###interline.`max`
+Maximum value
+
+##<a name="second-interline"></a>[sheet](#sheet)/[scale](#scale)/second-interline
+The sheet may exhibit a second population of staves (generally smaller than the most frequent ones,
+but sometimes larger). In such case this `second-interline` element is present.
+###second-interline.`min`
+Minimum value
+###second-interline.`main`
+Most frequent value
+###second-interline.`max`
+Maximum value
+
+##<a name="scale-beam"></a>[sheet](#sheet)/[scale](#scale)/beam
+Scaling of beams within the sheet, as a [BeamScale class] instance..
+###beam.`main-thickness`
+Most frequent integer value of (vertical) thickness of beams.
+###beam.`extra`
+This boolean is present if the SCALE step was not able to detect a histogram peak likely to
+correspond to beams. In that case, a `main-thickness` value is simply extrapolated from sheet
+`line` and `interline` values.
+###beam.`main-distance`
+Average, as a double, of vertical distance (center to center) between two successive beams in the 
+same group.
+###beam.`sigma-distance`
+Standard deviation, as a double, of vertical distance (center to center) between two successive 
+beams in the same group.
+
+##<a name="scale-stem"></a>[sheet](#sheet)/[scale](#scale)/stem
+Scaling of stems thickness within the sheet, as a [StemScale class] instance.
+###stem.`mean-thickness`
+Most frequent integer value of (horizontal) thickness of stems.
+###stem.`max-thickness`
+Maximum integer value of (horizontal) thickness of stems.
+
+##<a name="skew"></a>[sheet](#sheet)/skew
+Global rotation of the sheet, as a [Skew] instance.
+
+###skew.`slope`
+Average value (as a double) of observed tangent of rotation angle. 
+Value is positive for clockwise rotation angle.
+
+<!-- page -->
+
+##<a name="page"></a>[sheet](#sheet)/page
+A [Page class] instance is a sequence of systems in the sheet that belong to the same movement.
+
+Generally there is exactly one page per sheet.
+But an invalid sheet will contain no page at all.
+And a sheet with a movement start in the middle of the sheet will contain two pages.
+
+children:
+[logical-part](#logical-part)
+[system](#system)
+
+###page.`id`
+Rank of this page in the containing sheet
+###page.`movement-start`
+This boolean indicates if the first system in the page is a movement start (system is left indented).
+###page.`measure-count`
+Number of measures in this page
+###page.`measure-delta-id`
+Increase of measure ID in this page (sometimes smaller than `measure-count`)
+
+##<a name="logical-part"></a>[sheet](#sheet)/[page](#page)/logical-part
+Describes a [LogicalPart class] detected in this page (and implemented by `part` elements in page systems)
+###logical-part.`id`
+Rank of the logical part in page
+###logical-part.`staff-count`
+Number of staves in this logical part
+###logical-part.`name`
+Name assigned to this logical part
+
+<!-- system -->
+
+##<a name="system"></a>[sheet](#sheet)/[page](#page)/system
+Describes a system in page as an instance of [SystemInfo class].
+
+children:
+[stack](#stack)
+[part](#part)
+[free-glyphs](#free-glyphs)
+[sig](#sig)
+
+###system.`id`
+Rank of this system in containing `sheet` (rather than in containing `page`).
+
+###system.`indented`
+This boolean indicates if the system is left indented (indicating a movement start and thus
+leading to a new page).
+By definition, this can only happen in the very first system in the page.
+
+<!-- stack -->
+
+##<a name="stack"></a>[sheet](#sheet)/[page](#page)/[system](#system)/stack
+As a `measure` is strictly speaking vertically limited by its enclosing `part`, a `measure stack`
+implemented by [MeasureStack class] is a vertical stack of aligned measures in a `system`, going from 
+system top staff to system bottom staff.
+
+Vertical alignments within a stack (thus across parts) are typically used by RHYTHMS step.
+
+children:
+[slot](#slot)
+
+###stack.`id`
+Integer part of measure (stack) ID within the containing `page`.
+
+Value can be 0 for a pickup measure.
+
+First and second halves of a repeat measure can share the same integer value (`n` for first half and
+`Xn` for the second half).
+
+###stack.`left`
+Minimum left abscissa, across all stack staves
+
+###stack.`right`
+Maximum right abscissa, across all stack staves
+
+###stack.`special`
+This attribute indicates a special measure (`PICKUP`, `FIRST_HALF`, `SECOND_HALF` or `CAUTIONARY`)
+
+###stack.`expected`
+Theoretical rational value of measure stack duration, based on time signature
+
+###stack.`duration`
+Actual rational value of measure stack duration, based on measure content
+
+###stack.`repeat`
+A repeat attribute is present when the measure (stack) contains a repeat sign
+(value can be `LEFT` or `RIGHT` or both).
+
+##<a name="slot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[stack](#stack)/slot
+Definition of a time [Slot class] in the measure stack.
+###slot.`id`
+Rank of time slot within containing stack
+###slot.`x-offset`
+Integer abscissa offset within measure
+###slot.`time-offset`
+Rational value of time offset since measure start
+
+<!-- part -->
+
+##<a name="part"></a>[sheet](#sheet)/[page](#page)/[system](#system)/part
+A physical [Part class] (sequence of staves, related to a single instrument) in a system.
+
+children:
+[staff](#staff)
+[left-barline](#part-left-barline)
+[measure](#measure)
+
+###part.`id`
+Initially, this `id` is set as the rank of this part within the containing system.
+Later, when logical parts are defined during PAGE step, it is set as the `id` of the corresponding
+logical part.
+###part.`name`
+Optional attribute, fed with part name OCR'ed on left side of the part.
+###part.`dummy`
+This optional boolean indicates that the physical `part` is just a placeholder, to be filled 
+on-the-fly with dummy measures (each with just a whole rest) when score is exported to MusicXML
+format.
+
+<!-- staff -->
+
+##<a name="staff"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/staff
+A [Staff class] instance (with imposed number of 5 lines today), and all its related material.
+
+children:
+[line](#line)
+[header](#header)
+[bar](#bar)
+[head](#head)
+[rest](#staff-rest)
+
+###staff.`id`
+Staff ID as its rank within the containing `sheet`.
+###staff.`left`
+Integer abscissa value for staff left side (middle of starting barline or beginning of lines).
+###staff.`right`
+Integer abscissa value for staff right side (middle of ending barline or end of lines).
+###staff.`short`
+Boolean value to indicate that this staff does not fill the whole sheet width, because of systems
+arranged side-by-side.
+###staff.`small`
+Boolean value to indicate that this staff has a smaller height that others.
+This happens when two populations of staff heights have been detected by the SCALE step.
+
+##<a name="line"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/line
+Element `line` represents a [StaffLine class] instance.
+
+children:
+[point](#point)
+
+###line.`thickness`
+Average thickness (as a double) of the staff line.
+###line.`glyph`
+ID of the underlying glyph.
+
+##<a name="point"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[line](#line)/point
+Each defining point, as an instance of [Point2D class], for the staff line.
+(perhaps we could reduce the number of defining points when staff line is really straight?)
+###point.`x`
+Point abscissa (as a double)
+###point.`y`
+Point ordinate (as a double)
+
+<!-- header -->
+
+##<a name="header"></a></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/header
+This element describes the staff header ([StaffHeader class]), generally composed of the horizontal 
+sequence of a clef, perhaps followed by a key signature, perhaps followed by a time signature.
+
+children:
+[clef](#clef)
+[key](#key-sig)
+[time-whole](#header-time-whole)
+[time-pair](#header-time-pair)
+
+###header.`start`
+Integer abscissa at beginning of header area
+###header.`stop`
+Integer abscissa at end of header area
+
+##<a name="header"></a></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/clef
+This element represents a Clef ([ClefInter class]) candidate.
+###clef.`kind`
+`TREBLE`, `BASS`, `ALTO`, `TENOR` or `PERCUSSION`
+###clef.`pitch`
+Vertical pitch position on the staff.
+In a 5-line staff, 0 is mid line, -4 top line, +4 bottom line
+###clef.`shape`
+Shape of the clef: `G_CLEF`, `G_CLEF_8VA`, `G_CLEF_8VB`, `C_CLEF`, `F_CLEF`, `F_CLEF_8VA`, 
+`F_CLEF_8VB` or `PERCUSSION_CLEF`
+###clef.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
+Usual attributes: ID of underlying glyph, grade and contextual grade computed for this inter, 
+related staff and ID assigned to this inter.
+
+##<a name="key-sig"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/key
+Optional element to describe a key signature ([KeyInter class]).
+
+children:
+[key-alter](#header-key-alter)
+
+###key.`fifths`
+A non-zero integer value, from -7 for 7 flats to 7 for 7 sharps.
+###key.`grade`
+Grade computed for the key signature.
+###key.`ctx-grade`
+Contextual grade computed for the key signature.
+###key.`staff`
+Related staff.
+###key.`id`
+ID assigned to this inter.
+
+##<a name="header-key-alter"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/[key](#key-sig)/key-alter
+An alteration sign ([KeyAlterInter class]), either a flat or a sharp (natural sign is not yet handled 
+in a key signature)
+###key-alter.`pitch`
+Vertical pitch position on the staff.
+###key-alter.`shape`
+`FLAT` or `SHARP`
+###key-alter.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
+Usual attributes: ID of underlying glyph, grade and contextual grade computed for this inter, 
+related staff, ID assigned to this inter.
+
+##<a name="header-time-whole"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/time-whole
+Element for a whole time signature ([TimeWholeInter class])
+###time-whole.`time-rational`
+Time rational value, such as *3/4* or *6/8*
+###time-whole.`shape`
+Standard shape `COMMON_TIME` or `CUT_TIME`.
+Or one of predefined time combos: `TIME_FOUR_FOUR`, `TIME_TWO_TWO`, `TIME_TWO_FOUR`, 
+`TIME_THREE_FOUR`, `TIME_FIVE_FOUR`, `TIME_THREE_EIGHT` or `TIME_SIX_EIGHT`.
+###time-whole.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
+Usual attributes: ID of underlying glyph, grade and contextual grade computed for this inter, 
+related staff, ID assigned to this inter.
+
+##<a name="header-time-pair"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/time-pair
+Element for a time signature defined as a pair ([TimePairInter class]) of numbers: numerator and denominator.
+
+children:
+[number](#time-pair-number)
+
+###time-pair.`time-rational`
+Time rational value, such as *3/4* or *6/8*
+###time-pair.`grade`
+Grade computed for this inter.
+###time-pair.`ctx-grade`
+Contextual grade computed for this inter.
+###time-pair.`staff`
+Related staff.
+###time-pair.`id`
+ID assigned to this inter.
+
+##<a name="time-pair-number"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/[time-pair](#header-time-pair)/number
+One element for each number ([TimeNumberInter class]) in pair
+###number.`side`
+`TOP` for numerator, `BOTTOM` for denominator.
+###number.`value`
+Integer value of the number sign.
+###number.`shape`
+`TIME_ONE`, `TIME_TWO`, `TIME_THREE`, `TIME_FOUR`, `TIME_FIVE`, `TIME_SIX`, `TIME_SEVEN`, 
+`TIME_EIGHT`, `TIME_NINE`, `TIME_TWELVE` or `TIME_SIXTEEN`
+###number.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
+Usual attributes: ID of underlying glyph, grade and contextual grade computed for this inter, 
+related staff, ID assigned to this inter.
+
+<!-- bar -->
+
+##<a name="bar"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/bar
+This element represents the physical barline portion ([BarlineInter class]) between top line and bottom 
+line of a staff.
+
+children:
+[median](#median)
+
+###bar.`staff-end`
+Optional attribute to indicate whether this barline is a staff end.
+Value is either `LEFT` or `RIGHT`.
+###bar.`width`
+Measured value (as a double) of barline width
+###bar.`shape`
+`THIN_BARLINE` or `THICK_BARLINE`
+###bar.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
+Usual attributes: ID of underlying glyph, grade and contextual grade computed for this inter, 
+related staff, ID assigned to this inter.
+
+##<a name="median"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[bar](#bar)/median
+Definition of median segment ([Line2D class]) of the barline
+
+children:
+[p1](#p1)
+[p2](#p2)
+
+##<a name="p1"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[bar](#bar)/[median](#median)/p1
+Top middle point ([Point2D class])
+###p1.`x`
+Abscissa (double)
+###p1.`y`
+Ordinate (double)
+
+##<a name="p2"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[bar](#bar)/[median](#median)/p2
+Bottom middle point ([Point2D class])
+###p2.`x`
+Abscissa (double)
+###p2.`y`
+Ordinate (double)
+
+<!-- ledgers -->
+
+##<a name="ledgers"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/ledgers
+This optional element defines all ledgers for the staff, organized according to their vertical 
+position with respect to the staff.
+
+children:
+[ledgers-entry](#ledgers-entry)
+
+##<a name="ledgers-entry"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[ledgers](#ledgers)/ledgers-entry
+One entry per vertical position, ordered by increasing index value
+
+children:
+[ledger](#ledger)
+
+###ledgers-entry.`index`
+Relative position: -1, -2, -3, etc above the staff and 1, 2, 3, etc below the staff
+
+##<a name="ledger"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[ledgers](#ledgers)/[ledgers-entry](#ledgers-entry)/ledger
+One element per ledger ([LedgerInter]), ordered horizontally, for the same index (position) value
+###ledger.`shape`
+`LEDGER`
+###ledger.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
+Usual attributes: ID of underlying glyph, grade and contextual grade computed for this inter, 
+related staff, ID assigned to this inter.
+
+<!-- head -->
+
+##<a name="head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/head
+An instance of [HeadInter class] found in staff.
+
+children:[pivot](#pivot)
+
+###head.`frozen`
+Indicates that this inter cannot be called into question anymore
+###head.`anchor`
+Kind of anchor used for template, one of:
+
+    CENTER            (area center)
+    MIDDLE_LEFT       (X at symbol left abscissa, Y at middle)
+    TOP_LEFT_STEM     (X at symbol left stem, Y at high stem ordinate)
+    LEFT_STEM         (X at symbol left stem, Y at middle)
+    BOTTOM_LEFT_STEM  (X at symbol left stem, Y at low stem ordinate)
+    TOP_RIGHT_STEM    (X at symbol right stem, Y at high stem ordinate)
+    RIGHT_STEM        (X at symbol right stem, Y at middle)
+    BOTTOM_RIGHT_STEM (X at symbol right stem, Y at low stem ordinate)
+
+###head.`pitch`
+Vertical pitch position on the staff.
+In a 5-line staff, 0 is mid line, -4 top line, +4 bottom line
+###head.`shape`
+One of:
+
+    NOTEHEAD_BLACK
+    NOTEHEAD_VOID
+    WHOLE_NOTE
+    NOTEHEAD_BLACK_SMALL
+    NOTEHEAD_VOID_SMALL
+    WHOLE_NOTE_SMALL
+    BREVE (not yet implemented)
+###head.`frozen`
+Indicates that this inter cannot be called into question anymore
+###head.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
+Usual attributes: ID of underlying glyph, grade and contextual grade computed for this inter, 
+related staff, ID assigned to this inter.
+
+##<a name="pivot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[head](#head)/pivot
+Pivot point ([Point class]) chosen for template.
+###pivot.`x`
+Integer abscissa of pivot
+###pivot.`y`
+Integer ordinate of pivot
+
+<!-- rest -->
+
+##<a name="staff-rest"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/rest
+Defines a rest sign ([RestInter class]).
+###rest.`frozen`
+Indicates that this inter cannot be called into question anymore
+###rest.`pitch`
+Vertical pitch position on the staff.
+###rest.`shape`
+One of:
+
+    LONG_REST
+    BREVE_REST
+    WHOLE_REST
+    HALF_REST
+    QUARTER_REST
+    EIGHTH_REST
+    ONE_16TH_REST
+    ONE_32ND_REST
+    ONE_64TH_REST
+    ONE_128TH_REST
+
+###rest.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
+Usual attributes: ID of underlying glyph, grade and contextual grade computed for this inter, 
+related staff, ID assigned to this inter.
+
+
+##<a name="part-left-barline"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/left-barline
+Optional element to define the logical barline, if any, on left side of the part.
+A part logical barline ([PartBarline class]) is a vertical sequence of one or several staff logical 
+barlines, one for each staff within this part.
+
+##<a name="staff-barline"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[left-barline](#part-left-barline)/staff-barline
+A staff logical barline ([StaffBarline class]) is a horizontal sequence of one or several (staff) 
+physical barlines ([BarlineInter class]).
+This element value is the sequence of related physical `BarlineInter` instances IDs.
+
+For example a double barline will give a logical barline composed of two physical barlines.
+
+A physical back-to-back barline configuration (typical a thin-thick-thin sequence) will lead to
+two logical barlines (first for thin-thick, and second for thick-thin). In that case, the physical 
+thick `BarlineInter` instance in the middle is shared by the two logical barlines.
+
+<!-- measure -->
+
+##<a name="measure"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/measure
+This element represents the content of an instance of [Measure class], delimited vertically by first
+and last staves of the containing part and horizontally by left and right barlines (usually).
+
+children:
+[left-barline](#measure-left-barline)
+[mid-barline](#measure-mid-barline)
+[right-barline](#measure-right-barline)
+[beam-group](#beam-group)
+[head-chord](#measure-head-chord)
+[small-chord](#measure-small-chord)
+[rest-chord](#measure-rest-chord)
+[voice](#voice)
+
+###measure.`id`
+This information duplicates the ID defined at measure stack level.
+
+##<a name="measure-left-barline"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/left-barline
+This ([PartBarline class]) element exists only in the rare case when the measure has a dedicated 
+logical barline on the left side (which is neither the part left-barline if any, nor the 
+right-barline of the preceding measure).
+
+Same as [part/left-barline](#part-left-barline)
+
+##<a name="measure-mid-barline"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/mid-barline
+This element defines a logical barline in the middle of the measure.
+
+Same as [part/left-barline](#part-left-barline)
+
+##<a name="measure-right-barline"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/right-barline
+This element defines the logical barline on the right side of the measure, which is the case for
+a vast majority of measures.
+
+Same as [part/left-barline](#part-left-barline)
+
+##<a name="beam-group"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/beam-group
+List of groups of beams in this measure.
+A "group" of beams ([BeamGroup class]) is a set of beams inter-connected via stems.
+
+###beam-group.`id`
+Rank of this beam group within containing measure.
+
+###beam-group.`multi-staff`
+This boolean indicates that the beam group spans several staves.
+
+##<a name="beams"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[beam-group](#beam-group)/beams
+This element lists the references of the beams (subclasses of [AbstractBeamInter class]) contained
+in the group.
+
+##<a name="measure-head-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/head-chord
+This instance of [HeadChordInter class] defines a chord of one or several head(s).
+###head-chord.`frozen`
+Indicates that this inter cannot be called into question anymore
+###head-chord.`grade`
+Grade computed for this inter
+###head-chord.`id`
+ID assigned to this inter
+
+##<a name="head-chord-notes"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[head-chord](#head-chord)/notes
+List of references of heads in the chord.
+
+##<a name="head-chord-stem"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[head-chord](#head-chord)/stem
+Reference of chord stem, if any.
+
+##<a name="head-chord-beams"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[head-chord](#head-chord)/beams
+List of references of beams this chord is linked to.
+
+##<a name="measure-small-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/small-chord
+This instance of [SmallChordInter class] defines a chord of one or several cue heads.
+###small-chord.`frozen`
+Indicates that this inter cannot be called into question anymore
+###small-chord.`grade`
+Grade computed for this inter
+###small-chord.`id`
+ID assigned to this inter
+
+##<a name="small-chord-notes"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[small-chord](#small-chord)/notes
+List of references of cue heads in the chord.
+
+##<a name="small-chord-stem"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[small-chord](#small-chord)/stem
+Reference of chord stem, if any.
+
+##<a name="small-chord-beams"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[small-chord](#small-chord)/beams
+List of references of small beams this chord is linked to.
+
+##<a name="measure-rest-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/rest-chord
+This instance of [RestChordInter class] defines a chord of just one rest (to be consistent with other chords).
+###rest-chord.`frozen`
+Indicates that this inter cannot be called into question anymore
+###rest-chord.`grade`
+Grade computed for this inter
+###rest-chord.`id`
+ID assigned to this inter
+
+##<a name="rest-chord-notes"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[head-chord](#head-chord)/notes
+Reference of the chord rest.
+
+<!-- voice -->
+
+##<a name="voice"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/voice
+Defines a voice ([Voice class]) in the containing measure.
+
+###voice.`id`
+Integer ID, unique within the containing measure. May be modified when voices are re-aligned with 
+preceding and following measures.
+
+##<a name="whole-rest-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[voice](#voice)/whole-rest-chord
+If a voice is assigned to a whole/multi rest, then this rest chord ([RestChordInter class])
+is referenced by the voice, and the slots table is left empty.
+
+##<a name="slots"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[voice](#voice)/slots
+Map that provides chord information for each time slot.
+##<a name="slots-entry"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[voice](#voice)/[slots](#slots)/entry
+##<a name="slots-key"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[voice](#voice)/[slots](#slots)/[entry](#slots-entry)/key
+Slot ID within measure stack
+##<a name="slots-value"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[voice](#voice)/[slots](#slots)/[entry](#slots-entry)/value
+this instance of [SlotVoice class] defines which chord represents the voice in given slot, and how.
+###value.`chord`
+Reference of chord
+###value.`status`
+One of:
+
+    BEGIN    (chord begins at this slot)
+    CONTINUE (chord is still active at this slot)
+
+
+<!-- free-glyphs -->
+
+##<a name="free-glyphs"></a>[sheet](#sheet)/[page](#page)/[system](#system)/free-glyphs
+There is a sheet-based index of [Glyph class] instances that makes sure that two instances are not
+identical (made of the same set of pixels).
+That index registers each glyph instance (assigning it a unique ID within the containing sheet).
+
+To avoid having to store and manage too many glyphs, the glyph index only keeps a *weak* reference
+to any instance. 
+Using a weak reference means that the (weakly-)referenced instance will get discarded by the next 
+garbage collection if there is no other (strong) reference on it.
+
+A `Glyph` instance is generally referenced by one or several `Inter` instances, but some glyphs
+are not (yet? / anymore?) referenced by any inter.
+If for some reason we want to keep a few of these isolated glyphs alive for a while, we have to 
+explicitly reference them: this is the purpose of this `free-glyphs` collection at system level.
+
+This element is just a list of references to some glyphs to keep, because they may be interesting
+for some processing of the containing system.
+
+<!-- sig -->
+
+##<a name="sig"></a>[sheet](#sheet)/[page](#page)/[system](#system)/sig
+This instance of [SIGraph class] describes the SIG graph (vertices and edges) of the system at hand.
+
+children:
+[inter-refs](#inter-refs)
+[inter-defs](#inter-defs)
+[relations](#relations)
+
+##<a name="inter-refs"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/inter-refs
+Many [Inter class] instances are already defined by containment in XML system hierarchy.
+For convenience, we keep here a list of references to these instances defined in some other element.
+
+##<a name="inter-defs"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/inter-defs
+Some [Inter class] instances are not explicitly contained (and thus defined) by an element in 
+system hierarchy.
+They are generally simply linked (via a relation) to another `Inter` instance, like a "repeat dot" 
+([RepeatDotInter class]) is linked to a close "barline" ([BarlineInter class]) for example.
+
+All these (not-contained) `Inter` instances are defined here in the XML document.
+So this `inter-defs` element is a wrapper for many instances of subclasses of [Inter class]:
+
+children:
+<!-- AlterInter -->[alter](#alter)
+<!-- AugmentationDotInter -->[augmentation-dot](#augmentation-dot)
+<!-- BarConnectorInter -->[bar-connector](#bar-connector)
+<!-- BeamHookInter -->[beam-hook](#beam-hook)
+<!-- BeamInter -->[beam](#beam)
+<!-- BlackHeadInter -->[black-head](#black-head)
+<!-- BraceInter -->[brace](#brace)
+<!-- BracketConnectorInter -->[bracket-connector](#bracket-connector)
+<!-- BracketInter -->[bracket](#bracket)
+<!-- ChordNameInter -->[chord-name](#chord-name)
+<!-- ClefInter -->[clef](#clef)
+<!-- CodaInter -->[coda](#coda)
+<!-- DynamicsInter -->[dynamics](#dynamics)
+<!-- EndingInter -->[ending](#ending)
+<!-- FermataDotInter -->[fermata-dot](#fermata-dot)
+<!-- FermataInter -->[fermata](#fermata)
+<!-- FingeringInter -->[fingering](#fingering)
+<!-- FlagInter -->[flag](#flag)
+<!-- FretInter -->[fret](#fret)
+<!-- HeadChordInter -->[head-chord](#head-chord)
+<!-- KeyAlterInter -->[key-alter](#key-alter)
+<!-- KeyInter -->[key](#key)
+<!-- LyricItemInter -->[lyric-item](#lyric-item)
+<!-- LyricLineInter -->[lyric-line](#lyric-line)
+<!-- PedalInter -->[pedal](#pedal)
+<!-- PluckingInter -->[plucking](#plucking)
+<!-- RepeatDotInter -->[repeat-dot](#repeat-dot)
+<!-- RestChordInter -->[rest-chord](#rest-chord)
+<!-- RestInter -->[rest](#rest)
+<!-- SegmentInter -->[segment](#segment)
+<!-- SegnoInter -->[segno](#segno)
+<!-- SentenceInter -->[sentence](#sentence)
+<!-- SlurInter -->[slur](#slur)
+<!-- SmallBeamInter -->[small-beam](#small-beam)
+<!-- SmallBlackHeadInter -->[small-black-head](#small-black-head)
+<!-- SmallChordInter -->[small-chord](#small-chord)
+<!-- SmallFlagInter -->[small-flag](#small-flag)
+<!-- SmallVoidHeadInter -->[small-void-head](#small-void-head)
+<!-- SmallWholeInter -->[small-whole](#small-whole)
+<!-- StaccatoInter -->[staccato](#staccato)
+<!-- StemInter -->[stem](#stem)
+<!-- TimeNumberInter -->[time-number](#time-number)
+<!-- TimePairInter -->[time-pair](#time-pair)
+<!-- TimeWholeInter -->[time-whole](#time-whole)
+<!-- TupletInter -->[tuplet](#tuplet)
+<!-- VoidHeadInter -->[void-head](#void-head)
+<!-- WedgeInter -->[wedge](#wedge)
+<!-- WholeInter -->[whole](#whole)
+<!-- WordInter -->[word](#word)
+
+##<a name="alter"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/alter
+[AlterInter class] defines an isolated alteration sign (as opposed to a key alter).
+
+###alter.`pitch`
+Vertical pitch position on the staff.
+###alter.`shape`
+One of:
+
+    FLAT
+    NATURAL
+    SHARP
+    DOUBLE_SHARP
+    DOUBLE_FLAT
+###alter.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
+Usual attributes: ID of underlying glyph, grade and contextual grade computed for this inter, 
+related staff and ID assigned to this inter.
+
+##<a name="augmentation-dot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/augmentation-dot
+[AugmentationDotInter class] defines a dot interpreted as an augmentation symbol linked (via an 
+instance of [AugmentationRelation class]) to each potentially augmented entity: note (head or rest)
+or other augmentation dot.
+
+##<a name="bar-connector"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/bar-connector
+[BarConnectorInter class] defines ...
+
+##<a name="beam-hook"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/beam-hook
+[BeamHookInter class] defines ...
+
+##<a name="beam"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/beam
+[BeamInter class] defines ...
+
+##<a name="black-head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/black-head
+[BlackHeadInter class] defines ...
+
+##<a name="brace"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/brace
+[BraceInter class] defines ...
+
+##<a name="bracket-connector"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/bracket-connector
+[BracketConnectorInter class] defines ...
+
+##<a name="bracket"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/bracket
+[BracketInter class] defines ...
+
+##<a name="chord-name"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/chord-name
+[ChordNameInter class] defines ...
+
+##<a name="clef"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/clef
+[ClefInter class] defines ...
+
+##<a name="coda"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/coda
+[CodaInter class] defines ...
+
+##<a name="dynamics"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/dynamics
+[DynamicsInter class] defines ...
+
+##<a name="ending"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/ending
+[EndingInter class] defines ...
+
+##<a name="fermata-dot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/fermata-dot
+[FermataDotInter class] defines ...
+
+##<a name="fermata"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/fermata
+[FermataInter class] defines ...
+
+##<a name="fingering"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/fingering
+[FingeringInter class] defines ...
+
+##<a name="flag"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/flag
+[FlagInter class] defines ...
+
+##<a name="fret"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/fret
+[FretInter class] defines ...
+
+##<a name="head-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/head-chord
+[HeadChordInter class] defines ...
+
+##<a name="key-alter"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/key-alter
+[KeyAlterInter class] defines ...
+
+##<a name="key"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/key
+[KeyInter class] defines ...
+
+##<a name="lyric-item"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/lyric-item
+[LyricItemInter class] defines ...
+
+##<a name="lyric-line"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/lyric-line
+[LyricLineInter class] defines ...
+
+##<a name="pedal"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/pedal
+[PedalInter class] defines ...
+
+##<a name="plucking"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/plucking
+[PluckingInter class] defines ...
+
+##<a name="repeat-dot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/repeat-dot
+[RepeatDotInter class] defines ...
+
+##<a name="rest-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/rest-chord
+[RestChordInter class] defines ...
+
+##<a name="rest"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/rest
+[RestInter class] defines ...
+
+##<a name="segment"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/segment
+[SegmentInter class] defines ...
+
+##<a name="segno"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/segno
+[SegnoInter class] defines ...
+
+##<a name="sentence"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/sentence
+[SentenceInter class] defines ...
+
+##<a name="slur"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/slur
+[SlurInter class] defines ...
+
+##<a name="small-beam"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-beam
+[SmallBeamInter class] defines ...
+
+##<a name="small-black-head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-black-head
+[SmallBlackHeadInter class] defines ...
+
+##<a name="small-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-chord
+[SmallChordInter class] defines ...
+
+##<a name="small-flag"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-flag
+[SmallFlagInter class] defines ...
+
+##<a name="small-void-head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-void-head
+[SmallVoidHeadInter class] defines ...
+
+##<a name="small-whole"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-whole
+[SmallWholeInter class] defines ...
+
+##<a name="staccato"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/staccato
+[StaccatoInter class] defines ...
+
+##<a name="stem"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/stem
+[StemInter class] defines ...
+
+##<a name="time-number"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/time-number
+[TimeNumberInter class] defines ...
+
+##<a name="time-pair"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/time-pair
+[TimePairInter class] defines ...
+
+##<a name="time-whole"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/time-whole
+[TimeWholeInter class] defines ...
+
+##<a name="tuplet"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/tuplet
+[TupletInter class] defines ...
+
+##<a name="void-head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/void-head
+[VoidHeadInter class] defines ...
+
+##<a name="wedge"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/wedge
+[WedgeInter class] defines ...
+
+##<a name="whole"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/whole
+[WholeInter class] defines ...
+
+##<a name="word"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/word
+[WordInter class] defines ...
+
+
+<!-- relations -->
+
+##<a name="relations"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/relations
+This is a wrapper for all relations in system SIG.
+
+##<a name="relation"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/relation
+Defines a (directed) edge in SIG graph.
+
+Any `relation` contains an instance of a subclass of [Relation class] which further defines the 
+type of relation.
+
+Support relations add quality information (via a `grade` attribute, which is implicit in the 
+definitions below).
+
+children: 
+[alter-head](#alter-head)
+[augmentation](#augmentation)
+[bar-connection](#bar-connection)
+[bar-group](#bar-group)
+[beam-head](#beam-head)
+[beam-stem](#beam-stem)
+[chord-dynamics](#chord-dynamics)
+[chord-name](#chord-name-rel)
+[chord-pedal](#chord-pedal)
+[chord-sentence](#chord-sentence)
+[chord-staccato](#chord-staccato)
+[chord-syllable](#chord-syllable)
+[chord-tuplet](#chord-tuplet)
+[chord-wedge](#chord-wedge)
+[clef-key](#clef-key)
+[coda-bar](#coda-bar)
+[dot-fermata](#dot-fermata)
+[double-dot](#double-dot)
+[ending-bar](#ending-bar)
+[ending-sentence](#ending-sentence)
+[exclusion](#exclusion)
+[fermata-bar](#fermata-bar)
+[fermata-chord](#fermata-chord)
+[fermata-note](#fermata-note)
+[flag-stem](#flag-stem)
+[head-stem](#head-stem)
+[key-alters](#key-alters)
+[no-exclusion](#no-exclusion)
+[repeat-dot-bar](#repeat-dot-bar)
+[repeat-dot-pair](#repeat-dot-pair)
+[segno-bar](#segno-bar)
+[slur-head](#slur-head)
+[stem-alignment](#stem-alignment)
+[time-top-bottom](#time-top-bottom)
+
+###relation.`source`
+Reference of source `Inter` instance.
+###relation.`target`
+Reference of target `Inter` instance.
+
+##<a name="alter-head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/alter-head
+Support [AlterHeadRelation class] between an accidental alteration (sharp, flat, natural, 
+double-sharp, double-flat) and a note head.
+
+##<a name="augmentation"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/augmentation
+Support [AugmentationRelation class] between an augmentation dot and the related note (head or rest)
+instance
+
+##<a name="bar-connection"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/bar-connection
+Support [BarConnectionRelation class] between the source barline (in top staff) and the target 
+barline (in bottom staff) that indicates a connection (via a concrete connector).
+Support relation between an augmentation dot and the related note (head or rest).
+
+##<a name="bar-group"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/bar-group
+Link [BarGroupRelation class] between two consecutive barlines in a bar group.
+
+##<a name="beam-head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/beam-head
+Support [BeamHeadRelation class] between beams and heads of similar sizes: standard beams with 
+standard heads and small beams with small heads.
+
+##<a name="beam-stem"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/beam-stem
+Support [BeamStemRelation class] based on connection between a `beam` inter and a `stem` inter.
+###beam-stem.`beam-portion`
+Tells whether the stem is on `LEFT`, `CENTER` or `RIGHT` portion of the beam.
+##<a name="beam-extension-point"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/[beam-stem](#beam-stem)/extension-point
+Defines the beam point ([Point2D class]) with maximum extension along the logical stem.
+###extension-point.`x`
+Abscissa (as a double) of extension point
+###extension-point.`y`
+Ordinate (as a double) of extension point
+
+##<a name="chord-dynamics"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/chord-dynamics
+Support [ChordDynamicsRelation class] between a chord and a dynamics element.
+
+##<a name="chord-name-rel"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/chord-name
+Support [ChordNameRelation class] between a chord and a chord name (such as "Am").
+
+##<a name="chord-pedal"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/chord-pedal
+Support [ChordPedalRelation class] between a chord and a pedal item (either start or stop).
+
+##<a name="chord-sentence"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/chord-sentence
+Support [ChordSentenceRelation class] between a chord and a sentence (direction, chord name).
+
+##<a name="chord-staccato"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/chord-staccato
+Support [ChordStaccatoRelation class] between a head-based chord and a staccato dot.
+
+##<a name="chord-syllable"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/chord-syllable
+Support [ChordSyllableRelation class] between a chord and a lyric item (syllable).
+
+##<a name="chord-tuplet"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/chord-tuplet
+Support [ChordTupletRelation class] between a chord and a tuplet sign.
+
+##<a name="chord-wedge"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/chord-wedge
+Support [ChordWedgeRelation class] between a chord and a wedge (crescendo or diminuendo).
+###chord-wedge.`side`
+Tells which side of the wedge is considered: `LEFT` or `RIGHT`.
+
+##<a name="clef-key"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/clef-key
+In a staff header, a `Clef` followed by a compatible `Key` signature support each other via an
+instance of [ClefKeyRelation class].
+
+##<a name="coda-bar"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/coda-bar
+Support [CodaBarRelation class] between a coda and a barline.
+
+##<a name="dot-fermata"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/dot-fermata
+Support [DotFermataRelation class] between a dot in the middle of a fermata half-circle and the 
+fermata symbol (perhaps just the half-circle).
+
+##<a name="double-dot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/double-dot
+Support [DoubleDotRelation class] between a second augmentation dot and a first augmentation dot 
+(case of double dot augmentation).
+
+##<a name="ending-bar"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/ending-bar
+Support [EndingBarRelation class] between an ending side and a barline.
+
+##<a name="ending-sentence"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/ending-sentence
+Support [EndingSentenceRelation class] between an ending and its related text (such as "1." or "1,2").
+
+##<a name="exclusion"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/exclusion
+Negative relation that indicates [Exclusion class] between two possible interpretations.
+###exclusion.`cause`
+One of:
+
+    OVERLAP      (physical overlap)
+    INCOMPATIBLE (some logical incompatibility)
+
+##<a name="fermata-bar"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/fermata-bar
+Support [FermataBarRelation class] between a fermata and a barline.
+
+##<a name="fermata-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/fermata-chord
+Support [FermataChordRelation class] between a fermata and a chord.
+
+##<a name="fermata-note"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/fermata-note
+Support [FermataNoteRelation class] between a fermata and a chord note member.
+
+##<a name="flag-stem"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/flag-stem
+Support [FlagStemRelation class] based on connection between a `flag` inter and a `stem` inter.
+
+##<a name="flag-extension-point"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/[flag-stem](#flag-stem)/extension-point
+Defines the flag point ([Point2D class]) with maximum extension along the logical stem.
+Used to dynamically tell the kind of connection ([StemPortion class]):
+`STEM_TOP`, `STEM_MIDDLE` or `STEM_BOTTOM`.
+
+###extension-point.`x`
+Abscissa (as a double) of extension point
+###extension-point.`y`
+Ordinate (as a double) of extension point
+
+##<a name="head-stem"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/head-stem
+Support [HeadStemRelation class] based on connection between a note `head` inter and a `stem` inter.
+###head-stem.`head-side`
+Tells whether the stem is on `LEFT` or `RIGHT` side of the head.
+##<a name="head-extension-point"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/[head-stem](#head-stem)/extension-point
+Defines not the connection point but the point ([Point2D class]) with maximum extension along the 
+logical stem (this allows to determine the precise stem portion of the connection).
+###extension-point.`x`
+Abscissa (as a double) of extension point
+###extension-point.`y`
+Ordinate (as a double) of extension point
+
+##<a name="key-alters"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/key-alters
+All alter signs within a `Key` signature support each other via [KeyAltersRelation class].
+
+##<a name="no-exclusion"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/no-exclusion
+Dummy support [NoExclusion class] to indicate that the source and target interpretations do not 
+exclude one another.
+
+##<a name="repeat-dot-bar"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/repeat-dot-bar
+Support [RepeatDotBarRelation class] between a repeat dot and the related bar line.
+
+##<a name="repeat-dot-pair"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/repeat-dot-pair
+Support [RepeatDotPairRelation class] between two repeat dots in a vertical pair.
+
+##<a name="segno-bar"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/segno-bar
+Support [SegnoBarRelation class] between a segno and a barline.
+
+##<a name="slur-head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/slur-head
+Support [SlurHeadRelation class] between a slur and one of the two embraced note heads.
+###slur-head.`side`
+Tells which side of the slur is considered: `LEFT` or `RIGHT`.
+
+##<a name="stem-alignment"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/stem-alignment
+Support [StemAlignmentRelation class] telling that two stems are strongly aligned with each other 
+(because they both derive from a larger root stem) and that they share the same time slot.
+
+##<a name="time-top-bottom"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/time-top-bottom
+Support [TimeTopBottomRelation class] between a top number and a bottom number in a time signature.
+
+
+<!-- glyph-index -->
+
+##<a name="glyph-index"></a>[sheet](#sheet)/glyph-index
+
+___
+
+<!-- External references to javadoc items within Java classes -->
+
+[Point class]:            [JDK/java/awt/Point.html]
+[Point2D class]:          [JDK/java/awt/geom/Point2D.html]
+[Line2D class]:           [JDK/java/awt/geom/Line2D.html]
+
+<!-- External references to javadoc items within Audiveris classes-->
+
+[Glyph class]:                  [TBD/omr/glyph/Glyph.html]
+[Sheet class]:                  [TBD/omr/sheet/Sheet.html]
+[StaffLine class]:              [TBD/omr/sheet/StaffLine.html]
+[Part class]:                   [TBD/omr/sheet/Part.html]
+[PartBarline class]:            [TBD/omr/sheet/PartBarline.html]
+[StaffBarline class]:           [TBD/omr/sheet/StaffBarline.html]
+[Picture class]:                [TBD/omr/sheet/Picture.html]
+[Staff class]:                  [TBD/omr/sheet/Staff.html]
+[Scale class]:                  [TBD/omr/sheet/Scale.html]
+[LineScale class]:              [TBD/omr/sheet/Scale#LineScale.html]
+[InterlineScale class]:         [TBD/omr/sheet/Scale#InterlineScale.html]
+[BeamScale class]:              [TBD/omr/sheet/Scale#BeamScale.html]
+[StemScale class]:              [TBD/omr/sheet/Scale#StemScale.html]
+[SystemInfo class]:             [TBD/omr/sheet/SystemInfo.html]
+[BeamGroup class]:              [TBD/omr/sheet/beam/BeamGroup.html]
+[StaffHeader class]:            [TBD/omr/sheet/header/StaffHeader.html]
+[Measure class]:                [TBD/omr/sheet/rhythm/Measure.html]
+[MeasureStack class]:           [TBD/omr/sheet/rhythm/MeasureStack.html]
+[Slot class]:                   [TBD/omr/sheet/rhythm/Slot.html]
+[Voice class]:                  [TBD/omr/sheet/rhythm/Voice.html]
+[SlotVoice class]:              [TBD/omr/sheet/rhythm/Voice#SlotVoice.html]
+
+[Page class]:                   [TBD/omr/score/Page.html]
+[LogicalPart class]:            [TBD/omr/score/LogicalPart.html]
+
+[SIGraph class]:                [TBD/omr/sig/SIGraph.html]
+[Inter class]:                  [TBD/omr/sig/inter/Inter.html]
+
+[AbstractBeamInter class]:      [TBD/omr/sig/inter/AbstractBeamInter.html]
+[AlterInter class]:             [TBD/omr/sig/inter/AlterInter.html]
+[AugmentationDotInter class]:   [TBD/omr/sig/inter/AugmentationDotInter.html]
+[BarConnectorInter class]:      [TBD/omr/sig/inter/BarConnectorInter.html]
+[BarlineInter class]:           [TBD/omr/sig/inter/BarlineInter.html]
+[BeamHookInter class]:          [TBD/omr/sig/inter/BeamHookInter.html]
+[BeamInter class]:              [TBD/omr/sig/inter/BeamInter.html]
+[BlackHeadInter class]:         [TBD/omr/sig/inter/BlackHeadInter.html]
+[BraceInter class]:             [TBD/omr/sig/inter/BraceInter.html]
+[BracketConnectorInter class]:  [TBD/omr/sig/inter/BracketConnectorInter.html]
+[BracketInter class]:           [TBD/omr/sig/inter/BracketInter.html]
+[ChordNameInter class]:         [TBD/omr/sig/inter/ChordNameInter.html]
+[ClefInter class]:              [TBD/omr/sig/inter/ClefInter.html]
+[CodaInter class]:              [TBD/omr/sig/inter/CodaInter.html]
+[DynamicsInter class]:          [TBD/omr/sig/inter/DynamicsInter.html]
+[EndingInter class]:            [TBD/omr/sig/inter/EndingInter.html]
+[FermataDotInter class]:        [TBD/omr/sig/inter/FermataDotInter.html]
+[FermataInter class]:           [TBD/omr/sig/inter/FermataInter.html]
+[FingeringInter class]:         [TBD/omr/sig/inter/FingeringInter.html]
+[FlagInter class]:              [TBD/omr/sig/inter/FlagInter.html]
+[FretInter class]:              [TBD/omr/sig/inter/FretInter.html]
+[HeadChordInter class]:         [TBD/omr/sig/inter/HeadChordInter.html]
+[HeadInter class]:              [TBD/omr/sig/inter/HeadInter.html]
+[KeyAlterInter class]:          [TBD/omr/sig/inter/KeyAlterInter.html]
+[KeyInter class]:               [TBD/omr/sig/inter/KeyInter.html]
+[LyricItemInter class]:         [TBD/omr/sig/inter/LyricItemInter.html]
+[LyricLineInter class]:         [TBD/omr/sig/inter/LyricLineInter.html]
+[PedalInter class]:             [TBD/omr/sig/inter/PedalInter.html]
+[PluckingInter class]:          [TBD/omr/sig/inter/PluckingInter.html]
+[RepeatDotInter class]:         [TBD/omr/sig/inter/RepeatDotInter.html]
+[RestChordInter class]:         [TBD/omr/sig/inter/RestChordInter.html]
+[RestInter class]:              [TBD/omr/sig/inter/RestInter.html]
+[SegmentInter class]:           [TBD/omr/sig/inter/SegmentInter.html]
+[SegnoInter class]:             [TBD/omr/sig/inter/SegnoInter.html]
+[SentenceInter class]:          [TBD/omr/sig/inter/SentenceInter.html]
+[SlurInter class]:              [TBD/omr/sig/inter/SlurInter.html]
+[SmallBeamInter class]:         [TBD/omr/sig/inter/SmallBeamInter.html]
+[SmallBlackHeadInter class]:    [TBD/omr/sig/inter/SmallBlackHeadInter.html]
+[SmallChordInter class]:        [TBD/omr/sig/inter/SmallChordInter.html]
+[SmallFlagInter class]:         [TBD/omr/sig/inter/SmallFlagInter.html]
+[SmallVoidHeadInter class]:     [TBD/omr/sig/inter/SmallVoidHeadInter.html]
+[SmallWholeInter class]:        [TBD/omr/sig/inter/SmallWholeInter.html]
+[StaccatoInter class]:          [TBD/omr/sig/inter/StaccatoInter.html]
+[StemInter class]:              [TBD/omr/sig/inter/StemInter.html]
+[TimeNumberInter class]:        [TBD/omr/sig/inter/TimeNumberInter.html]
+[TimePairInter class]:          [TBD/omr/sig/inter/TimePairInter.html]
+[TimeWholeInter class]:         [TBD/omr/sig/inter/TimeWholeInter.html]
+[TupletInter class]:            [TBD/omr/sig/inter/TupletInter.html]
+[VoidHeadInter class]:          [TBD/omr/sig/inter/VoidHeadInter.html]
+[WedgeInter class]:             [TBD/omr/sig/inter/WedgeInter.html]
+[WholeInter class]:             [TBD/omr/sig/inter/WholeInter.html]
+[WordInter class]:              [TBD/omr/sig/inter/WordInter.html]
+
+
+[AlterHeadRelation class]:      [TBD/omr/sig/relation/AlterHeadRelation.html]
+[AugmentationRelation class]:   [TBD/omr/sig/relation/AugmentationRelation.html]
+[BarConnectionRelation class]:  [TBD/omr/sig/relation/BarConnectionRelation.html]
+[BarGroupRelation class]:       [TBD/omr/sig/relation/BarGroupRelation.html]
+[BasicExclusion class]:         [TBD/omr/sig/relation/BasicExclusion.html]
+[BeamHeadRelation class]:       [TBD/omr/sig/relation/BeamHeadRelation.html]
+[BeamPortion class]:            [TBD/omr/sig/relation/BeamPortion.html]
+[BeamStemRelation class]:       [TBD/omr/sig/relation/BeamStemRelation.html]
+[ChordDynamicsRelation class]:  [TBD/omr/sig/relation/ChordDynamicsRelation.html]
+[ChordNameRelation class]:      [TBD/omr/sig/relation/ChordNameRelation.html]
+[ChordPedalRelation class]:     [TBD/omr/sig/relation/ChordPedalRelation.html]
+[ChordSentenceRelation class]:  [TBD/omr/sig/relation/ChordSentenceRelation.html]
+[ChordStaccatoRelation class]:  [TBD/omr/sig/relation/ChordStaccatoRelation.html]
+[ChordSyllableRelation class]:  [TBD/omr/sig/relation/ChordSyllableRelation.html]
+[ChordTupletRelation class]:    [TBD/omr/sig/relation/ChordTupletRelation.html]
+[ChordWedgeRelation class]:     [TBD/omr/sig/relation/ChordWedgeRelation.html]
+[ClefKeyRelation class]:        [TBD/omr/sig/relation/ClefKeyRelation.html]
+[CodaBarRelation class]:        [TBD/omr/sig/relation/CodaBarRelation.html]
+[CrossExclusion class]:         [TBD/omr/sig/relation/CrossExclusion.html]
+[DotFermataRelation class]:     [TBD/omr/sig/relation/DotFermataRelation.html]
+[DoubleDotRelation class]:      [TBD/omr/sig/relation/DoubleDotRelation.html]
+[EndingBarRelation class]:      [TBD/omr/sig/relation/EndingBarRelation.html]
+[EndingSentenceRelation class]: [TBD/omr/sig/relation/EndingSentenceRelation.html]
+[Exclusion class]:              [TBD/omr/sig/relation/Exclusion.html]
+[FermataBarRelation class]:     [TBD/omr/sig/relation/FermataBarRelation.html]
+[FermataChordRelation class]:   [TBD/omr/sig/relation/FermataChordRelation.html]
+[FermataNoteRelation class]:    [TBD/omr/sig/relation/FermataNoteRelation.html]
+[FlagStemRelation class]:       [TBD/omr/sig/relation/FlagStemRelation.html]
+[HeadStemRelation class]:       [TBD/omr/sig/relation/HeadStemRelation.html]
+[KeyAltersRelation class]:      [TBD/omr/sig/relation/KeyAltersRelation.html]
+[NoExclusion class]:            [TBD/omr/sig/relation/NoExclusion.html]
+[Relation class]:               [TBD/omr/sig/relation/Relation.html]
+[RepeatDotBarRelation class]:   [TBD/omr/sig/relation/RepeatDotBarRelation.html]
+[RepeatDotPairRelation class]:  [TBD/omr/sig/relation/RepeatDotPairRelation.html]
+[SegnoBarRelation class]:       [TBD/omr/sig/relation/SegnoBarRelation.html]
+[SlurHeadRelation class]:       [TBD/omr/sig/relation/SlurHeadRelation.html]
+[StemAlignmentRelation class]:  [TBD/omr/sig/relation/StemAlignmentRelation.html]
+[StemPortion class]:            [TBD/omr/sig/relation/StemPortion.html]
+[Support class]:                [TBD/omr/sig/relation/Support.html]
+[SupportImpacts class]:         [TBD/omr/sig/relation/SupportImpacts.html]
+[TimeTopBottomRelation class]:  [TBD/omr/sig/relation/TimeTopBottomRelation.html]
