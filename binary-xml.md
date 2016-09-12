@@ -1,5 +1,7 @@
 
-#"BINARY.xml" file of an Audiveris project structure
+___
+
+#"BINARY.xml" file of a project structure
 
 This file is nothing more than the XML-marshalling of the run-table that represents the binarized
 image of sheet #N.

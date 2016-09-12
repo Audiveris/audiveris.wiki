@@ -1,47 +1,51 @@
 
 ___
 
-#sheet#N.xml
+# "sheet#N.xml" file of a project structure
 
 This is the detailed persistent OMR data for sheet #N.
 
-####Example
-(this abstract is shortened at `system` level)
+TODO: the [FooBar class] links don't work yet.
 
-    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-    <sheet last-persistent-id="4295" number="1">
-        <picture width="2549" height="3299">
-            <tables>
-                <entry>
-                    <key>BINARY</key>
-                    <value path="BINARY.xml"/>
-                </entry>
-            </tables>
-        </picture>
-        <scale>
-            <line min="2" main="3" max="4"/>
-            <interline min="18" main="19" max="19"/>
-            <beam main-thickness="10" mean-distance="14.1" sigma-distance="0.3"/>
-            <stem main-thickness="2" max-thickness="4"/>
-        </scale>
-        <skew slope="0.0"/>
-        <page id="1" movement-start="true" measure-count="12" delta-measure-id="11">
-            <logical-part id="1" staff-count="1" name="Voice"/>
-            <logical-part id="2" staff-count="2" name="Piano"/>
-            <system id="1" indented="true">
-            ...
-            </system>
-            <system id="2">
-            ...
-            </system>
-            <system id="3">
-            ...
-            </system>
-        </page>
-        <glyph-index>
-            ...
-        </glyph-index>
-    </sheet>
+####Example
+(NOTA: this abstract is shortened at `system` level)
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<sheet last-persistent-id="4295" number="1">
+    <picture width="2549" height="3299">
+        <tables>
+            <entry>
+                <key>BINARY</key>
+                <value path="BINARY.xml"/>
+            </entry>
+        </tables>
+    </picture>
+    <scale>
+        <line min="2" main="3" max="4"/>
+        <interline min="18" main="19" max="19"/>
+        <beam main-thickness="10" mean-distance="14.1" sigma-distance="0.3"/>
+        <stem main-thickness="2" max-thickness="4"/>
+    </scale>
+    <skew slope="0.0"/>
+    <page id="1" movement-start="true" measure-count="12" delta-measure-id="11">
+        <logical-part id="1" staff-count="1" name="Voice"/>
+        <logical-part id="2" staff-count="2" name="Piano"/>
+        <system id="1" indented="true">
+        ...
+        </system>
+        <system id="2">
+        ...
+        </system>
+        <system id="3">
+        ...
+        </system>
+    </page>
+    <glyph-index>
+        ...
+    </glyph-index>
+</sheet>
+```
 
 Elements:
 
@@ -86,7 +90,9 @@ children:
 ##<a name="entry"></a>[sheet](#sheet)/[picture](#picture)/[tables](#tables)/entry
 One entry per table
 
-children: [key](#key) [value](#value)
+children:
+[key](#key)
+[value](#value)
 
 ##<a name="key"></a>[sheet](#sheet)/[picture](#picture)/[tables](#tables)/[entry](#entry)/key
 Entry key (`BINARY` or `HEAD_SPOTS`)
@@ -358,8 +364,7 @@ In a 5-line staff, 0 is mid line, -4 top line, +4 bottom line
 Shape of the clef: `G_CLEF`, `G_CLEF_8VA`, `G_CLEF_8VB`, `C_CLEF`, `F_CLEF`, `F_CLEF_8VA`, 
 `F_CLEF_8VB` or `PERCUSSION_CLEF`
 ###clef.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: ID of underlying glyph, grade and contextual grade computed for this inter, 
-related staff and ID assigned to this inter.
+Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
 ##<a name="key-sig"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/key
 Optional element to describe a key signature ([KeyInter class]).
@@ -386,8 +391,7 @@ Vertical pitch position on the staff.
 ###key-alter.`shape`
 `FLAT` or `SHARP`
 ###key-alter.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: ID of underlying glyph, grade and contextual grade computed for this inter, 
-related staff, ID assigned to this inter.
+Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
 ##<a name="header-time-whole"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/time-whole
 Element for a whole time signature ([TimeWholeInter class])
@@ -398,8 +402,7 @@ Standard shape `COMMON_TIME` or `CUT_TIME`.
 Or one of predefined time combos: `TIME_FOUR_FOUR`, `TIME_TWO_TWO`, `TIME_TWO_FOUR`, 
 `TIME_THREE_FOUR`, `TIME_FIVE_FOUR`, `TIME_THREE_EIGHT` or `TIME_SIX_EIGHT`.
 ###time-whole.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: ID of underlying glyph, grade and contextual grade computed for this inter, 
-related staff, ID assigned to this inter.
+Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
 ##<a name="header-time-pair"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/time-pair
 Element for a time signature defined as a pair ([TimePairInter class]) of numbers: numerator and denominator.
@@ -428,8 +431,7 @@ Integer value of the number sign.
 `TIME_ONE`, `TIME_TWO`, `TIME_THREE`, `TIME_FOUR`, `TIME_FIVE`, `TIME_SIX`, `TIME_SEVEN`, 
 `TIME_EIGHT`, `TIME_NINE`, `TIME_TWELVE` or `TIME_SIXTEEN`
 ###number.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: ID of underlying glyph, grade and contextual grade computed for this inter, 
-related staff, ID assigned to this inter.
+Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
 <!-- bar -->
 
@@ -448,8 +450,7 @@ Measured value (as a double) of barline width
 ###bar.`shape`
 `THIN_BARLINE` or `THICK_BARLINE`
 ###bar.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: ID of underlying glyph, grade and contextual grade computed for this inter, 
-related staff, ID assigned to this inter.
+Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
 ##<a name="median"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[bar](#bar)/median
 Definition of median segment ([Line2D class]) of the barline
@@ -495,15 +496,15 @@ One element per ledger ([LedgerInter]), ordered horizontally, for the same index
 ###ledger.`shape`
 `LEDGER`
 ###ledger.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: ID of underlying glyph, grade and contextual grade computed for this inter, 
-related staff, ID assigned to this inter.
+Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
 <!-- head -->
 
 ##<a name="head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/head
 An instance of [HeadInter class] found in staff.
 
-children:[pivot](#pivot)
+children:
+[pivot](#pivot)
 
 ###head.`frozen`
 Indicates that this inter cannot be called into question anymore
@@ -535,8 +536,7 @@ One of:
 ###head.`frozen`
 Indicates that this inter cannot be called into question anymore
 ###head.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: ID of underlying glyph, grade and contextual grade computed for this inter, 
-related staff, ID assigned to this inter.
+Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
 ##<a name="pivot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[head](#head)/pivot
 Pivot point ([Point class]) chosen for template.
@@ -568,8 +568,7 @@ One of:
     ONE_128TH_REST
 
 ###rest.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: ID of underlying glyph, grade and contextual grade computed for this inter, 
-related staff, ID assigned to this inter.
+Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
 
 ##<a name="part-left-barline"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/left-barline
@@ -760,55 +759,55 @@ All these (not-contained) `Inter` instances are defined here in the XML document
 So this `inter-defs` element is a wrapper for many instances of subclasses of [Inter class]:
 
 children:
-<!-- AlterInter -->[alter](#alter)
-<!-- AugmentationDotInter -->[augmentation-dot](#augmentation-dot)
-<!-- BarConnectorInter -->[bar-connector](#bar-connector)
-<!-- BeamHookInter -->[beam-hook](#beam-hook)
-<!-- BeamInter -->[beam](#beam)
-<!-- BlackHeadInter -->[black-head](#black-head)
-<!-- BraceInter -->[brace](#brace)
-<!-- BracketConnectorInter -->[bracket-connector](#bracket-connector)
-<!-- BracketInter -->[bracket](#bracket)
-<!-- ChordNameInter -->[chord-name](#chord-name)
-<!-- ClefInter -->[clef](#clef)
-<!-- CodaInter -->[coda](#coda)
-<!-- DynamicsInter -->[dynamics](#dynamics)
-<!-- EndingInter -->[ending](#ending)
-<!-- FermataDotInter -->[fermata-dot](#fermata-dot)
-<!-- FermataInter -->[fermata](#fermata)
-<!-- FingeringInter -->[fingering](#fingering)
-<!-- FlagInter -->[flag](#flag)
-<!-- FretInter -->[fret](#fret)
-<!-- HeadChordInter -->[head-chord](#head-chord)
-<!-- KeyAlterInter -->[key-alter](#key-alter)
-<!-- KeyInter -->[key](#key)
-<!-- LyricItemInter -->[lyric-item](#lyric-item)
-<!-- LyricLineInter -->[lyric-line](#lyric-line)
-<!-- PedalInter -->[pedal](#pedal)
-<!-- PluckingInter -->[plucking](#plucking)
-<!-- RepeatDotInter -->[repeat-dot](#repeat-dot)
-<!-- RestChordInter -->[rest-chord](#rest-chord)
-<!-- RestInter -->[rest](#rest)
-<!-- SegmentInter -->[segment](#segment)
-<!-- SegnoInter -->[segno](#segno)
-<!-- SentenceInter -->[sentence](#sentence)
-<!-- SlurInter -->[slur](#slur)
-<!-- SmallBeamInter -->[small-beam](#small-beam)
-<!-- SmallBlackHeadInter -->[small-black-head](#small-black-head)
-<!-- SmallChordInter -->[small-chord](#small-chord)
-<!-- SmallFlagInter -->[small-flag](#small-flag)
-<!-- SmallVoidHeadInter -->[small-void-head](#small-void-head)
-<!-- SmallWholeInter -->[small-whole](#small-whole)
-<!-- StaccatoInter -->[staccato](#staccato)
-<!-- StemInter -->[stem](#stem)
-<!-- TimeNumberInter -->[time-number](#time-number)
-<!-- TimePairInter -->[time-pair](#time-pair)
-<!-- TimeWholeInter -->[time-whole](#time-whole)
-<!-- TupletInter -->[tuplet](#tuplet)
-<!-- VoidHeadInter -->[void-head](#void-head)
-<!-- WedgeInter -->[wedge](#wedge)
-<!-- WholeInter -->[whole](#whole)
-<!-- WordInter -->[word](#word)
+[alter](#alter)
+[augmentation-dot](#augmentation-dot)
+[bar-connector](#bar-connector)
+[beam-hook](#beam-hook)
+[beam](#beam)
+[black-head](#black-head)
+[brace](#brace)
+[bracket-connector](#bracket-connector)
+[bracket](#bracket)
+[chord-name](#chord-name)
+[clef](#clef)
+[coda](#coda)
+[dynamics](#dynamics)
+[ending](#ending)
+[fermata-dot](#fermata-dot)
+[fermata](#fermata)
+[fingering](#fingering)
+[flag](#flag)
+[fret](#fret)
+[head-chord](#head-chord)
+[key-alter](#key-alter)
+[key](#key)
+[lyric-item](#lyric-item)
+[lyric-line](#lyric-line)
+[pedal](#pedal)
+[plucking](#plucking)
+[repeat-dot](#repeat-dot)
+[rest-chord](#rest-chord)
+[rest](#rest)
+[segment](#segment)
+[segno](#segno)
+[sentence](#sentence)
+[slur](#slur)
+[small-beam](#small-beam)
+[small-black-head](#small-black-head)
+[small-chord](#small-chord)
+[small-flag](#small-flag)
+[small-void-head](#small-void-head)
+[small-whole](#small-whole)
+[staccato](#staccato)
+[stem](#stem)
+[time-number](#time-number)
+[time-pair](#time-pair)
+[time-whole](#time-whole)
+[tuplet](#tuplet)
+[void-head](#void-head)
+[wedge](#wedge)
+[whole](#whole)
+[word](#word)
 
 ##<a name="alter"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/alter
 [AlterInter class] defines an isolated alteration sign (as opposed to a key alter).
@@ -824,8 +823,7 @@ One of:
     DOUBLE_SHARP
     DOUBLE_FLAT
 ###alter.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: ID of underlying glyph, grade and contextual grade computed for this inter, 
-related staff and ID assigned to this inter.
+Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
 ##<a name="augmentation-dot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/augmentation-dot
 [AugmentationDotInter class] defines a dot interpreted as an augmentation symbol linked (via an 
@@ -1315,3 +1313,6 @@ ___
 [Support class]:                [TBD/omr/sig/relation/Support.html]
 [SupportImpacts class]:         [TBD/omr/sig/relation/SupportImpacts.html]
 [TimeTopBottomRelation class]:  [TBD/omr/sig/relation/TimeTopBottomRelation.html]
+
+
+[FooBar class]:  [TBD/omr/sig/relation/FooBar.html]

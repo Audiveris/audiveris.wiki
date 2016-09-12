@@ -1,7 +1,7 @@
 
 ___
 
-#"book.xml" file of an Audiveris project structure
+#"book.xml" file of a project structure
 
 This file represents the skeleton of a `Book` hierarchy.
 
@@ -12,23 +12,25 @@ This is why all information here consists only in virtual references (via their 
 
 ####Example
 
-    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-    <book software-version="5.0" software-revision="3685" path="D:\soft\audiveris-ng\data\examples\Dichterliebe01.pdf">
-        <sheet number="1">
-            <steps>LOAD BINARY SCALE GRID HEADERS STEM_SEEDS BEAMS LEDGERS HEADS STEMS REDUCTION CUE_BEAMS TEXTS MEASURES CHORDS CURVES SYMBOLS RHYTHMS LINKS PAGE</steps>
-            <page id="1" movement-start="true" delta-measure-id="11"/>
-        </sheet>
-        <sheet number="2">
-            <steps>LOAD BINARY SCALE GRID HEADERS STEM_SEEDS BEAMS LEDGERS HEADS STEMS REDUCTION CUE_BEAMS TEXTS MEASURES CHORDS CURVES SYMBOLS RHYTHMS LINKS PAGE</steps>
-            <page id="1" delta-measure-id="15"/>
-        </sheet>
-        <score id="1">
-            <logical-part id="1" staff-count="1" name="Voice"/>
-            <logical-part id="2" staff-count="2" name="Piano"/>
-            <page sheet-number="1" sheet-page-id="1"/>
-            <page sheet-number="2" sheet-page-id="1"/>
-        </score>
-    </book>
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<book software-version="5.0" software-revision="3685" path="D:\soft\audiveris-ng\data\examples\Dichterliebe01.pdf">
+    <sheet number="1">
+        <steps>LOAD BINARY SCALE GRID HEADERS STEM_SEEDS BEAMS LEDGERS HEADS STEMS REDUCTION CUE_BEAMS TEXTS MEASURES CHORDS CURVES SYMBOLS RHYTHMS LINKS PAGE</steps>
+        <page id="1" movement-start="true" delta-measure-id="11"/>
+    </sheet>
+    <sheet number="2">
+        <steps>LOAD BINARY SCALE GRID HEADERS STEM_SEEDS BEAMS LEDGERS HEADS STEMS REDUCTION CUE_BEAMS TEXTS MEASURES CHORDS CURVES SYMBOLS RHYTHMS LINKS PAGE</steps>
+        <page id="1" delta-measure-id="15"/>
+    </sheet>
+    <score id="1">
+        <logical-part id="1" staff-count="1" name="Voice"/>
+        <logical-part id="2" staff-count="2" name="Piano"/>
+        <page sheet-number="1" sheet-page-id="1"/>
+        <page sheet-number="2" sheet-page-id="1"/>
+    </score>
+</book>
+```
 
 ##<a name="book"></a>book
 This is the global wrapping book element
