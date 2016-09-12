@@ -1,7 +1,5 @@
 
-___
-
-##BINARY.xml
+#"BINARY.xml" file of an Audiveris project structure
 
 This file is nothing more than the XML-marshalling of the run-table that represents the binarized
 image of sheet #N.
@@ -16,6 +14,7 @@ compressed at about 90% within a zip project file, and turns out to be really sm
 
 ####Example
 
+    ```xml
     <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
     <run-table orientation="VERTICAL" width="2491" height="3513">
         ...
@@ -28,6 +27,7 @@ compressed at about 90% within a zip project file, and turns out to be really sm
         <runs>0 2108 2 470 9 90 6 293 19 71 6 6 3 56 55</runs>
         ...
     </run-table>
+    ```
 
 ##<a name="run-table"></a>run-table
 Wrapping element for the binary run table.
@@ -73,12 +73,10 @@ No run length can be zero, except for the case of the dummy initial black run de
 
 * `<runs>0 3074 4 89 2 2 3</runs>`:
     1. dummy initial black run of 0 pixels, 
-    1. then white run of 3074 pixels, 
-    1. then black run of 4 pixels, 
-    1. then white run of 89 pixels, 
-    1. then black run of 2 pixels, 
-    1. then white run of 2 pixels, 
-    1. then black run of 3 pixels,  
+    2. then white run of 3074 pixels, 
+    3. then black run of 4 pixels, 
+    4. then white run of 89 pixels, 
+    5. then black run of 2 pixels, 
+    6. then white run of 2 pixels, 
+    7. then black run of 3 pixels,  
     \[then no other black pixel until image bound\].
-
-___

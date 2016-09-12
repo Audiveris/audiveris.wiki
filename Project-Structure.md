@@ -13,31 +13,28 @@ project file.
 
 ##<a name="project-file"></a>Project file
 
-An Audiveris project file (a file with a **".omr"** extension, dedicated to one `Book`),
-is nothing more than a Zip archive whose content can be easily browsed (and even modified at your
-own risk...) via any Zip editor.
+An Audiveris project file (a file with a **".omr"** extension, dedicated to one `Book`,
+is nothing more than a **Zip** archive whose content can be easily browsed (and even modified at
+*your own risk*...) via any Zip editor.
 
 Its structure is merely a sequence of 3 kinds of XML files as follows:
 
-| File Name                  | Content                                     |
-| :----------------------:   | :----------------------------------------- |
-| **book.xml**             | Skeleton of book hierarchy. See [[book-xml]]|
-| [book.xml](https://github.com/Audiveris/audiveris-v5/wiki/book-xml)   | Skeleton of book hierarchy. See [[book-xml]]|
-| sheet#N/                   | Specific folder for sheet #N |
-| sheet#N/ **BINARY.xml**  | Run table of binarized image of sheet #N. See [[binary-xml]] |
-| sheet#N/ [BINARY.xml(https://github.com/Audiveris/audiveris-v5/wiki/binary-xml)  | Run table of binarized image of sheet #N. See [[binary-xml]] |
-| sheet#N/ **sheet#N.xml** | OMR details of sheet #N. See [[sheet#N-xml]] |
-| sheet#N/ [sheet#N.xml](https://github.com/Audiveris/audiveris-v5/wiki/sheet%23N-xml) | OMR details of sheet #N. See [[sheet#N-xml]] |
+| File Name                                                                           | Content                                  |
+| :-------------------------------------------------------------------------------:   | :--------------------------------------- |
+| [book.xml](https://github.com/Audiveris/audiveris-v5/wiki/book-xml)                 | Skeleton of book hierarchy               |
+| sheet#N/                                                                            | Specific folder for sheet #N             |
+| sheet#N/[BINARY.xml](https://github.com/Audiveris/audiveris-v5/wiki/binary-xml)     | Run table of binarized image of sheet #N |
+| sheet#N/[sheet#N.xml](https://github.com/Audiveris/audiveris-v5/wiki/sheet%23N-xml) | OMR details of sheet #N                  |
 
 
 ##<a name="memory-constraint"></a>Memory constraint
 
 To be able to handle books with more than a few sheets, we keep book-related top data in memory, 
-while sheet "details" are loaded into memory only when they are really needed.
+while sheet "details" are loaded only when they are really needed.
 In terms of Audiveris project file, this means that just the *book.xml* part is kept in memory, 
-while the various *sheet#N.xml* are loaded on demand.
+while the various *sheet#N/BINARY.xml* and *sheet#N/sheet#N.xml* are loaded on demand.
 
-So, the physical and logical containments presented above are implemented as follows:
+So, the physical and logical containments are implemented as follows:
 
 * A `Book` does not directly contain `Sheet`'s but only a sequence of **SheetStub** 
 instances (or Stub for short) with a one-to-one relationship between `SheetStub` and `Sheet`. 
