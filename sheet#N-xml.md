@@ -3,13 +3,12 @@ ___
 
 # "sheet#N.xml" file of a project structure
 
-TODO: the [FooBar class] links don't work yet.
+TODO: the [FooBar class] links don't work yet.  
+TODO: Many Inter definitions are still missing.
 
 This is the detailed persistent OMR data for sheet #N.
 
-####Example
-(NOTA: this abstract is shortened at `system` level)
-
+(NOTA: the following example is an abstract shortened at `system` level)
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <sheet last-persistent-id="4295" number="1">
@@ -230,25 +229,22 @@ system top staff to system bottom staff.
 
 Vertical alignments within a stack (thus across parts) are typically used by RHYTHMS step.
 
-#### Example 1
-
 ```xml
 <stack id="0" left="377" right="745" special="PICKUP" expected="1/2" duration="1/16">
     <slot id="1" x-offset="290" time-offset="0"/>
 </stack>
 ```
-#### Example 2
 
 ```xml
 <stack id="1" left="745" right="1279" expected="1/2" duration="1/2">
-<slot id="1" x-offset="33" time-offset="0"/>
-<slot id="2" x-offset="102" time-offset="1/16"/>
-<slot id="3" x-offset="163" time-offset="1/8"/>
-<slot id="4" x-offset="227" time-offset="3/16"/>
-<slot id="5" x-offset="297" time-offset="1/4"/>
-<slot id="6" x-offset="359" time-offset="5/16"/>
-<slot id="7" x-offset="421" time-offset="3/8"/>
-<slot id="8" x-offset="483" time-offset="7/16"/>
+    <slot id="1" x-offset="33" time-offset="0"/>
+    <slot id="2" x-offset="102" time-offset="1/16"/>
+    <slot id="3" x-offset="163" time-offset="1/8"/>
+    <slot id="4" x-offset="227" time-offset="3/16"/>
+    <slot id="5" x-offset="297" time-offset="1/4"/>
+    <slot id="6" x-offset="359" time-offset="5/16"/>
+    <slot id="7" x-offset="421" time-offset="3/8"/>
+    <slot id="8" x-offset="483" time-offset="7/16"/>
 </stack>
 ```
 
@@ -362,8 +358,6 @@ Point ordinate (as a double)
 This element describes the staff header ([StaffHeader class]), generally composed of the horizontal 
 sequence of a clef, perhaps followed by a key signature, perhaps followed by a time signature.
 
-#### Example
-
 ```xml
 <header start="379" stop="592">
     <clef kind="TREBLE" pitch="2.0" shape="G_CLEF" glyph="148" grade="0.794" ctx-grade="0.958" staff="1" id="149"/>
@@ -472,8 +466,6 @@ Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, in
 This element represents the physical barline portion ([BarlineInter class]) between top line and bottom 
 line of a staff.
 
-#### Example
-
 ```xml
 <bar staff-end="LEFT" width="4.0" shape="THIN_BARLINE" glyph="7" grade="0.800" ctx-grade="0.944" staff="1" id="8">
     <median>
@@ -545,6 +537,12 @@ Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, in
 
 ##<a name="head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/head
 An instance of [HeadInter class] found in staff.
+
+```xml
+<head anchor="LEFT_STEM" pitch="1.0" shape="NOTEHEAD_BLACK" glyph="1523" grade="0.702" mirror="1524" frozen="true" ctx-grade="0.889" staff="3" id="3289">
+    <pivot x="1325" y="1079"/>
+</head>
+```
 
 children:
 [pivot](#pivot)
@@ -635,8 +633,6 @@ thick `BarlineInter` instance in the middle is shared by the two logical barline
 ##<a name="measure"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/measure
 This element represents the content of an instance of [Measure class], delimited vertically by first
 and last staves of the containing part and horizontally by left and right barlines (usually).
-
-#### Example
 
 ```xml
 <measure id="0">
@@ -766,7 +762,28 @@ Reference of the chord rest.
 
 ##<a name="voice"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/voice
 Defines a voice ([Voice class]) in the containing measure.
-
+```xml
+<voice id="2">
+    <slots>
+        <entry>
+            <key>5</key>
+            <value chord="3265" status="BEGIN"/>
+        </entry>
+        <entry>
+            <key>6</key>
+            <value chord="3265" status="CONTINUE"/>
+        </entry>
+        <entry>
+            <key>7</key>
+            <value chord="3265" status="CONTINUE"/>
+        </entry>
+        <entry>
+            <key>8</key>
+            <value chord="3265" status="CONTINUE"/>
+        </entry>
+    </slots>
+</voice>
+```
 ###voice.`id`
 Integer ID, unique within the containing measure. May be modified when voices are re-aligned with 
 preceding and following measures.
@@ -814,7 +831,8 @@ for some processing of the containing system.
 <!-- sig -->
 
 ##<a name="sig"></a>[sheet](#sheet)/[page](#page)/[system](#system)/sig
-This instance of [SIGraph class] describes the SIG graph (vertices and edges) of the system at hand.
+This instance of [SIGraph class] describes the *Symbol Interpretation Graph* (vertices and edges)
+for the system at hand.
 
 children:
 [inter-refs](#inter-refs)
@@ -824,6 +842,9 @@ children:
 ##<a name="inter-refs"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/inter-refs
 Many [Inter class] instances are already defined by containment in XML system hierarchy.
 For convenience, we keep here a list of references to these instances defined in some other element.
+```xml
+<inter-refs>8 12 14 16 18 19 23 25 27 29 30 33 34 35 36 149 151 173 175 177 179 181 183 185 187 189 191 192 193 194 200 216 232 1041 1043 1045 1047 1049 1051 1279 1285 1291 1303 1309 1321 1331 1337 1343 1351 1357 1363 1369 1375 1381 1389 1395 1405 1413 1439 1445 1459 1467 1475 1488 1498 1508 1518 1524 1534 1540 1544 1548 1558 1564 1568 3262 3263 3264 3265 3266 3267 3268 3269 3270 3271 3272 3273 3274 3275 3276 3277 3278 3279 3280 3281 3282 3283 3284 3285 3286 3288 3289 3290 3291 3292 3293 3294 3296 3297 3298 3299 3300 3301 3470 3478 3491 3500 3506 3511 3513 3525 3527 3530 3541 3565 3570 3631 3633 3670 3929 3930 3935 3936 3941 3942 4153 4170 4169 4152 4171 4159 4172 4165 4173 4166 4168 4174</inter-refs>
+```
 
 ##<a name="inter-defs"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/inter-defs
 Some [Inter class] instances are not explicitly contained (and thus defined) by an element in 
@@ -840,7 +861,6 @@ children:
 [bar-connector](#bar-connector)
 [beam-hook](#beam-hook)
 [beam](#beam)
-[black-head](#black-head)
 [brace](#brace)
 [bracket-connector](#bracket-connector)
 [bracket](#bracket)
@@ -854,6 +874,7 @@ children:
 [fingering](#fingering)
 [flag](#flag)
 [fret](#fret)
+[head](#head)
 [head-chord](#head-chord)
 [key-alter](#key-alter)
 [key](#key)
@@ -869,11 +890,8 @@ children:
 [sentence](#sentence)
 [slur](#slur)
 [small-beam](#small-beam)
-[small-black-head](#small-black-head)
 [small-chord](#small-chord)
 [small-flag](#small-flag)
-[small-void-head](#small-void-head)
-[small-whole](#small-whole)
 [staccato](#staccato)
 [stem](#stem)
 [time-number](#time-number)
@@ -914,9 +932,6 @@ or other augmentation dot.
 
 ##<a name="beam"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/beam
 [BeamInter class] defines ...
-
-##<a name="black-head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/black-head
-[BlackHeadInter class] defines ...
 
 ##<a name="brace"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/brace
 [BraceInter class] defines ...
@@ -963,7 +978,6 @@ or other augmentation dot.
 ##<a name="head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/head
 [HeadInter class] defines ...
 
-#### Example
 ```xml
 <head anchor="LEFT_STEM" pitch="1.0" shape="NOTEHEAD_BLACK" glyph="1523" grade="0.702" mirror="1524" frozen="true" ctx-grade="0.889" staff="3" id="3289">
     <pivot x="1325" y="1079"/>
@@ -997,7 +1011,6 @@ or other augmentation dot.
 ##<a name="rest"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/rest
 [RestInter class] defines ...
 
-#### Example
 ```xml
 <rest pitch="-1.5" shape="WHOLE_REST" glyph="4042" grade="0.798" frozen="true" ctx-grade="0.798" staff="1" id="4159"/>
 ```
@@ -1026,12 +1039,6 @@ or other augmentation dot.
 ##<a name="small-flag"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-flag
 [SmallFlagInter class] defines ...
 
-##<a name="small-void-head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-void-head
-[SmallVoidHeadInter class] defines ...
-
-##<a name="small-whole"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-whole
-[SmallWholeInter class] defines ...
-
 ##<a name="staccato"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/staccato
 [StaccatoInter class] defines ...
 
@@ -1050,14 +1057,8 @@ or other augmentation dot.
 ##<a name="tuplet"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/tuplet
 [TupletInter class] defines ...
 
-##<a name="void-head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/void-head
-[VoidHeadInter class] defines ...
-
 ##<a name="wedge"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/wedge
 [WedgeInter class] defines ...
-
-##<a name="whole"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/whole
-[WholeInter class] defines ...
 
 ##<a name="word"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/word
 [WordInter class] defines ...
