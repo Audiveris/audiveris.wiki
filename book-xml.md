@@ -1,7 +1,7 @@
 
 ___
 
-#book.xml
+#"book.xml" file of an Audiveris project structure
 
 This file represents the skeleton of a `Book` hierarchy.
 

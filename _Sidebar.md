@@ -4,7 +4,7 @@
 
 **Data Model**
 
-* [[Project File]]
+* [[Project Structure]]
 * [[book-xml]]
 * [[binary-xml]]
 * [[sheet#N-xml]]
