@@ -229,7 +229,7 @@ instances (or Stub for short) with a one-to-one relationship between `SheetStub`
 In the following class diagram, physical entities are displayed in blue, and logical entities in 
 yellow.
 
-![Book model](/images/Book.png "book model")
+[[/images/Book.png|Book Model]]
 
 On the left side, the "book.xml" artifact represents the content of the *book.xml* part within an 
 Audiveris project file, and is kept in memory.
@@ -273,7 +273,7 @@ Audiveris OMR processes each sheet in a pipeline manner. As of this writing, the
 Pages connection within score takes place at Book/Score level when the relevant valid sheets have 
 reached their PAGE step.
 
-[[Pipeline model](/images/Pipeline.png "pipeline model")
+[[/images/Pipeline.png |Pipeline Model]]
 
 The diagram above depicts the typical life cycle of an Audiveris project:
 
