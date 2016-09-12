@@ -3,14 +3,14 @@ ___
 
 #"book.xml" file of a project structure
 
+TODO: the [FooBar class] links don't work yet.
+
 This file represents the skeleton of a `Book` hierarchy.
 
 The information is persisted as the *book.xml* part of any Audiveris project file and is kept in 
 memory until the project (book) is closed.
 This is why all information here consists only in virtual references (via their IDs) to `sheet` and
 `page` entities that are not necessarily in memory.
-
-TODO: the [FooBar class] links don't work yet.
 
 ####Example
 
@@ -118,7 +118,6 @@ Rank (counted from 1) of the containing sheet within book.
 Rank (counted from 1) of this page within containing sheet.
 
 ___
-
 
 <!-- External references to Audiveris classes -->
 

@@ -3,7 +3,7 @@ An Audiveris *project* gathers all OMR information related to a given *Book*, in
 contained *Sheet* instances.
 
 This project can be stored to disk as a project file and reloaded later.
-The project file is merely the result of the XML marshalling of a book and its sheets, hence there
+The project file is merely the result of the XML marshalling of a book and its sheets, so there
 is no logical difference in the project structure in memory and on disk.
 
 A project structure is specific to Audiveris software, but it is not opaque and is meant for public
@@ -13,11 +13,11 @@ project file.
 
 ##<a name="project-file"></a>Project file
 
-An Audiveris project file (a file with a **".omr"** extension, dedicated to one `Book`,
+An Audiveris project file (a file with a **".omr"** extension), dedicated to one `Book`,
 is nothing more than a **Zip** archive whose content can be easily browsed (and even modified at
 *your own risk*...) via any Zip editor.
 
-Its structure is merely a sequence of 3 kinds of XML files as follows:
+Its structure is a sequence of 3 kinds of XML files as follows:
 
 | File Name                                                                           | Content                                  |
 | :-------------------------------------------------------------------------------:   | :--------------------------------------- |

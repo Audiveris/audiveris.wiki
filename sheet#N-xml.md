@@ -3,9 +3,9 @@ ___
 
 # "sheet#N.xml" file of a project structure
 
-This is the detailed persistent OMR data for sheet #N.
-
 TODO: the [FooBar class] links don't work yet.
+
+This is the detailed persistent OMR data for sheet #N.
 
 ####Example
 (NOTA: this abstract is shortened at `system` level)
@@ -165,7 +165,7 @@ Most frequent integer value of (horizontal) thickness of stems.
 Maximum integer value of (horizontal) thickness of stems.
 
 ##<a name="skew"></a>[sheet](#sheet)/skew
-Global rotation of the sheet, as a [Skew] instance.
+Global rotation of the sheet, as a [Skew class] instance.
 
 ###skew.`slope`
 Average value (as a double) of observed tangent of rotation angle. 
@@ -229,6 +229,28 @@ implemented by [MeasureStack class] is a vertical stack of aligned measures in a
 system top staff to system bottom staff.
 
 Vertical alignments within a stack (thus across parts) are typically used by RHYTHMS step.
+
+#### Example 1
+
+```xml
+<stack id="0" left="377" right="745" special="PICKUP" expected="1/2" duration="1/16">
+    <slot id="1" x-offset="290" time-offset="0"/>
+</stack>
+```
+#### Example 2
+
+```xml
+<stack id="1" left="745" right="1279" expected="1/2" duration="1/2">
+<slot id="1" x-offset="33" time-offset="0"/>
+<slot id="2" x-offset="102" time-offset="1/16"/>
+<slot id="3" x-offset="163" time-offset="1/8"/>
+<slot id="4" x-offset="227" time-offset="3/16"/>
+<slot id="5" x-offset="297" time-offset="1/4"/>
+<slot id="6" x-offset="359" time-offset="5/16"/>
+<slot id="7" x-offset="421" time-offset="3/8"/>
+<slot id="8" x-offset="483" time-offset="7/16"/>
+</stack>
+```
 
 children:
 [slot](#slot)
@@ -340,6 +362,19 @@ Point ordinate (as a double)
 This element describes the staff header ([StaffHeader class]), generally composed of the horizontal 
 sequence of a clef, perhaps followed by a key signature, perhaps followed by a time signature.
 
+#### Example
+
+```xml
+<header start="379" stop="592">
+    <clef kind="TREBLE" pitch="2.0" shape="G_CLEF" glyph="148" grade="0.794" ctx-grade="0.958" staff="1" id="149"/>
+    <key fifths="3" grade="0.972" ctx-grade="0.994" staff="1" id="192">
+        <key-alter pitch="-4.0" shape="SHARP" glyph="174" grade="0.798" ctx-grade="0.973" staff="1" id="175"/>
+        <key-alter pitch="-1.0" shape="SHARP" glyph="176" grade="0.794" ctx-grade="0.972" staff="1" id="177"/>
+        <key-alter pitch="-5.0" shape="SHARP" glyph="178" grade="0.796" ctx-grade="0.972" staff="1" id="179"/>
+    </key>
+    <time-whole time-rational="2/4" shape="TIME_TWO_FOUR" glyph="198" grade="0.796" ctx-grade="0.796" staff="1" id="200"/>
+</header>
+```
 children:
 [clef](#clef)
 [key](#key-sig)
@@ -351,7 +386,7 @@ Integer abscissa at beginning of header area
 ###header.`stop`
 Integer abscissa at end of header area
 
-##<a name="header"></a></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/clef
+##<a name="clef"></a></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/clef
 This element represents a Clef ([ClefInter class]) candidate.
 ###clef.`kind`
 `TREBLE`, `BASS`, `ALTO`, `TENOR` or `PERCUSSION`
@@ -437,6 +472,16 @@ Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, in
 This element represents the physical barline portion ([BarlineInter class]) between top line and bottom 
 line of a staff.
 
+#### Example
+
+```xml
+<bar staff-end="LEFT" width="4.0" shape="THIN_BARLINE" glyph="7" grade="0.800" ctx-grade="0.944" staff="1" id="8">
+    <median>
+        <p1 x="376.5" y="581.0"/>
+        <p2 x="376.5" y="656.0"/>
+    </median>
+</bar>
+```
 children:
 [median](#median)
 
@@ -487,10 +532,10 @@ children:
 [ledger](#ledger)
 
 ###ledgers-entry.`index`
-Relative position: -1, -2, -3, etc above the staff and 1, 2, 3, etc below the staff
+Ledger staff-relative position: -1, -2, -3, etc above the staff and 1, 2, 3, etc below the staff
 
 ##<a name="ledger"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[ledgers](#ledgers)/[ledgers-entry](#ledgers-entry)/ledger
-One element per ledger ([LedgerInter]), ordered horizontally, for the same index (position) value
+One element per ledger ([LedgerInter class]), ordered horizontally, for the same index (position) value
 ###ledger.`shape`
 `LEDGER`
 ###ledger.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
@@ -590,6 +635,39 @@ thick `BarlineInter` instance in the middle is shared by the two logical barline
 ##<a name="measure"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/measure
 This element represents the content of an instance of [Measure class], delimited vertically by first
 and last staves of the containing part and horizontally by left and right barlines (usually).
+
+#### Example
+
+```xml
+<measure id="0">
+    <right-barline>
+        <staff-barline>23</staff-barline>
+        <staff-barline>33</staff-barline>
+    </right-barline>
+    <head-chord stem="2746" grade="0.843" frozen="true" ctx-grade="0.843" staff="2" id="3262">
+        <notes>1331</notes>
+    </head-chord>
+    <rest-chord grade="0.800" frozen="true" ctx-grade="0.800" staff="3" id="4170">
+        <notes>4153</notes>
+    </rest-chord>
+    <voice id="1">
+        <slots>
+            <entry>
+                <key>1</key>
+                <value chord="3262" status="BEGIN"/>
+            </entry>
+        </slots>
+    </voice>
+    <voice id="2">
+        <slots>
+            <entry>
+                <key>1</key>
+                <value chord="4170" status="BEGIN"/>
+            </entry>
+        </slots>
+    </voice>
+</measure>
+```
 
 children:
 [left-barline](#measure-left-barline)
@@ -882,6 +960,16 @@ or other augmentation dot.
 ##<a name="head-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/head-chord
 [HeadChordInter class] defines ...
 
+##<a name="head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/head
+[HeadInter class] defines ...
+
+#### Example
+```xml
+<head anchor="LEFT_STEM" pitch="1.0" shape="NOTEHEAD_BLACK" glyph="1523" grade="0.702" mirror="1524" frozen="true" ctx-grade="0.889" staff="3" id="3289">
+    <pivot x="1325" y="1079"/>
+</head>
+```
+
 ##<a name="key-alter"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/key-alter
 [KeyAlterInter class] defines ...
 
@@ -908,6 +996,11 @@ or other augmentation dot.
 
 ##<a name="rest"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/rest
 [RestInter class] defines ...
+
+#### Example
+```xml
+<rest pitch="-1.5" shape="WHOLE_REST" glyph="4042" grade="0.798" frozen="true" ctx-grade="0.798" staff="1" id="4159"/>
+```
 
 ##<a name="segment"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/segment
 [SegmentInter class] defines ...
@@ -1241,6 +1334,7 @@ ___
 [HeadInter class]:              [TBD/omr/sig/inter/HeadInter.html]
 [KeyAlterInter class]:          [TBD/omr/sig/inter/KeyAlterInter.html]
 [KeyInter class]:               [TBD/omr/sig/inter/KeyInter.html]
+[LedgerInter class]:            [TBD/omr/sig/inter/LedgerInter.html]
 [LyricItemInter class]:         [TBD/omr/sig/inter/LyricItemInter.html]
 [LyricLineInter class]:         [TBD/omr/sig/inter/LyricLineInter.html]
 [PedalInter class]:             [TBD/omr/sig/inter/PedalInter.html]

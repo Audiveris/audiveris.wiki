@@ -3,6 +3,8 @@ ___
 
 #"BINARY.xml" file of a project structure
 
+TODO: the [FooBar class] links don't work yet.
+
 This file is nothing more than the XML-marshalling of the run-table that represents the binarized
 image of sheet #N.
 
@@ -32,7 +34,7 @@ compressed at about 90% within a zip project file, and turns out to be really sm
 ```
 
 ##<a name="run-table"></a>run-table
-Wrapping element for the binary run table.
+Wrapping element for the binary [RunTable class].
 
 ###run-table.`orientation`
 Could be either `HORIZONTAL` or `VERTICAL` for a run table, to indicate the orientation of runs.
@@ -82,3 +84,9 @@ No run length can be zero, except for the case of the dummy initial black run de
     6. then white run of 2 pixels, 
     7. then black run of 3 pixels,  
     \[then no other black pixel until image bound\].
+
+___
+
+<!-- External references to Audiveris classes -->
+
+[RunTable class]:                   [TBD/omr/run/RunTable.html]
