@@ -1,22 +1,31 @@
 
+An Audiveris *project* gathers all OMR information related to a given *Book*, including the
+contained *Sheet* instances.
+
+This project can be stored to disk as a project file and reloaded later.
+The project file is merely the result of the XML marshalling of a book and its sheets, hence there
+is no logical difference in the project structure in memory and on disk.
+
+A project structure is specific to Audiveris software, but it is not opaque and is meant for public
+access, either via Audiveris API or by direct extraction of project XML fragments.
+Hence, project structure will be further described below, based on the concrete structure of a
+project file.
+
 ##<a name="project-file"></a>Project file
 
-An Audiveris project file (a file with a **".omr"** extension, dedicated to one `Book`) is nothing
-more than a Zip archive whose content can be easily browsed (and even modified at your own risk...) 
-with any Zip editor.
+An Audiveris project file (a file with a **".omr"** extension, dedicated to one `Book`),
+is nothing more than a Zip archive whose content can be easily browsed (and even modified at your
+own risk...) via any Zip editor.
 
-Its structure is merely a sequence of XML files as follows:
+Its structure is merely a sequence of 3 kinds of XML files as follows:
 
-    book.xml                // Skeleton of book hierarchy
-
-    sheet#1                 // Specific folder for sheet #1
-    sheet#1/BINARY.xml          // Run table of binarized image of sheet #1
-    sheet#1/sheet#1.xml         // OMR details of sheet #1
-        ...
-    sheet#N/                // Specific folder for sheet #N
-    sheet#N/BINARY.xml          // Run table of binarized image of sheet #N
-    sheet#N/sheet#N.xml         // OMR details of sheet #N
-
+| File Name                  | Content                                     |
+| :----------------------:   | :----------------------------------------- |
+| **book.xml**             | Skeleton of book hierarchy. See [[book-xml]]|
+| [book.xml](/book-xml.md)   | Skeleton of book hierarchy. See [[book-xml]]|
+| sheet#N/                   | Specific folder for sheet #N |
+| sheet#N/ **BINARY.xml**  | Run table of binarized image of sheet #N. See [[binary-xml]] |
+| sheet#N/ **sheet#N.xml** | OMR details of sheet #N. See [[sheet#N-xml]] |
 
 
 ##<a name="memory-constraint"></a>Memory constraint
