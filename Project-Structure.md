@@ -22,10 +22,12 @@ Its structure is merely a sequence of 3 kinds of XML files as follows:
 | File Name                  | Content                                     |
 | :----------------------:   | :----------------------------------------- |
 | **book.xml**             | Skeleton of book hierarchy. See [[book-xml]]|
-| [book.xml](/book-xml.md)   | Skeleton of book hierarchy. See [[book-xml]]|
+| [book.xml](https://github.com/Audiveris/audiveris-v5/wiki/book-xml)   | Skeleton of book hierarchy. See [[book-xml]]|
 | sheet#N/                   | Specific folder for sheet #N |
 | sheet#N/ **BINARY.xml**  | Run table of binarized image of sheet #N. See [[binary-xml]] |
+| sheet#N/ [BINARY.xml(https://github.com/Audiveris/audiveris-v5/wiki/binary-xml)  | Run table of binarized image of sheet #N. See [[binary-xml]] |
 | sheet#N/ **sheet#N.xml** | OMR details of sheet #N. See [[sheet#N-xml]] |
+| sheet#N/ [sheet#N.xml](https://github.com/Audiveris/audiveris-v5/wiki/sheet%23N-xml) | OMR details of sheet #N. See [[sheet#N-xml]] |
 
 
 ##<a name="memory-constraint"></a>Memory constraint
