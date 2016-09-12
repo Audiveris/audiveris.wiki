@@ -47,8 +47,6 @@ TODO: the [FooBar class] links don't work yet.
 </sheet>
 ```
 
-Elements:
-
 ##<a name="sheet"></a>sheet
 This is the global wrapping element for a [Sheet class].
 

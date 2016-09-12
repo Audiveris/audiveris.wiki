@@ -10,6 +10,8 @@ memory until the project (book) is closed.
 This is why all information here consists only in virtual references (via their IDs) to `sheet` and
 `page` entities that are not necessarily in memory.
 
+TODO: the [FooBar class] links don't work yet.
+
 ####Example
 
 ```xml
@@ -33,7 +35,7 @@ This is why all information here consists only in virtual references (via their 
 ```
 
 ##<a name="book"></a>book
-This is the global wrapping book element
+This is the global wrapping [Book class] element
 
 ###book.`software-version`
 Specification version of Audiveris software that wrote this file, using `major.minor` format.
@@ -51,7 +53,7 @@ For example we can use just the IMSLP ID for relevant files.
 <!-- sheet -->
 
 ##<a name="sheet"></a>[book](#book)/sheet
-A sheet stub.
+A sheet stub ([SheetStub class]).
 All sheet stubs elements appear in sequence, even if the corresponding sheet is invalid or has not
 yet been processed.
 
@@ -67,7 +69,7 @@ just illustrations, and this is generally detected during the SCALE step.
 Ordered list of steps already performed on this sheet.
 
 ##<a name="sheet-page"></a>[book](#book)/[sheet](#sheet)/page
-Reference to a page in its containing sheet.
+Logical reference ([PageRef class]) to a [Page class] instance in its containing sheet.
 
 ###page.`id`
 Page ID: rank (counted from 1) of this page within the sheet.
@@ -82,13 +84,13 @@ Increase of measure IDs during this page.
 <!-- score -->
 
 ##<a name="score"></a>[book](#book)/score
-A logical score (also known as movement).
+A logical score (also known as movement) implemented by [Score class].
 
 ###score.`id`
 Score ID: rank (counted from 1) of this score within the containing book.
 
 ##<a name="logical-part"></a>[book](#book)/[score](#score)/logical-part
-Definition of a logical part within the score.
+Definition of a [LogicalPart class] within the score.
 A score-level logical part will have a corresponding logical part in each of the score pages.
 
 However, a page-level logical part may lack corresponding physical part in some systems of the page.
@@ -107,7 +109,7 @@ If no part name has been OCR'ed or manually assigned, default names are generate
 where `n` is the part rank within score.
 
 ##<a name="score-page"></a>[book](#book)/[score](#score)/page
-Link to a page from its containing score
+Logical reference to a [PageRef class] from its containing score
 
 ###page.`sheet-number`
 Rank (counted from 1) of the containing sheet within book.
@@ -116,3 +118,16 @@ Rank (counted from 1) of the containing sheet within book.
 Rank (counted from 1) of this page within containing sheet.
 
 ___
+
+
+<!-- External references to Audiveris classes -->
+
+[Book class]:                   [TBD/omr/sheet/Book.html]
+[Sheet class]:                  [TBD/omr/sheet/Sheet.html]
+[SheetStub class]:              [TBD/omr/sheet/SheetStub.html]
+[Page class]:                   [TBD/omr/score/Page.html]
+[PageRef class]:                [TBD/omr/score/PageRef.html]
+[Score class]:                  [TBD/omr/score/Score.html]
+[LogicalPart class]:            [TBD/omr/score/LogicalPart.html]
+
+[FooBar class]:                 [TBD/omr/sig/relation/FooBar.html]
