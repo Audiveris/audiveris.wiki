@@ -14,20 +14,20 @@ compressed at about 90% within a zip project file, and turns out to be really sm
 
 ####Example
 
-    ```xml
-    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-    <run-table orientation="VERTICAL" width="2491" height="3513">
-        ...
-        <runs></runs>
-        ...
-        <runs>0 3074 4 89 2 2 3</runs>
-        <runs>0 3073 6 81 22</runs>
-        <runs>0 2583 1 488 8 71 37</runs>
-        <runs>0 2581 7 483 4 3 4 62 47</runs>
-        <runs>0 2108 2 470 9 90 6 293 19 71 6 6 3 56 55</runs>
-        ...
-    </run-table>
-    ```
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<run-table orientation="VERTICAL" width="2491" height="3513">
+    ...
+    <runs></runs>
+    ...
+    <runs>0 3074 4 89 2 2 3</runs>
+    <runs>0 3073 6 81 22</runs>
+    <runs>0 2583 1 488 8 71 37</runs>
+    <runs>0 2581 7 483 4 3 4 62 47</runs>
+    <runs>0 2108 2 470 9 90 6 293 19 71 6 6 3 56 55</runs>
+    ...
+</run-table>
+```
 
 ##<a name="run-table"></a>run-table
 Wrapping element for the binary run table.
