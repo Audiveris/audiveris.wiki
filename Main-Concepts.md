@@ -1,5 +1,3 @@
-#Main Concepts
-
 This document presents the main concepts used throughout Audiveris application.
 
 It is a work in progress which can still be modified or extended as new concrete needs appear.
