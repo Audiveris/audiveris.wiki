@@ -138,7 +138,7 @@ consecutive barlines, making them part of the same beam group.
     A physical note head with one stem on bottom left corner and another stem on top right corner, 
     will give birth to two separate (but "mirrored") `Head` inter instances, each linked to its 
     own `Stem`.  
-    [[https://github.com/Audiveris/docs/blob/master/images/Dichterliebe01%231-MirroredHead.png?raw=true|Mirrored Head]]  
+    [[https://github.com/Audiveris/docs/blob/master/images/Dichterliebe01%231-MirroredHead.png|Mirrored Head]]  
     In that case, each `Stem` instance with have a `head-stem` relation with its "own" `Head` and
     also a `no-exclusion` relation with the other `Head`.  
   
