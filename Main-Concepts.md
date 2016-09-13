@@ -120,6 +120,7 @@ consecutive barlines, making them part of the same beam group.
 
     A typical example is a black head interpretation and a stem interpretation nearby with a 
     suitable connection between them.  
+    [[https://github.com/Audiveris/docs/blob/master/images/batuque-HeadStem.png|Mirrored Head]]  
     This is implemented by a `head-stem` relation (an instance of [HeadStemRelation class]), whose 
     `grade` attribute formalizes the connection quality.  
     The `HeadStemRelation` class predefines a ratio for source (head) support and a ratio for target 
