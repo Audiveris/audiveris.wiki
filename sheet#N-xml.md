@@ -1270,11 +1270,11 @@ Support [TimeTopBottomRelation class] between a top number and a bottom number i
 
 ##<a name="glyph-index"></a>[sheet](#sheet)/glyph-index
 
-This is the list of definition of [Glyph class] instances *currently* handled in the sheet, 
+This is the list of definitions of [Glyph class] instances *currently* handled in the sheet, 
 ordered by ID.
 
-Remember that internally we deal with *weak* references to glyphs, that may be garbage collected
-if they are not referenced from some other entity.
+Remember that internally the index deals with *weak* references to glyphs, that may be 
+garbage-collected if they are not referenced from some other entity.
 So, from one step to another, new glyphs may enter the collection and others may get discarded.
 
 Here below is an excerpt of a glyph index, with a vertical instance (a stem actually) and a 

@@ -17,6 +17,7 @@ To jump directly to any specific topic, the reader can use the following index,
 sorted in alphabetical order:
 
 * [Containers](#containers)
+* [Filament](#filament)
 * [Glyph](#glyph)
 * [IDs](#ids)
 * [Inter](#inter)
@@ -28,8 +29,8 @@ sorted in alphabetical order:
 
 ##<a name="glyph"></a>Glyph
 
-A glyph ([Glyph class]) is nothing more than a set of foreground (black) pixels, precisely located
-in a sheet image.
+A glyph ([Glyph class]) is nothing more than an un-mutable set of foreground (black) pixels, 
+precisely located in a sheet image.
 
 It carries no shape.
 
@@ -38,7 +39,18 @@ It does not even belong to a system.
 The reason is there is no safe way to assign a glyph located in the "gutter" between two systems or
 two staves: does it belong to the upper or the lower system/staff?
 
-These restrictions on glyphs don't apply to glyph *interpretations*.
+These restrictions on glyphs don't apply to glyph *interpretations* (see [Inter](#inter)).
+
+##<a name="filament"></a>Filament
+
+As opposed to Glyph instances which are un-mutable and thus fixed in shape, some entities may vary
+as we add pixels to them.
+
+This is typically the case of [Filament class] instances which are used to incrementally define some
+long symbols such as staff lines.
+
+Such filaments are used only within a step, they are not persisted in a project file, although their
+final value may get converted to a (fixed) glyph which can then be stored.
 
 ##<a name="sample"></a>Sample
 
@@ -60,9 +72,9 @@ configuration.
 
 As opposed to a `glyph`, an `inter` belongs to a `system` and is often related to a `staff`.
 
-It carries a `shape` and a quality `grade` in (0..1) range, kind of a probability of the 
-interpretation to be correct.
-This grade is an inter *intrinsic* grade, only based on the glyph at hand in isolation.
+It carries a `shape` and a quality `grade` in (0..1) range, which can be considered as the 
+probability for the interpretation to be correct.
+This grade is an interpretation *intrinsic* grade, only based on the glyph at hand in isolation.
 
 Later, the `inter` will generally be assigned a *contextual* grade, based on the inter grade and the
 supporting relations with other inter instances nearby.
@@ -126,7 +138,7 @@ consecutive barlines, making them part of the same beam group.
     A physical note head with one stem on bottom left corner and another stem on top right corner, 
     will give birth to two separate (but "mirrored") `Head` inter instances, each linked to its 
     own `Stem`.  
-    [[https://github.com/Audiveris/docs/blob/master/images/Dichterliebe01#1-MirroredHead.png|Mirrored Head]]  
+    [[https://github.com/Audiveris/docs/blob/master/images/Dichterliebe01%231-MirroredHead.png?raw=true|Mirrored Head]]  
     In that case, each `Stem` instance with have a `head-stem` relation with its "own" `Head` and
     also a `no-exclusion` relation with the other `Head`.  
   
@@ -183,9 +195,10 @@ Several `Score` instances could be gathered into one instance of **Opus**.
 
 Unless explicitly stated otherwise, an entity ID is an integer representing the rank, *always 
 starting from 1*, within the containing object.
-Hence in Java pseudo-code, `ID == container.indexOf(entity) + 1`
 
-| Entity                |Direct container| ID from       |        comments          |
+Hence in pseudo Java code, `entity.id == container.indexOf(entity) + 1`
+
+| Entity                |Direct container| ID from       |        Comments          |
 | :-------------------: | :------------: | :-----------: | :----------------------: |
 | `Sheet` (`SheetStub`) | `Book`         | `Book`        |
 | `System`              | `Sheet`        | `Sheet`       |
@@ -276,6 +289,7 @@ ___
 
 [Book class]:                   [TBD/omr/sheet/Book.java]
 [Exclusion class]:              [TBD/omr/sig/relation/Exclusion.java]
+[Filament class]:               [TBD/omr/glyph/dynamic/Filament.java]
 [Glyph class]:                  [TBD/omr/glyph/Glyph.java]
 [HeadStemRelation class]:       [TBD/omr/sig/relation/HeadStemRelation.java]
 [Inter class]:                  [TBD/omr/sig/inter/Inter.java]
