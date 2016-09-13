@@ -221,7 +221,7 @@ Audiveris OMR processes each sheet in a pipeline manner. As of this writing, the
 Pages connection within score takes place at Book/Score level when the relevant valid sheets have 
 reached their PAGE step.
 
-[[https://github.com/Audiveris/docs/blob/master/images/Pipeline.png |Pipeline Model]]
+[[https://github.com/Audiveris/docs/blob/master/images/Pipeline.png|Pipeline Model]]
 
 The diagram above depicts the typical life cycle of an Audiveris project:
 

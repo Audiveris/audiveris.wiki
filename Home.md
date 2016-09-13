@@ -1,5 +1,5 @@
 
-[[/images/SplashLogo.png|Audiveris Logo]]
+[[https://github.com/Audiveris/docs/blob/master/images/SplashLogo.png|Audiveris Logo]]
 
 **Audiveris OMR** is an *Optical Music Recognition* engine working on images of music sheets to
 capture their symbolic content.
