@@ -14,8 +14,8 @@ project file.
 ##<a name="project-file"></a>Project file
 
 An Audiveris project file (a file with a **".omr"** extension), dedicated to one `Book`,
-is nothing more than a **Zip** archive whose content can be easily browsed (and even modified at
-*your own risk*...) via any Zip editor.
+is nothing more than a **Zip** archive whose content can be easily browsed (and even modified --
+*at your own risk!...*) via any Zip editor.
 
 Its structure is a sequence of 3 kinds of XML files as follows:
 
@@ -38,12 +38,12 @@ So, the physical and logical containments are implemented as follows:
 
 * A `Book` does not directly contain `Sheet`'s but only a sequence of **SheetStub** 
 instances (or Stub for short) with a one-to-one relationship between `SheetStub` and `Sheet`. 
-* In a similar manner, a `Score` actually contains `PageRef`'s which refer to `Page`'s.
+* In a similar manner, a `Score` actually contains **PageRef** instances which refer to `Page`'s.
 
 In the following class diagram, physical entities are displayed in blue, and logical entities in 
 yellow.
 
-[[/images/Book.png|Book Model]]
+[[https://github.com/Audiveris/docs/blob/master/images/Book.png "Book Model"|Book Model]]
 
 On the left side, the "book.xml" artifact represents the content of the *book.xml* part within an 
 Audiveris project file, and is kept in memory.

@@ -547,10 +547,8 @@ An instance of [HeadInter class] found in staff.
 children:
 [pivot](#pivot)
 
-###head.`frozen`
-Indicates that this inter cannot be called into question anymore
 ###head.`anchor`
-Kind of anchor used for template, one of:
+Defines the kind of anchor used for template, one of:
 
     CENTER            (area center)
     MIDDLE_LEFT       (X at symbol left abscissa, Y at middle)
@@ -561,6 +559,8 @@ Kind of anchor used for template, one of:
     RIGHT_STEM        (X at symbol right stem, Y at middle)
     BOTTOM_RIGHT_STEM (X at symbol right stem, Y at low stem ordinate)
 
+###head.`frozen`
+Indicates that this inter cannot be called into question anymore
 ###head.`pitch`
 Vertical pitch position on the staff.
 In a 5-line staff, 0 is mid line, -4 top line, +4 bottom line
@@ -574,8 +574,6 @@ One of:
     NOTEHEAD_VOID_SMALL
     WHOLE_NOTE_SMALL
     BREVE (not yet implemented)
-###head.`frozen`
-Indicates that this inter cannot be called into question anymore
 ###head.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
 Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
