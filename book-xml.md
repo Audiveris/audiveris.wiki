@@ -12,8 +12,6 @@ memory until the project (book) is closed.
 This is why all information here consists only in virtual references (via their IDs) to `sheet` and
 `page` entities that are not necessarily in memory.
 
-####Example
-
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <book software-version="5.0" software-revision="3685" path="D:\soft\audiveris-ng\data\examples\Dichterliebe01.pdf">

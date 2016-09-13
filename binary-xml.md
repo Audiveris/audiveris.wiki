@@ -14,9 +14,7 @@ image.
 
 Remark: Using XML format to save an image may sound an overkill in terms of size, but this file is 
 compressed at about 90% within a zip project file, and turns out to be really small
-(in fact it is smaller than the initial `.png` or `.pdf` image file!)
-
-####Example
+(in fact it is slightly smaller than the initial `.png` or `.pdf` image file!)
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -57,7 +55,7 @@ For `HORIZONTAL` orientation, it would be a row of runs, with  first sequence fo
 etc.
 
 Any sequence alternates run of foreground (black) pixels and run of background (white) pixels, etc.
-It is encoded using *Run Length Encoding* (RLE) as follows:
+It is encoded using *Run Length Encoding* ( **RLE** ) as follows:
 
 1. length of black run
 2. length of white run

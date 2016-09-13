@@ -1270,6 +1270,95 @@ Support [TimeTopBottomRelation class] between a top number and a bottom number i
 
 ##<a name="glyph-index"></a>[sheet](#sheet)/glyph-index
 
+This is the list of definition of [Glyph class] instances *currently* handled in the sheet, 
+ordered by ID.
+
+Remember that internally we deal with *weak* references to glyphs, that may be garbage collected
+if they are not referenced from some other entity.
+So, from one step to another, new glyphs may enter the collection and others may get discarded.
+
+Here below is an excerpt of a glyph index, with a vertical instance (a stem actually) and a 
+horizontal instance (a staff line).
+
+```xml
+<glyph-index>
+    ...
+    <glyph left="683" top="582" id="39">
+        <run-table orientation="VERTICAL" width="3" height="80">
+            <runs>0 5 75</runs>
+            <runs>0 4 76</runs>
+            <runs>79</runs>
+        </run-table>
+    </glyph>
+    ...
+    <glyph left="200" top="323" groups="STAFF_LINE" id="175">
+        <run-table orientation="HORIZONTAL" width="2114" height="16">
+            <runs>0 1 20 1 2 7 1</runs>
+            <runs>0 1 25 5 6 13 38 2 11 7 14 2 7 2 3 3 1 1 1 2 5 6 3</runs>
+            <runs>0 1 25 5 6 13 38 2 11 7 158 13 25 1 5 6 1 1 1 3 2 9 2 7 1 2 1 12 1</runs>
+            <runs>0 1 25 5 6 13 38 2 11 7 158 13 97 15 51 1 3 1 11 1 4 3 7 3 2 8 1</runs>
+            <runs>0 90 11 7 6 12 1 9 3 1 5 5 8 2 15 1 3 2 85 13 97 15 102 15 76 1 8 2 5 1 1 1 1 5 2 4 1 7 1</runs>
+            <runs>0 90 3 6 2 178 2 3 1 20 1 6 1 1 3 2 2 6 13 4 32 15 102 15 96 4 131 25 18 4 11 2 3 1 2 4 2 3 4 1 1 1 1 11 2 49 1</runs>
+            <runs>0 487 1 1 4 15 20 1 75 4 131 25 94 26 86 26 10 3 6 5 1 11 2 9 1 23 1</runs>
+            <runs>0 603 1 4 3 14 1 21 4 3 13 9 2 1 2 1 57 25 94 26 86 26 94 4 7 13 5 5 64 2 3 52 1</runs>
+            <runs>0 608 1 200 1 6 1 1 1 3 3 2 5 6 1 6 2 3 8 26 86 26 94 4 7 13 5 5 139 13 99 2 4 2 2 1 5 3 1 1 2 13 1</runs>
+            <runs>0 969 1 30 4 2 4 1 79 4 7 13 5 5 139 13 115 3 111 3 58 2 7 1 4 1 17 2 2 4 3 4 1 7 1</runs>
+            <runs>0 1100 1 13 2 28 1 49 8 1 2 1 4 4 4 2 8 1 2 1 1 2 28 13 13 1 101 3 111 3 94 4 125 26 20 1 3 3 3 11 4 12 1 173 1</runs>
+            <runs>0 1355 1 11 4 2 1 1 5 6 2 2 1 3 4 1 1 1 3 1 4 1 4 2 3 2 6 1 11 2 64 3 94 4 125 26 119 4 104 1 4 3 15 3 14 1 7 1 15 3 9 1 3 6 4 1 10 1 3 1 4 2 1 10 1 1 1</runs>
+            <runs>0 1566 1 4 1 5 1 3 1 4 2 1 1 1 1 1 1 4 4 4 2 1 27 1 5 1 88 26 119 4 109 3 109 4 5</runs>
+            <runs>0 1784 3 1 1 5 1 3 1 3 4 4 9 1 3 2 1 1 1 3 1 3 18 1 22 4 109 3 109 4 5</runs>
+            <runs>0 1967 1 13 2 1 1 1 3 3 4 8 1 5 2 7 2 1 1 1 2 1 17 1 56 4 5</runs>
+            <runs>0 2109 1</runs>
+        </run-table>
+    </glyph>
+    ...
+</glyph-index>
+```
+
+children:
+[glyph](#glyph)
+
+##<a name="glyph"></a>[sheet](#sheet)/[glyph-index](#glyph-index)/glyph
+A [Glyph class] instance represents a set of black pixels, precisely located in the containing image.
+
+###glyph.`left`
+Integer abscissa offset in containing image
+###glyph.`top`
+Integer ordinate offset in containing image
+###glyph.`groups`
+Optional list of groups this glyph instance is assigned to.
+Note this is not a shape, it's only a tag sometimes used internally to handle a collection of 
+symbols as a whole.
+
+Value can be any subset of:
+
+    STAFF_LINE
+    BEAM_SPOT
+    HEAD_SPOT
+    VERTICAL_SEED
+    LEDGER
+    LEDGER_CANDIDATE
+    WEAK_PART
+    SYMBOL
+    TIME_PART
+    ALTER_PART
+    DROP
+ 
+###glyph.`id`
+The glyph ID within the sheet (same ID scope as Inter instances in the same sheet).
+
+children:
+[run-table](#run-table)
+
+##<a name="run-table"></a>[sheet](#sheet)/[glyph-index](#glyph-index)/[glyph](#glyph)/run-table
+This [RunTable class] describes the locations of glyph pixels, relative to glyph top left location.
+
+The run-table orientation is rather meaningless for a glyph.
+For storage size reason, we use a vertical table if the glyph is more high than wide, and a 
+horizontal table otherwise.
+
+See the general description of a run-table in [BINARY.xml](https://github.com/Audiveris/audiveris-v5/wiki/binary-xml).
+
 ___
 
 <!-- External references to javadoc items within Java classes -->
@@ -1303,6 +1392,7 @@ ___
 [Slot class]:                   [TBD/omr/sheet/rhythm/Slot.java]
 [Voice class]:                  [TBD/omr/sheet/rhythm/Voice.java]
 [SlotVoice class]:              [TBD/omr/sheet/rhythm/Voice#SlotVoice.java]
+[RunTable class]:               [TBD/omr/run/RunTable.java]
 
 [Page class]:                   [TBD/omr/score/Page.java]
 [LogicalPart class]:            [TBD/omr/score/LogicalPart.java]

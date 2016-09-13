@@ -16,8 +16,14 @@ with the most relevant Java classes in Audiveris code.
 To jump directly to any specific topic, the reader can use the following index,
 sorted in alphabetical order:
 
-* -- TODO: fill index --
-
+* [Containers](#containers)
+* [Glyph](#glyph)
+* [IDs](#ids)
+* [Inter](#inter)
+* [Relation](#relation)
+* [Sample](#sample)
+* [SIG](#sig)
+* [Pipeline Steps](#steps)
 
 
 ##<a name="glyph"></a>Glyph
