@@ -89,4 +89,6 @@ ___
 
 <!-- External references to Audiveris classes -->
 
-[RunTable class]:                   [TBD/omr/run/RunTable.html]
+<!-- TBD = https://github.com/Audiveris/audiveris-v5/src/org/audiveris (or similar) -->
+
+[RunTable class]:                   [TBD/omr/run/RunTable.java]

@@ -121,12 +121,14 @@ ___
 
 <!-- External references to Audiveris classes -->
 
-[Book class]:                   [TBD/omr/sheet/Book.html]
-[Sheet class]:                  [TBD/omr/sheet/Sheet.html]
-[SheetStub class]:              [TBD/omr/sheet/SheetStub.html]
-[Page class]:                   [TBD/omr/score/Page.html]
-[PageRef class]:                [TBD/omr/score/PageRef.html]
-[Score class]:                  [TBD/omr/score/Score.html]
-[LogicalPart class]:            [TBD/omr/score/LogicalPart.html]
+<!-- TBD = https://github.com/Audiveris/audiveris-v5/src/org/audiveris (or similar) -->
 
-[FooBar class]:                 [TBD/omr/sig/relation/FooBar.html]
+[Book class]:                   [TBD/omr/sheet/Book.java]
+[Sheet class]:                  [TBD/omr/sheet/Sheet.java]
+[SheetStub class]:              [TBD/omr/sheet/SheetStub.java]
+[Page class]:                   [TBD/omr/score/Page.java]
+[PageRef class]:                [TBD/omr/score/PageRef.java]
+[Score class]:                  [TBD/omr/score/Score.java]
+[LogicalPart class]:            [TBD/omr/score/LogicalPart.java]
+
+[FooBar class]:                 [TBD/omr/sig/relation/FooBar.java]

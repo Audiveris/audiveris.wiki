@@ -24,6 +24,7 @@ Its structure is a sequence of 3 kinds of XML files as follows:
 | [book.xml](https://github.com/Audiveris/audiveris-v5/wiki/book-xml)                 | Skeleton of book hierarchy               |
 | sheet#N/                                                                            | Specific folder for sheet #N             |
 | sheet#N/[BINARY.xml](https://github.com/Audiveris/audiveris-v5/wiki/binary-xml)     | Run table of binarized image of sheet #N |
+| sheet#N/HEAD_SPOTS.xml                                                              | Run table of head spots for sheet #N     |
 | sheet#N/[sheet#N.xml](https://github.com/Audiveris/audiveris-v5/wiki/sheet%23N-xml) | OMR details of sheet #N                  |
 
 

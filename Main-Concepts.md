@@ -74,7 +74,8 @@ There are 3 kinds of relation:
     It tells that the two interpretations (the two `Inter` instances) cannot coexist in the final 
     configuration. So at least one of them will disappear at the next SIG reduction.
 
-    This relation is implemented by an `Exclusion` instance which carries a `Cause` information:
+    This relation is implemented by an [Exclusion class] instance which carries a `Cause`
+    information:
 
     * `OVERLAP`  
     Two interpretations that physically overlap ( *and do not explicitly support each other* ) are
@@ -102,11 +103,11 @@ consecutive barlines, making them part of the same beam group.
     A typical example is a black head interpretation and a stem interpretation nearby with a 
     suitable connection between them.  
     This is implemented by a `head-stem` relation (an instance of [HeadStemRelation class]), whose 
-    `grade` formalizes the connection quality.  
-    The HeadStemRelation class predefines a ratio for source (head) support and a ratio for target 
+    `grade` attribute formalizes the connection quality.  
+    The `HeadStemRelation` class predefines a ratio for source (head) support and a ratio for target 
     (stem) support.
-    Source and target ratios, combined with actual relation grade, increase the contextual grade of
-    their respective `Inter` instance.  
+    Source and target predefined ratios, combined with measured relation grade, increase the 
+    contextual grade of their respective `Inter` instance.  
 
     Doing so, even  rather low-quality interpretations, when well combined through supporting 
     relations, may end up with acceptable contextual quality.
@@ -118,9 +119,12 @@ consecutive barlines, making them part of the same beam group.
     *Mirrored* heads is a typical example using such `no-exclusion`:
     A physical note head with one stem on bottom left corner and another stem on top right corner, 
     will give birth to two separate (but "mirrored") `Head` inter instances, each linked to its 
-    own `Stem`.
+    own `Stem`.  
+    [[https://github.com/Audiveris/docs/blob/master/images/Dichterliebe01#1-MirroredHead.png|Mirrored Head]]  
     In that case, each `Stem` instance with have a `head-stem` relation with its "own" `Head` and
-    also a `no-exclusion` relation with the other `Head`.
+    also a `no-exclusion` relation with the other `Head`.  
+  
+    \[Side question: to which `Head` inter does the augmentation dot relate? :-) \]
 
 
 ##<a name="sig"></a>SIG
@@ -175,20 +179,20 @@ Unless explicitly stated otherwise, an entity ID is an integer representing the 
 starting from 1*, within the containing object.
 Hence in Java pseudo-code, `ID == container.indexOf(entity) + 1`
 
-| Entity                |Direct container| ID from      |        comments          |
-| :-------------------: | :------------: | :----------: | :----------------------: |
-| `Sheet` (`SheetStub`) | `Book`                        ||
-| `System`              | `Sheet`                       ||
-| `Part`                | `System`                      ||
-| `Page`                | `Sheet`                       ||
-| `Score`               | `Book`                        || and `Opus` if used       |
-| `Slot`                | `MeasureStack`                ||
-| `Voice`               | `Measure`                     || Nota: may be renamed     |
-| `Staff`               | `System`       | `Sheet`       | staves are detected before systems|
-| `MeasureStack`        | `System`       | `Page`        | measures restart from 1 at `Page` break |
-| `BeamGroup`           | `Measure`      |`MeasureStack` |                          |
-| `Glyph`               | `Sheet`                       || scope shared with `Inter`|
-| `Inter`               | `Sig`          | `Sheet`       | scope shared with `Glyph`|
+| Entity                |Direct container| ID from       |        comments          |
+| :-------------------: | :------------: | :-----------: | :----------------------: |
+| `Sheet` (`SheetStub`) | `Book`         | `Book`        |
+| `System`              | `Sheet`        | `Sheet`       |
+| `Part`                | `System`       | `System`      |
+| `Page`                | `Sheet`        | `Sheet`       |
+| `Score`               | `Book`         | `Book`        | and `Opus` if used       |
+| `Slot`                | `MeasureStack` | `MeasureStack`|
+| `Voice`               | `Measure`      | `Measure`     | Nota: may be renamed     |
+| `Glyph`               | `Sheet`        | `Sheet`       | scope shared with `Inter`|
+| `Staff`               | `System`       | **`Sheet`**  | staves are detected before systems|
+| `MeasureStack`        | `System`       | **`Page`**   | measures restart from 1 at `Page` break |
+| `BeamGroup`           | `Measure`      | **`MeasureStack`** |                          |
+| `Inter`               | `Sig`          | **`Sheet`**  | scope shared with `Glyph`|
 
 
 
@@ -262,16 +266,17 @@ status (read: no step is in progress).
 ___
 
 
-<!-- External references to javadoc items within Audiveris classes-->
+<!-- External references to Audiveris classes-->
 
-[Book class]:                   [TBD/omr/sheet/Book.html]
-[Glyph class]:                  [TBD/omr/glyph/Glyph.html]
-[Sheet class]:                  [TBD/omr/sheet/Sheet.html]
-[Score class]:                  [TBD/omr/score/Score.html]
-[Page class]:                   [TBD/omr/score/Page.html]
-[HeadStemRelation class]:       [TBD/omr/sig/relation/HeadStemRelation.html]
-[NoExclusion class]:            [TBD/omr/sig/relation/NoExclusion.html]
-[Relation class]:               [TBD/omr/sig/relation/Relation.html]
-[Inter class]:                  [TBD/omr/sig/inter/Inter.html]
-[SIGraph class]:                [TBD/omr/sig/SIGraph.html]
-[Sample class]:                 [TBD/omr/classifier/Sample.html]
+[Book class]:                   [TBD/omr/sheet/Book.java]
+[Exclusion class]:              [TBD/omr/sig/relation/Exclusion.java]
+[Glyph class]:                  [TBD/omr/glyph/Glyph.java]
+[HeadStemRelation class]:       [TBD/omr/sig/relation/HeadStemRelation.java]
+[Inter class]:                  [TBD/omr/sig/inter/Inter.java]
+[NoExclusion class]:            [TBD/omr/sig/relation/NoExclusion.java]
+[Page class]:                   [TBD/omr/score/Page.java]
+[Relation class]:               [TBD/omr/sig/relation/Relation.java]
+[SIGraph class]:                [TBD/omr/sig/SIGraph.java]
+[Sample class]:                 [TBD/omr/classifier/Sample.java]
+[Score class]:                  [TBD/omr/score/Score.java]
+[Sheet class]:                  [TBD/omr/sheet/Sheet.java]
