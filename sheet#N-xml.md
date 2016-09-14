@@ -396,7 +396,7 @@ children:
 [line](#line)
 [header](#header)
 [bar](#bar)
-[head](#head)
+[head](#staff-head)
 [rest](#staff-rest)
 
 ###staff.`id`
@@ -646,7 +646,7 @@ Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, in
 
 <!-- head -->
 
-##<a name="head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/head
+##<a name="staff-head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/head
 An instance of [HeadInter class] found in staff.
 
 ```xml
@@ -688,7 +688,7 @@ One of:
 ###head.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
 Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
-##<a name="pivot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[head](#head)/pivot
+##<a name="pivot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[head](#staff-head)/pivot
 Pivot point ([Point class]) chosen for template.
 ###pivot.`x`
 Integer abscissa of pivot
@@ -888,6 +888,12 @@ List of references of small beams this chord is linked to.
 ##<a name="measure-rest-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/rest-chord
 This instance of [RestChordInter class] defines a chord of just one rest (to be consistent with other chords).
 
+```xml
+<rest-chord grade="0.797" frozen="true" ctx-grade="0.797" staff="4" id="4211">
+    <notes>4179</notes>
+</rest-chord>
+```
+
 children:
 [notes](#rest-chord-notes)
 ###rest-chord.`frozen`
@@ -942,7 +948,7 @@ Slot ID within measure stack
 ##<a name="slots-value"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[voice](#voice)/[slots](#slots)/[entry](#slots-entry)/value
 this instance of [SlotVoice class] defines which chord represents the voice in given slot, and how.
 ###value.`chord`
-Reference of chord
+Reference of chord (head-chord or rest-chord).
 ###value.`status`
 One of:
 
@@ -975,6 +981,18 @@ for some processing of the containing system.
 ##<a name="sig"></a>[sheet](#sheet)/[page](#page)/[system](#system)/sig
 This instance of [SIGraph class] describes the *Symbol Interpretation Graph* (vertices and edges)
 for the system at hand.
+
+```xml
+<sig>
+    <inter-refs> ... </inter-refs>
+    <inter-defs>
+        ...
+    </inter-defs>
+    <relations>
+        ...
+    </relations>
+</sig>
+```
 
 children:
 [inter-refs](#inter-refs)
@@ -1040,7 +1058,6 @@ children:
 [time-pair](#time-pair)
 [time-whole](#time-whole)
 [tuplet](#tuplet)
-[void-head](#void-head)
 [wedge](#wedge)
 [whole](#whole)
 [word](#word)
@@ -1067,58 +1084,150 @@ instance of [AugmentationRelation class]) to each potentially augmented entity: 
 or other augmentation dot.
 
 ##<a name="bar-connector"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/bar-connector
-[BarConnectorInter class] defines ...
+[BarConnectorInter class] defines a concrete connector between two physical [Barline class] 
+instances.
+Remember that the [Barline class] refers only to the vertical segment of a (potentially very long)
+vertical barline, as limited by staff height. A connector is simply the portion from one staff to
+the staff below.
+
+```xml
+<bar-connector width="4.0" shape="THIN_CONNECTOR" grade="0.800" ctx-grade="0.800" id="85">
+    <median>
+        <p1 x="376.5" y="656.0"/>
+        <p2 x="376.5" y="806.0"/>
+    </median>
+</bar-connector>
+```
 
 ##<a name="beam-hook"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/beam-hook
-[BeamHookInter class] defines ...
+[BeamHookInter class] defines a (short) beam linked to a stem on only one side.
+
+```xml
+<beam-hook height="9.0" shape="BEAM_HOOK" grade="0.652" ctx-grade="0.885" id="972">
+    <median>
+        <p1 x="1812.0" y="792.0"/>
+        <p2 x="1828.0" y="792.0"/>
+    </median>
+    <chords>3274</chords>
+</beam-hook>
+```
 
 ##<a name="beam"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/beam
-[BeamInter class] defines ...
+[BeamInter class] defines a beam linked to several stems (at least one on each horizontal side, plus
+perhaps others in the middle).
+
+```xml
+<beam height="11.0" shape="BEAM" grade="0.667" ctx-grade="0.954" id="734">
+    <median>
+        <p1 x="368.0" y="432.4"/>
+        <p2 x="511.0" y="432.7"/>
+    </median>
+    <chords>2068 2069 2070</chords>
+</beam>
+```
 
 ##<a name="brace"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/brace
-[BraceInter class] defines ...
+[BraceInter class] defines a curly brace on the left side of staves, embracing 2 or more staves, to
+define either a part or a group.
+
+```xml
+<brace shape="BRACE" glyph="1" grade="0.800" ctx-grade="0.800" id="2"/>
+```
 
 ##<a name="bracket-connector"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/bracket-connector
-[BracketConnectorInter class] defines ...
+[BracketConnectorInter class] defines a concrete vertical connector between two instances of 
+[Bracket class] instances, just like a `BarConnector` between two `Barline` instances.
 
 ##<a name="bracket"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/bracket
-[BracketInter class] defines ...
+[BracketInter class] defines a bracket which is a vertical segment, often rather thick, with serifs
+on each vertical end.
+Audiveris currently recognizes a `Bracket` as such only if it embraces more than one staff.
 
 ##<a name="chord-name"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/chord-name
-[ChordNameInter class] defines ...
+[ChordNameInter class] defines a chord name indication, such as "C#m", generally located above a 
+staff and aligned with a head chord.
 
 ##<a name="clef"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/clef
-[ClefInter class] defines ...
+[ClefInter class] defines a clef.
+Clefs are most often contained by a staff header.
+They may also appear farther down a staff, generally using a smaller size.
 
 ##<a name="coda"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/coda
-[CodaInter class] defines ...
+[CodaInter class] defines a `Coda` sign.
 
 ##<a name="dynamics"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/dynamics
-[DynamicsInter class] defines ...
+[DynamicsInter class] defines a dynamics indication (forte, piano, ...)
+
+```xml
+<dynamics shape="DYNAMICS_FP" glyph="5076" grade="0.567" ctx-grade="0.567" id="5077"/>
+```
+###dynamics.`shape`
+One of:
+
+    DYNAMICS_P
+    DYNAMICS_PP
+    DYNAMICS_MP
+    DYNAMICS_F
+    DYNAMICS_FF
+    DYNAMICS_MF
+    DYNAMICS_FP
+    DYNAMICS_SF
+    DYNAMICS_SFZ
 
 ##<a name="ending"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/ending
-[EndingInter class] defines ...
+[EndingInter class] defines an ending indication. It is made of a horizontal segment above a staff,
+with a vertical leg on the left, and an optional vertical leg on the right.
 
 ##<a name="fermata-dot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/fermata-dot
-[FermataDotInter class] defines ...
+[FermataDotInter class] defines a dot considered as part of a fermata.
 
 ##<a name="fermata"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/fermata
-[FermataInter class] defines ...
+[FermataInter class] defines a `fermata` sign, above or below a staff.
+```xml
+<fermata shape="FERMATA" glyph="2746" grade="0.793" ctx-grade="0.968" staff="5" id="2747"/>
+```
+###fermata.`shape`
+Either `FERMATA` or `FERMATA_BELOW`
 
 ##<a name="fingering"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/fingering
-[FingeringInter class] defines ...
+[FingeringInter class] gives fingering indication, typically for guitar left-hand.
 
 ##<a name="flag"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/flag
-[FlagInter class] defines ...
+[FlagInter class] defines a compound of one or several flags (since they are often tightly 
+intermixed). 
+```xml
+                    <flag shape="FLAG_2" glyph="4155" grade="0.780" frozen="true" ctx-grade="0.912" id="4156"/>
+                    <flag shape="FLAG_1_UP" glyph="4161" grade="0.800" frozen="true" ctx-grade="0.921" id="4162"/>
+```
+###flag.`shape`
+One of:
+
+    FLAG_1      (Single flag down)
+    FLAG_1_UP   (Single flag up)
+    FLAG_2      (Double flag down)
+    FLAG_2_UP   (Double flag up)
+    FLAG_3      (Triple flag down)
+    FLAG_3_UP   (Triple flag up)
+    FLAG_4      (Quadruple flag down)
+    FLAG_4_UP   (Quadruple flag up)
+    FLAG_5      (Quintuple flag down)
+    FLAG_5_UP   (Quintuple flag up)
 
 ##<a name="fret"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/fret
-[FretInter class] defines ...
+[FretInter class] gives fret number indication, typically for guitar left-hand.
 
 ##<a name="head-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/head-chord
-[HeadChordInter class] defines ...
+[HeadChordInter class] defines a chord of one or several standard head(s).
+
+In a chord, all notes are assumed to have the same duration. Otherwise, the chord should be further
+split.
+
+See description of measure [head-chord](#measure-head-chord).
 
 ##<a name="head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/head
-[HeadInter class] defines ...
+[HeadInter class] defines a head (linked or not to a stem).
+
+See description in staff [head](#staff-head)
 
 ```xml
 <head anchor="LEFT_STEM" pitch="1.0" shape="NOTEHEAD_BLACK" glyph="1523" grade="0.702" mirror="1524" frozen="true" ctx-grade="0.889" staff="3" id="3289">
@@ -1127,16 +1236,90 @@ or other augmentation dot.
 ```
 
 ##<a name="key-alter"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/key-alter
-[KeyAlterInter class] defines ...
+[KeyAlterInter class] defines an alteration sign as part of a key signature.
+See header [key-alter](#header-key-alter)
 
 ##<a name="key"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/key
-[KeyInter class] defines ...
+[KeyInter class] defines a key signature.
+See header [key](#key-sig)
 
 ##<a name="lyric-item"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/lyric-item
-[LyricItemInter class] defines ...
+[LyricItemInter class] defines the smallest item within a lyric line.
+
+```xml
+<lyric-item kind="Syllable" syllabic="SINGLE" value="Im" font="S-39" shape="TEXT" glyph="3171" grade="0.733" ctx-grade="0.733" staff="4" id="3188">
+    <location x="747" y="1584"/>
+</lyric-item>
+<lyric-item kind="Syllable" syllabic="BEGIN" value="Wun" font="S-39" shape="TEXT" glyph="3175" grade="0.701" ctx-grade="0.701" staff="4" id="3189">
+    <location x="833" y="1584"/>
+</lyric-item>
+<lyric-item kind="Hyphen" value="-" font="-39" shape="TEXT" glyph="3166" grade="0.796" ctx-grade="0.796" staff="4" id="3190">
+    <location x="978" y="1584"/>
+</lyric-item>
+<lyric-item kind="Syllable" syllabic="MIDDLE" value="der" font="S-39" shape="TEXT" glyph="3176" grade="0.710" ctx-grade="0.710" staff="4" id="3191">
+    <location x="1058" y="1584"/>
+</lyric-item>
+<lyric-item kind="Hyphen" value="-" font="S-39" shape="TEXT" glyph="3167" grade="0.710" ctx-grade="0.710" staff="4" id="3192">
+    <location x="1111" y="1584"/>
+</lyric-item>
+<lyric-item kind="Syllable" syllabic="END" value="schönen" font="S-39" shape="TEXT" glyph="3182" grade="0.710" ctx-grade="0.710" staff="4" id="3193">
+    <location x="1125" y="1584"/>
+</lyric-item>
+```
+
+children:
+[location](#lyric-item-location)
+
+###lyric-item.`kind`
+Defines whether the item is a word syllable or a special indication.
+
+One of:
+        
+        Elision
+        Extension        
+        Hyphen      (between syllables)
+        Syllable
+###lyric-item.`syllabic`
+Only for a syllable item, defines how the syllable fits within the containing word if any.
+
+One of:
+
+        SINGLE  (Single-syllable word)
+        BEGIN   (Syllable that begins a word)
+        MIDDLE  (Syllable at the middle of a word)
+        END     (Syllable that ends a word)
+###lyric-item.`value`
+The UTF-8 string value of the item.
+###lyric-item.`font`
+Font indication, formatted as: \[attributes\]-size
+
+Attributes can be any subset of:
+
+    B   (Bold)
+    I   (Italic)
+    U   (Underlined)
+    M   (Monospace)
+    S   (Serif)
+    C   (Smallcaps)
+###lyric-item.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
+Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
+
+##<a name="lyric-item-location"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[lyric-item](#lyric-item)/location
+Location of item start within sheet.
+###location.`x`
+Integer abscissa of item
+###location.`y`
+Integer ordinate of item (baseline)
 
 ##<a name="lyric-line"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/lyric-line
-[LyricLineInter class] defines ...
+[LyricLineInter class] is a sentence (with "Lyrics" role) formalized as a horizontal sequence of
+[LyricItemInter class] instances.
+
+```xml
+<lyric-line number="1" font="S-42" role="Lyrics" shape="TEXT" grade="0.720" ctx-grade="0.720" staff="4" id="3205">
+    <words>3188 3189 3190 3191 3192 3193 3194 3195 3196 3197 3198 3199 3200 3201 3202 3203 3204</words>
+</lyric-line>
+```
 
 ##<a name="pedal"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/pedal
 [PedalInter class] defines ...
