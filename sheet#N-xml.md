@@ -982,7 +982,7 @@ Always `TEXT`
 Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
 ##<a name="words"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[lyric-line](#lyric-line)/words
-List of references to contained [LyricItem class] instances.
+List of references to contained [LyricItemInter class] instances.
 
 ##<a name="slur"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/slur
 [SlurInter class] represents a slur (or a tie) interpretation.
@@ -1144,9 +1144,9 @@ instance of [AugmentationRelation class]) to each potentially augmented entity: 
 or other augmentation dot.
 
 ##<a name="bar-connector"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/bar-connector
-[BarConnectorInter class] defines a concrete connector between two physical [Barline class] 
+[BarConnectorInter class] defines a concrete connector between two physical [BarlineInter class] 
 instances.
-Remember that the [Barline class] refers only to the vertical segment of a (potentially very long)
+Remember that the [BarlineInter class] refers only to the vertical segment of a (potentially very long)
 vertical barline, as limited by staff height. A connector is simply the portion from one staff to
 the staff below.
 
@@ -1196,7 +1196,7 @@ define either a part or a group.
 
 ##<a name="bracket-connector"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/bracket-connector
 [BracketConnectorInter class] defines a concrete vertical connector between two instances of 
-[Bracket class] instances, just like a `BarConnector` between two `Barline` instances.
+[BracketInter class] instances, just like a `BarConnector` between two `Barline` instances.
 
 ##<a name="bracket"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/bracket
 [BracketInter class] defines a bracket which is a vertical segment, often rather thick, with serifs
@@ -1442,13 +1442,13 @@ Roles assigned in specific sentences subclasses:
     ChordName       // for chord-name
 
 ##<a name="small-beam"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-beam
-[SmallBeamInter class] is a cue beam. Same description as [beam] but with a `SMALL_BEAM` shape.
+[SmallBeamInter class] is a cue beam. Same description as [beam](#beam) but with a `SMALL_BEAM` shape.
 
 ##<a name="small-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-chord
-[SmallChordInter class] is like a [head-chord] for cue heads.
+[SmallChordInter class] is like a [head-chord](#head-chord) for cue heads.
 
 ##<a name="small-flag"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-flag
-[SmallFlagInter class] is a  cue [flag].
+[SmallFlagInter class] is a  cue [flag](#flag).
 
 ##<a name="staccato"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/staccato
 [StaccatoInter class] defines a dot interpretation as a staccato.
@@ -1514,7 +1514,8 @@ Definition of wedge lower line
 
 ##<a name="word"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/word
 [WordInter class] defines a word within a sentence.
-See the description of [lyric-item] within a [lyric-line], which are more specific.
+See the description of [lyric-item](#lyric-item) within a [lyric-line](#lyric-line), which are 
+similar though more specific.
 ```xml
 <word value="Piano" font="S-38" shape="TEXT" glyph="3135" grade="0.647" ctx-grade="0.647" staff="2" id="3161">
     <location x="234" y="970"/>
@@ -1855,6 +1856,7 @@ ___
 [Voice class]:                  [TBD/omr/sheet/rhythm/Voice.java]
 [SlotVoice class]:              [TBD/omr/sheet/rhythm/Voice#SlotVoice.java]
 [RunTable class]:               [TBD/omr/run/RunTable.java]
+[Skew class]:                   [TBD/omr/sheet/Skew.java]
 
 [Page class]:                   [TBD/omr/score/Page.java]
 [LogicalPart class]:            [TBD/omr/score/LogicalPart.java]
