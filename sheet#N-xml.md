@@ -351,6 +351,8 @@ children:
 [staff](#staff)
 [left-barline](#part-left-barline)
 [measure](#measure)
+[lyric-line](#lyric-line)
+[slur](#slur)
 
 ###part.`id`
 Initially, this `id` is set as the rank of this part within the containing system.
@@ -956,6 +958,70 @@ One of:
     CONTINUE (chord is still active at this slot)
 
 
+##<a name="lyric-line"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/lyric-line
+[LyricLineInter class] is a sentence (with `Lyrics` role) formalized as a horizontal sequence of
+[LyricItemInter class] instances.
+
+```xml
+<lyric-line number="1" font="S-42" role="Lyrics" shape="TEXT" grade="0.720" ctx-grade="0.720" staff="4" id="3205">
+    <words>3188 3189 3190 3191 3192 3193 3194 3195 3196 3197 3198 3199 3200 3201 3202 3203 3204</words>
+</lyric-line>
+```
+
+children:
+[words](#words)
+###lyric-line.`number`
+The (1-based) number of this line within the part lyric lines.
+###lyric-line.`font`
+The most frequent font among its words
+###lyric-line.`role`
+Always `Lyrics`
+###lyric-line.`shape`
+Always `TEXT`
+###lyric-line.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
+Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
+
+##<a name="words"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[lyric-line](#lyric-line)/words
+List of references to contained [LyricItem class] instances.
+
+##<a name="slur"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/slur
+[SlurInter class] represents a slur (or a tie) interpretation.
+```xml
+<slur above="true" shape="SLUR" glyph="3469" grade="0.738" ctx-grade="0.957" id="3470">
+    <curve x1="698.0" y1="772.0" ctrlx1="844.8" ctrly1="678.6" ctrlx2="1193.7" ctrly2="663.1" x2="1337.0" y2="763.0"/>
+</slur>
+<slur above="false" tie="true" shape="SLUR" glyph="3490" grade="0.619" ctx-grade="0.924" id="3491">
+    <curve x1="784.0" y1="1082.0" ctrlx1="860.3" ctrly1="1109.2" ctrlx2="950.0" ctrly2="1098.6" x2="1029.0" y2="1087.0"/>
+</slur>
+```
+###slur.`above`
+Boolean telling whether the slur goes above or below the embraced heads.
+###slur.`tie`
+Boolean to indicate a tie, rather than a plain slur.
+###slur.`left-extension`
+Reference of slur (in previous system of the same sheet) which extends this slur.
+###slur.`right-extension`
+Reference of slur (in next system of the same sheet) which extends this slur.
+
+##<a name="curve"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[slur](#slur)/curve
+The underlying bézier curve.
+###curve.`x1`
+Abscissa of starting point
+###curve.`y1`
+Ordinate of starting point
+###curve.`ctrlx1`
+Abscissa of first control point
+###curve.`ctrly1`
+Ordinate of first control point
+###curve.`x2`
+Abscissa of ending point
+###curve.`y2`
+Ordinate of ending point
+###curve.`ctrlx2`
+Abscissa of second control point
+###curve.`ctrly2`
+Ordinate of second control point
+
 <!-- free-glyphs -->
 
 ##<a name="free-glyphs"></a>[sheet](#sheet)/[page](#page)/[system](#system)/free-glyphs
@@ -1034,21 +1100,15 @@ children:
 [fingering](#fingering)
 [flag](#flag)
 [fret](#fret)
-[head](#head)
-[head-chord](#head-chord)
 [key-alter](#key-alter)
 [key](#key)
 [lyric-item](#lyric-item)
-[lyric-line](#lyric-line)
 [pedal](#pedal)
 [plucking](#plucking)
 [repeat-dot](#repeat-dot)
-[rest-chord](#rest-chord)
-[rest](#rest)
 [segment](#segment)
 [segno](#segno)
 [sentence](#sentence)
-[slur](#slur)
 [small-beam](#small-beam)
 [small-chord](#small-chord)
 [small-flag](#small-flag)
@@ -1301,6 +1361,8 @@ Attributes can be any subset of:
     M   (Monospace)
     S   (Serif)
     C   (Smallcaps)
+###lyric-item.`shape`
+Always `TEXT`
 ###lyric-item.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
 Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
@@ -1311,83 +1373,156 @@ Integer abscissa of item
 ###location.`y`
 Integer ordinate of item (baseline)
 
-##<a name="lyric-line"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/lyric-line
-[LyricLineInter class] is a sentence (with "Lyrics" role) formalized as a horizontal sequence of
-[LyricItemInter class] instances.
+##<a name="pedal"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/pedal
+[PedalInter class] defines a pedal (start) or pedal up (stop) event.
 
 ```xml
-<lyric-line number="1" font="S-42" role="Lyrics" shape="TEXT" grade="0.720" ctx-grade="0.720" staff="4" id="3205">
-    <words>3188 3189 3190 3191 3192 3193 3194 3195 3196 3197 3198 3199 3200 3201 3202 3203 3204</words>
-</lyric-line>
+<pedal shape="PEDAL_UP_MARK" glyph="5686" grade="0.679" ctx-grade="0.679" id="5687"/>
 ```
-
-##<a name="pedal"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/pedal
-[PedalInter class] defines ...
+###pedal.`shape`
+Either `PEDAL_MARK` or `PEDAL_UP_MARK`
+###pedal.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
+Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
 ##<a name="plucking"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/plucking
-[PluckingInter class] defines ...
+[PluckingInter class] defines fingering indication typically for guitar right-hand.
+###plucking.`letter`
+Either 'p', 'm', 'i' or 'a'.
 
 ##<a name="repeat-dot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/repeat-dot
-[RepeatDotInter class] defines ...
-
-##<a name="rest-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/rest-chord
-[RestChordInter class] defines ...
-
-##<a name="rest"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/rest
-[RestInter class] defines ...
+[RepeatDotInter class] defines a repeat dot (related to a barline).
 
 ```xml
-<rest pitch="-1.5" shape="WHOLE_REST" glyph="4042" grade="0.798" frozen="true" ctx-grade="0.798" staff="1" id="4159"/>
+<repeat-dot pitch="-1.0" shape="REPEAT_DOT" glyph="2495" grade="0.798" ctx-grade="0.969" staff="1" id="2641"/>
+<repeat-dot pitch="1.0" shape="REPEAT_DOT" glyph="2496" grade="0.798" ctx-grade="0.969" staff="1" id="2643"/>
 ```
-
-##<a name="segment"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/segment
-[SegmentInter class] defines ...
+###repeat-dot.`pitch`
+-1.0 for the upper dot and +1.0 for the lower dot.
+Note that the two repeat dots in a pair support each other.
 
 ##<a name="segno"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/segno
-[SegnoInter class] defines ...
+[SegnoInter class] represents a segno (sign) interpretation.
+###segno.`shape`
+`SEGNO`
 
 ##<a name="sentence"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/sentence
-[SentenceInter class] defines ...
+[SentenceInter class] is a sentence composed of words.
 
-##<a name="slur"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/slur
-[SlurInter class] defines ...
+```xml
+<word value="DICHTERLIEBE," font="SC-43" shape="TEXT" glyph="3122" grade="0.645" ctx-grade="0.645" staff="1" id="3140">
+    <location x="973" y="202"/>
+</word>
+<word value="Op." font="S-43" shape="TEXT" glyph="3121" grade="0.735" ctx-grade="0.735" staff="1" id="3141">
+    <location x="1421" y="202"/>
+</word>
+<word value="48" font="S-43" shape="TEXT" glyph="3120" grade="0.691" ctx-grade="0.691" staff="1" id="3142">
+    <location x="1520" y="203"/>
+</word>
+<sentence font="SC-58" role="Number" shape="TEXT" grade="0.691" ctx-grade="0.691" staff="1" id="3143">
+    <words>3140 3141 3142</words>
+</sentence>
+```
+###sentence.`role`
+Refines the sentence role as one of:
+
+    UnknownRole     // unknown
+    Title           // title of the opus
+    Direction       // playing instruction
+    Number          // number for this opus
+    PartName        // name for the part
+    Creator         // creator (with no precise type)
+    CreatorArranger // creator (arranger)
+    CreatorComposer // creator (composer)
+    CreatorLyricist // creator (lyricist)
+    Rights          // copyright notice
+
+Roles assigned in specific sentences subclasses:
+
+    Lyrics          // for lyric-line
+    ChordName       // for chord-name
 
 ##<a name="small-beam"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-beam
-[SmallBeamInter class] defines ...
-
-##<a name="small-black-head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-black-head
-[SmallBlackHeadInter class] defines ...
+[SmallBeamInter class] is a cue beam. Same description as [beam] but with a `SMALL_BEAM` shape.
 
 ##<a name="small-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-chord
-[SmallChordInter class] defines ...
+[SmallChordInter class] is like a [head-chord] for cue heads.
 
 ##<a name="small-flag"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-flag
-[SmallFlagInter class] defines ...
+[SmallFlagInter class] is a  cue [flag].
 
 ##<a name="staccato"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/staccato
-[StaccatoInter class] defines ...
+[StaccatoInter class] defines a dot interpretation as a staccato.
 
 ##<a name="stem"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/stem
-[StemInter class] defines ...
+[StemInter class] defines a vertical segment as a stem.
 
-##<a name="time-number"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/time-number
-[TimeNumberInter class] defines ...
-
-##<a name="time-pair"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/time-pair
-[TimePairInter class] defines ...
-
-##<a name="time-whole"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/time-whole
-[TimeWholeInter class] defines ...
+```xml
+<stem shape="STEM" glyph="355" grade="0.788" ctx-grade="0.939" id="2746">
+    <top x="677.5" y="766.0"/>
+    <bottom x="677.5" y="835.0"/>
+</stem>
+```
+##<a name="stem-top"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[stem](#stem)/top
+Top point ([Point2D class])
+###top.`x`
+Abscissa (double)
+###top.`y`
+Ordinate (double)
+##<a name="stem-bottom"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[stem](#stem)/bottom
+Bottom point ([Point2D class])
+###bottom.`x`
+Abscissa (double)
+###bottom.`y`
+Ordinate (double)
 
 ##<a name="tuplet"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/tuplet
-[TupletInter class] defines ...
+[TupletInter class] represents a tuplet sign (3 or 6).
+Embraced chords are linked via [ChordTupletRelation class] instances.
+```xml
+<tuplet shape="TUPLET_THREE" glyph="2290" grade="0.796" frozen="true" ctx-grade="0.912" id="2712"/>
+```
+###tuplet.`shape`
+One of:
+
+    TUPLET_THREE    3
+    TUPLET_SIX      6
 
 ##<a name="wedge"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/wedge
-[WedgeInter class] defines ...
+[WedgeInter class] defines a hairpin-shape dynamic sign.
+```xml
+<wedge shape="CRESCENDO" grade="0.779" ctx-grade="0.779" id="3960">
+    <l1>
+        <p1 x="981.0" y="2337.0"/>
+        <p2 x="1275.0" y="2322.0"/>
+    </l1>
+    <l2>
+        <p1 x="981.0" y="2337.0"/>
+        <p2 x="1275.0" y="2350.0"/>
+    </l2>
+</wedge>
+```
+children:
+[l1](#l1)
+[l2](#l2)
+##wedge.`shape`
+Either `CRESCENDO` or `DIMINUENDO`
+
+##<a name="wedge-l1"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[wedge](#wedge)/l1
+Definition of wedge upper line 
+##<a name="wedge-l2"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[wedge](#wedge)/l2
+Definition of wedge lower line
 
 ##<a name="word"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/word
-[WordInter class] defines ...
-
+[WordInter class] defines a word within a sentence.
+See the description of [lyric-item] within a [lyric-line], which are more specific.
+```xml
+<word value="Piano" font="S-38" shape="TEXT" glyph="3135" grade="0.647" ctx-grade="0.647" staff="2" id="3161">
+    <location x="234" y="970"/>
+</word>
+<sentence font="S-42" role="PartName" shape="TEXT" grade="0.647" ctx-grade="0.647" staff="2" id="3162">
+    <words>3161</words>
+</sentence>
+```
 
 <!-- relations -->
 
