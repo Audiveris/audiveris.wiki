@@ -90,7 +90,7 @@ There are 3 kinds of relation:
 * **Negative** relation
 
     It tells that the two interpretations (the two `Inter` instances) cannot coexist in the final 
-    configuration. So at least one of them will disappear at the next SIG reduction.
+    configuration. So at least one of them will disappear at the next [SIG](#sig) reduction.
 
     This relation is implemented by an [Exclusion class] instance which carries a `Cause`
     information:
@@ -123,27 +123,29 @@ consecutive barlines, making them part of the same beam group.
     [[https://github.com/Audiveris/docs/blob/master/images/batuque-HeadStem.png|Mirrored Head]]  
     This is implemented by a `head-stem` relation (an instance of [HeadStemRelation class]), whose 
     `grade` attribute formalizes the connection quality.  
-    The `HeadStemRelation` class predefines a ratio for source (head) support and a ratio for target 
-    (stem) support.
+    As a supporting relation, the `HeadStemRelation` class predefines a support ratio for source
+    (here a `head`) and a support ratio for target (here a `stem`).
     Source and target predefined ratios, combined with measured relation grade, increase the 
     contextual grade of their respective `Inter` instance.  
 
     Doing so, even  rather low-quality interpretations, when well combined through supporting 
     relations, may end up with acceptable contextual quality.
 
-    The `no-exclusion` relation ([NoExclusion class]) is a special supporting relation with 
-    predefined ratios set to 0.
-    Its purpose is simply to tell that the source and target interpretations do not exclude one
-    another ( *although they may physically overlap* ).  
-    *Mirrored* heads is a typical example using such `no-exclusion`:
-    A physical note head with one stem on bottom left corner and another stem on top right corner, 
-    will give birth to two separate (but "mirrored") `Head` inter instances, each linked to its 
-    own `Stem`.  
-    [[https://github.com/Audiveris/docs/blob/master/images/Dichterliebe01%231-MirroredHead.png|Mirrored Head]]  
-    In that case, each `Stem` instance with have a `head-stem` relation with its "own" `Head` and
-    also a `no-exclusion` relation with the other `Head`.  
-  
-    \[Side question: to which `Head` inter does the augmentation dot relate? :-) \]
+### No-Exclusion relation
+
+The `no-exclusion` relation ([NoExclusion class]) is a special supporting relation with 
+predefined ratios set to 0.
+Its purpose is simply to tell that the source and target interpretations do not exclude one
+another ( *although they may physically overlap* ).  
+*Mirrored* heads is a typical example using such `no-exclusion`:
+A physical note head with one stem on bottom left corner and another stem on top right corner, 
+will give birth to two separate (but "mirrored") `Head` inter instances, each linked to its 
+own `Stem`.  
+[[https://github.com/Audiveris/docs/blob/master/images/Dichterliebe01%231-MirroredHead.png|Mirrored Head]]  
+In that case, each `Stem` instance with have a `head-stem` relation with its "own" `Head` and
+also a `no-exclusion` relation with the other `Head`.  
+
+\[Side question: to which `Head` inter does the augmentation dot relate? :-) \]
 
 
 ##<a name="sig"></a>SIG
@@ -209,10 +211,10 @@ Hence in pseudo Java code, `entity.id == container.indexOf(entity) + 1`
 | `Slot`                | `MeasureStack` | `MeasureStack`|
 | `Voice`               | `Measure`      | `Measure`     | Nota: may be renamed     |
 | `Glyph`               | `Sheet`        | `Sheet`       | scope shared with `Inter`|
-| `Staff`               | `System`       | **`Sheet`**  | staves are detected before systems|
-| `MeasureStack`        | `System`       | **`Page`**   | measures restart from 1 at `Page` break |
-| `BeamGroup`           | `Measure`      | **`MeasureStack`** |                          |
-| `Inter`               | `Sig`          | **`Sheet`**  | scope shared with `Glyph`|
+| `Staff`               | `System`       | <u><b>`Sheet`</b></u>  | staves are detected before systems|
+| `MeasureStack`        | `System`       | <u><b>`Page`</b></u>   | measures restart from 1 at `Page` break |
+| `BeamGroup`           | `Measure`      | <u><b>`MeasureStack`</b></u> |                          |
+| `Inter`               | `Sig`          | <u><b>`Sheet`</b></u>  | scope shared with `Glyph`|
 
 
 
@@ -266,15 +268,16 @@ This would be possible at the cost of implementing some kind of "transactional" 
     * We can also save data at end of step S-1, and reload from the saved project file.
 
 
-* From OMR point of view, the smallest processing increment is to run a given step on a given 
-sheet. But there are convenient ways to process, for example:
+* From OMR engine point of view, the smallest processing increment is to run a given step on a given 
+sheet. But there are also convenient ways to process, for example:
     * all steps for a given sheet,
     * a given step for all book sheets, 
     * all steps for all book sheets.  
 
-* Scheduling is always a compromise between elapse time and limitation of CPU and memory resources.
+* Depending on which resources are most critical between elapsed time, CPU and memory, several 
+options are available for engine internal scheduling:
     * Sheets can be processed sequentially or in parallel,
-    * Within certain steps, systems can be processed in parallel if so desired.
+    * Within certain steps, systems of a sheet can be processed in parallel if so desired.
 
 * Any external program can read the project data it needs, provided that OMR has reached a stable 
 status (read: no step is in progress).
@@ -282,8 +285,6 @@ status (read: no step is in progress).
     location in original image for easy online tracking. 
     * Another example is to export a given movement (score) of a book into a MusicXML file or 
     on-the-fly as a data stream to a sequencer.
-
-___
 
 
 <!-- External references to Audiveris classes-->

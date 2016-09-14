@@ -104,6 +104,14 @@ Path to the corresponding XML file within the sheet folder.
 
 ##<a name="scale"></a>[sheet](#sheet)/scale
 All sheet scaling informations are gathered in an instance of [Scale class].
+```xml
+<scale>
+    <line min="2" main="3" max="4"/>
+    <interline min="18" main="19" max="19"/>
+    <beam main-thickness="10" mean-distance="14.1" sigma-distance="0.3"/>
+    <stem main-thickness="2" max-thickness="4"/>
+</scale>
+```
 
 children:
 [line](#line)
@@ -205,6 +213,31 @@ Name assigned to this logical part
 
 ##<a name="system"></a>[sheet](#sheet)/[page](#page)/system
 Describes a system in page as an instance of [SystemInfo class].
+```xml
+<system id="1" indented="true">
+    <stack id="0" left="377" right="745" special="PICKUP" expected="1/2" duration="1/16">
+        ...
+    </stack>
+    <stack id="1" left="745" right="1279" expected="1/2" duration="1/2">
+        ...
+    </stack>
+    <stack id="2" left="1279" right="1868" expected="1/2" duration="1/2">
+        ...
+    </stack>
+    ...
+    <part id="1" name="Voice">
+        ...
+    </part>
+    ...
+    <part id="2" name="Piano">
+        ...
+    </part>
+    <free-glyphs> ... </free-glyphs>
+    <sig>
+        ...
+    </sig>
+</system>
+```
 
 children:
 [stack](#stack)
@@ -227,7 +260,8 @@ As a `measure` is strictly speaking vertically limited by its enclosing `part`, 
 implemented by [MeasureStack class] is a vertical stack of aligned measures in a `system`, going from 
 system top staff to system bottom staff.
 
-Vertical alignments within a stack (thus across parts) are typically used by RHYTHMS step.
+Vertical alignments within a stack (thus across parts) are typically used to help detect time slots
+by the `RHYTHMS` step.
 
 ```xml
 <stack id="0" left="377" right="745" special="PICKUP" expected="1/2" duration="1/16">
@@ -254,10 +288,12 @@ children:
 ###stack.`id`
 Integer part of measure (stack) ID within the containing `page`.
 
-Value can be 0 for a pickup measure.
+Special cases:
 
-First and second halves of a repeat measure can share the same integer value (`n` for first half and
-`Xn` for the second half).
+* Value can be 0 for a pickup measure (stack).
+
+* First and second halves of a repeat measure (stack) can share the same integer value
+(`n` for first half and `Xn` for second half).
 
 ###stack.`left`
 Minimum left abscissa, across all stack staves
@@ -266,16 +302,17 @@ Minimum left abscissa, across all stack staves
 Maximum right abscissa, across all stack staves
 
 ###stack.`special`
-This attribute indicates a special measure (`PICKUP`, `FIRST_HALF`, `SECOND_HALF` or `CAUTIONARY`)
+This attribute indicates a special measure (stack)
+(`PICKUP`, `FIRST_HALF`, `SECOND_HALF` or `CAUTIONARY`)
 
 ###stack.`expected`
 Theoretical rational value of measure stack duration, based on time signature
 
 ###stack.`duration`
-Actual rational value of measure stack duration, based on measure content
+Actual rational value of measure stack duration, based on measure (stack) content
 
 ###stack.`repeat`
-A repeat attribute is present when the measure (stack) contains a repeat sign
+A `repeat` attribute is present when the measure (stack) contains a repeat sign
 (value can be `LEFT` or `RIGHT` or both).
 
 ##<a name="slot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[stack](#stack)/slot
@@ -283,7 +320,7 @@ Definition of a time [Slot class] in the measure stack.
 ###slot.`id`
 Rank of time slot within containing stack
 ###slot.`x-offset`
-Integer abscissa offset within measure
+Integer abscissa offset since measure start
 ###slot.`time-offset`
 Rational value of time offset since measure start
 
@@ -292,6 +329,24 @@ Rational value of time offset since measure start
 ##<a name="part"></a>[sheet](#sheet)/[page](#page)/[system](#system)/part
 A physical [Part class] (sequence of staves, related to a single instrument) in a system.
 
+```xml
+<part id="1" name="Voice">
+    <staff id="1" left="378" right="2397">
+        ...
+    </staff>
+    ...
+    <left-barline>
+        <staff-barline>8</staff-barline>
+    </left-barline>
+    <measure id="0">
+        ...
+    </measure>
+    <measure id="1">
+        ...
+    </measure>
+    ...
+</part>
+```
 children:
 [staff](#staff)
 [left-barline](#part-left-barline)
@@ -313,6 +368,30 @@ format.
 ##<a name="staff"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/staff
 A [Staff class] instance (with imposed number of 5 lines today), and all its related material.
 
+```xml
+<staff id="2" left="378" right="2397">
+    <line thickness="2.7" glyph="108">
+        ...
+    </line>
+    <line thickness="1.8" glyph="109">
+        ...
+    </line>
+    ...
+    <header start="379" stop="592">
+        ...
+    </header>
+    <bar staff-end="LEFT" width="4.0" shape="THIN_BARLINE" glyph="7" grade="0.800" ctx-grade="0.967" staff="2" id="19">
+        ...
+    </bar>
+    ...
+    <head anchor="RIGHT_STEM" pitch="-5.0" shape="NOTEHEAD_BLACK" glyph="1278" grade="0.671" frozen="true" ctx-grade="0.874" staff="2" id="1279">
+        ...
+    </head>
+    ...
+    <rest pitch="-5.6" shape="ONE_16TH_REST" glyph="4084" grade="0.800" frozen="true" ctx-grade="0.800" staff="2" id="4166"/>
+    ...
+</staff>
+```
 children:
 [line](#line)
 [header](#header)
@@ -433,7 +512,12 @@ Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, in
 
 ##<a name="header-time-pair"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/time-pair
 Element for a time signature defined as a pair ([TimePairInter class]) of numbers: numerator and denominator.
-
+```xml
+<time-pair time-rational="2/4" grade="0.796" ctx-grade="0.796" staff="1" id="250">
+    <number side="TOP" value="2" shape="TIME_TWO" glyph="232" grade="0.795" ctx-grade="0.951" staff="1" id="233"/>
+    <number side="BOTTOM" value="4" shape="TIME_FOUR" glyph="235" grade="0.798" ctx-grade="0.952" staff="1" id="236"/>
+</time-pair>
+```
 children:
 [number](#time-pair-number)
 
@@ -455,8 +539,20 @@ One element for each number ([TimeNumberInter class]) in pair
 ###number.`value`
 Integer value of the number sign.
 ###number.`shape`
-`TIME_ONE`, `TIME_TWO`, `TIME_THREE`, `TIME_FOUR`, `TIME_FIVE`, `TIME_SIX`, `TIME_SEVEN`, 
-`TIME_EIGHT`, `TIME_NINE`, `TIME_TWELVE` or `TIME_SIXTEEN`
+One of:
+
+    TIME_ONE        1
+    TIME_TWO        2
+    TIME_THREE      3
+    TIME_FOUR       4
+    TIME_FIVE       5
+    TIME_SIX        6
+    TIME_SEVEN      7
+    TIME_EIGHT      8
+    TIME_NINE       9
+    TIME_TWELVE    12
+    TIME_SIXTEEN   16
+
 ###number.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
 Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
@@ -513,6 +609,21 @@ Ordinate (double)
 ##<a name="ledgers"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/ledgers
 This optional element defines all ledgers for the staff, organized according to their vertical 
 position with respect to the staff.
+
+```xml
+<ledgers>
+    <ledgers-entry index="-1">
+        <ledger shape="LEDGER" glyph="1066" grade="0.765" ctx-grade="0.765" staff="6" id="1067"/>
+        <ledger shape="LEDGER" glyph="1074" grade="0.765" ctx-grade="0.765" staff="6" id="1075"/>
+        <ledger shape="LEDGER" glyph="1068" grade="0.765" ctx-grade="0.765" staff="6" id="1069"/>
+        <ledger shape="LEDGER" glyph="1070" grade="0.765" ctx-grade="0.765" staff="6" id="1071"/>
+    </ledgers-entry>
+    <ledgers-entry index="1">
+        <ledger shape="LEDGER" glyph="1080" grade="0.765" ctx-grade="0.765" staff="6" id="1081"/>
+        <ledger shape="LEDGER" glyph="1082" grade="0.765" ctx-grade="0.765" staff="6" id="1083"/>
+    </ledgers-entry>
+</ledgers>
+```
 
 children:
 [ledgers-entry](#ledgers-entry)
@@ -588,6 +699,9 @@ Integer ordinate of pivot
 
 ##<a name="staff-rest"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/rest
 Defines a rest sign ([RestInter class]).
+```xml
+<rest pitch="0.5" shape="ONE_16TH_REST" glyph="4003" grade="0.800" frozen="true" ctx-grade="0.800" staff="1" id="4152"/>
+```
 ###rest.`frozen`
 Indicates that this inter cannot be called into question anymore
 ###rest.`pitch`
@@ -614,6 +728,16 @@ Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, in
 Optional element to define the logical barline, if any, on left side of the part.
 A part logical barline ([PartBarline class]) is a vertical sequence of one or several staff logical 
 barlines, one for each staff within this part.
+
+```xml
+<left-barline>
+    <staff-barline>24 26</staff-barline>
+    <staff-barline>50 52</staff-barline>
+</left-barline>
+```
+
+children:
+[staff-barline](#staff-barline)
 
 ##<a name="staff-barline"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[left-barline](#part-left-barline)/staff-barline
 A staff logical barline ([StaffBarline class]) is a horizontal sequence of one or several (staff) 
@@ -698,6 +822,9 @@ Same as [part/left-barline](#part-left-barline)
 List of groups of beams in this measure.
 A "group" of beams ([BeamGroup class]) is a set of beams inter-connected via stems.
 
+children:
+[beams](#beams)
+
 ###beam-group.`id`
 Rank of this beam group within containing measure.
 
@@ -709,7 +836,20 @@ This element lists the references of the beams (subclasses of [AbstractBeamInter
 in the group.
 
 ##<a name="measure-head-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/head-chord
-This instance of [HeadChordInter class] defines a chord of one or several head(s).
+This instance of [HeadChordInter class] defines a chord of one or several standard head(s).
+
+```xml
+<head-chord stem="5768" grade="0.886" ctx-grade="0.886" staff="1" id="6744">
+    <notes>2308 2172</notes>
+    <beams>1282 1283</beams>
+</head-chord>
+```
+children:
+[notes](#head-chord-notes)
+[beams](#head-chord-beams)
+
+###head-chord.`stem`
+Reference of chord stem, if any.
 ###head-chord.`frozen`
 Indicates that this inter cannot be called into question anymore
 ###head-chord.`grade`
@@ -720,14 +860,18 @@ ID assigned to this inter
 ##<a name="head-chord-notes"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[head-chord](#head-chord)/notes
 List of references of heads in the chord.
 
-##<a name="head-chord-stem"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[head-chord](#head-chord)/stem
-Reference of chord stem, if any.
-
 ##<a name="head-chord-beams"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[head-chord](#head-chord)/beams
 List of references of beams this chord is linked to.
 
 ##<a name="measure-small-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/small-chord
 This instance of [SmallChordInter class] defines a chord of one or several cue heads.
+
+children:
+[notes](#small-chord-notes)
+[beams](#small-chord-beams)
+
+###small-chord.`stem`
+Reference of chord stem, if any.
 ###small-chord.`frozen`
 Indicates that this inter cannot be called into question anymore
 ###small-chord.`grade`
@@ -738,14 +882,14 @@ ID assigned to this inter
 ##<a name="small-chord-notes"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[small-chord](#small-chord)/notes
 List of references of cue heads in the chord.
 
-##<a name="small-chord-stem"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[small-chord](#small-chord)/stem
-Reference of chord stem, if any.
-
 ##<a name="small-chord-beams"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[small-chord](#small-chord)/beams
 List of references of small beams this chord is linked to.
 
 ##<a name="measure-rest-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/rest-chord
 This instance of [RestChordInter class] defines a chord of just one rest (to be consistent with other chords).
+
+children:
+[notes](#rest-chord-notes)
 ###rest-chord.`frozen`
 Indicates that this inter cannot be called into question anymore
 ###rest-chord.`grade`
@@ -754,7 +898,7 @@ Grade computed for this inter
 ID assigned to this inter
 
 ##<a name="rest-chord-notes"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[head-chord](#head-chord)/notes
-Reference of the chord rest.
+Reference of the chord (single) rest.
 
 <!-- voice -->
 

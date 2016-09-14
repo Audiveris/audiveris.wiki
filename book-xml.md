@@ -3,7 +3,7 @@ ___
 
 #"book.xml" file of a project structure
 
-TODO: the [FooBar class] links don't work yet.
+TODO: the [FooBar class] links to Java source don't work yet.
 
 This file represents the skeleton of a `Book` hierarchy.
 

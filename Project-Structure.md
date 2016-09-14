@@ -6,27 +6,32 @@ This project can be stored to disk as a project file and reloaded later.
 The project file is merely the result of the XML marshalling of a book and its sheets, so there
 is no logical difference in the project structure in memory and on disk.
 
-A project structure is specific to Audiveris software, but it is not opaque and is meant for public
-access, either via Audiveris API or by direct extraction of project XML fragments.
-Hence, project structure will be further described below, based on the concrete structure of a
-project file.
+The internal project structure is specific to Audiveris software, but it is not opaque and is meant
+for public access, either via Audiveris API or by direct extraction of project XML fragments.
+
+Project structure will be further described below, following the concrete structure of a project 
+file.
 
 ##<a name="project-file"></a>Project file
 
-An Audiveris project file (a file with a **".omr"** extension), dedicated to one `Book`,
+An Audiveris project file (a file with a **".omr"** extension), dedicated to one `Book` hierarchy,
 is nothing more than a **Zip** archive whose content can be easily browsed (and even modified --
-*at your own risk!...*) via any Zip editor.
+*at your own risk!...*) via any Zip reader or editor.
 
 Its structure is a sequence of 3 kinds of XML files as follows:
 
 | File Name                                                                           | Content                                  |
 | :-------------------------------------------------------------------------------:   | :--------------------------------------- |
-| [book.xml](https://github.com/Audiveris/audiveris-v5/wiki/book-xml)                 | Skeleton of book hierarchy               |
+| [book.xml](https://github.com/Audiveris/audiveris-v5/wiki/book-xml)                 | The skeleton of book hierarchy           |
 | sheet#N/                                                                            | Specific folder for sheet #N             |
 | sheet#N/[BINARY.xml](https://github.com/Audiveris/audiveris-v5/wiki/binary-xml)     | Run table of binarized image of sheet #N |
 | sheet#N/HEAD_SPOTS.xml                                                              | Run table of head spots for sheet #N     |
-| sheet#N/[sheet#N.xml](https://github.com/Audiveris/audiveris-v5/wiki/sheet%23N-xml) | OMR details of sheet #N                  |
+| sheet#N/[sheet#N.xml](https://github.com/Audiveris/audiveris-v5/wiki/sheet%23N-xml) | OMR details for sheet #N                 |
 
+The `HEAD_SPOTS` run table is a temporary information carried over from `BEAMS` step to `HEADS` 
+step. It takes advantage of the image processing performed during the `BEAMS` step to provide the
+image areas (spots) where black heads are likely to be recognized. 
+This data is discarded at end of `HEADS` step.
 
 ##<a name="memory-constraint"></a>Memory constraint
 
@@ -36,6 +41,7 @@ In terms of Audiveris project file, this means that just the *book.xml* part is 
 while the various *sheet#N/BINARY.xml* and *sheet#N/sheet#N.xml* are loaded on demand.
 
 So, the physical and logical containments are implemented as follows:
+(see [Containers](https://github.com/Audiveris/audiveris-v5/wiki/Main-Concepts#containers))
 
 * A `Book` does not directly contain `Sheet`'s but only a sequence of **SheetStub** 
 instances (or Stub for short) with a one-to-one relationship between `SheetStub` and `Sheet`. 
