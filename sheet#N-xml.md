@@ -3,12 +3,11 @@ ___
 
 # "sheet#N.xml" file of a project structure
 
-TODO: the [FooBar class] links don't work yet.  
-TODO: Many Inter definitions are still missing.
+TODO: the [FooBar class] links don't work yet.
 
-This is the detailed persistent OMR data for sheet #N.
+This document describes the detailed persistent OMR data for sheet #N.
 
-(NOTA: the following example is an abstract shortened at `system` level)
+Here is example abstract shortened at `system` level:
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <sheet last-persistent-id="4295" number="1">
@@ -46,14 +45,169 @@ This is the detailed persistent OMR data for sheet #N.
 </sheet>
 ```
 
+It would be rather boring to read the whole document sequentially, since it goes through the whole
+list of elements and attributes in the order as they appear in the "sheet#N.xml" file of an 
+Audiveris project.
+
+Here is an alphabetical index with direct access to each element:
+
+[alter](#alter),
+[alter-head](#alter-head),
+[augmentation](#augmentation),
+[augmentation-dot](#augmentation-dot),
+[bar](#bar),
+[bar-connection](#bar-connection),
+[bar-connector](#bar-connector),
+[bar-group](#bar-group),
+[bass](#bass),
+[beam@scale](#scale-beam),
+[beam](#beam),
+[beam-group](#beam-group),
+[beam-head](#beam-head),
+[beam-hook](#beam-hook),
+[beams@head-chord](#head-chord-beams),
+[beams@small-chord](#small-chord-beams),
+[beams](#beams),
+[beam-stem](#beam-stem),
+[bottom](#stem-bottom),
+[brace](#brace),
+[bracket](#bracket),
+[bracket-connector](#bracket-connector),
+[chord-dynamics](#chord-dynamics),
+[chord-name relation](#chord-name-rel),
+[chord-name](#chord-name),
+[chord-pedal](#chord-pedal),
+[chord-sentence](#chord-sentence),
+[chord-staccato](#chord-staccato),
+[chord-syllable](#chord-syllable),
+[chord-tuplet](#chord-tuplet),
+[chord-wedge](#chord-wedge),
+[clef](#clef),
+[clef-key](#clef-key),
+[coda](#coda),
+[coda-bar](#coda-bar),
+[curve](#curve),
+[degree](#degree),
+[dot-fermata](#dot-fermata),
+[double-dot](#double-dot),
+[dynamics](#dynamics),
+[ending](#ending),
+[ending-bar](#ending-bar),
+[ending-sentence](#ending-sentence),
+[entry@slots](#slots-entry),
+[entry@tables](#tables-entry),
+[exclusion](#exclusion),
+[extension-point@beam](#beam-extension-point),
+[extension-point@flag](#flag-extension-point),
+[extension-point@head](#head-extension-point),
+[fermata](#fermata),
+[fermata-bar](#fermata-bar),
+[fermata-chord](#fermata-chord),
+[fermata-dot](#fermata-dot),
+[fermata-note](#fermata-note),
+[fingering](#fingering),
+[flag](#flag),
+[flag-stem](#flag-stem),
+[free-glyphs](#free-glyphs),
+[fret](#fret),
+[glyph](#glyph),
+[glyph-index](#glyph-index),
+[head](#head),
+[head-chord](#head-chord),
+[header](#header),
+[head-stem](#head-stem),
+[inter-defs](#inter-defs),
+[interline](#interline),
+[inter-refs](#inter-refs),
+[key@slots](#slots-key),
+[key@tables](#tables-key),
+[key](#key-sig),
+[key-alter](#key-alter),
+[key-alters](#key-alters),
+[l1](#wedge-l1),
+[l2](#wedge-l2),
+[ledger](#ledger),
+[ledgers](#ledgers),
+[ledgers-entry](#ledgers-entry),
+[left-barline@measure](#measure-left-barline),
+[left-barline@part](#part-left-barline),
+[line@scale](#scale-line),
+[line@staff](#staff-line),
+[logical-part](#logical-part),
+[lyric-item](#lyric-item),
+[lyric-line](#lyric-line),
+[measure](#measure),
+[median](#median),
+[mid-barline](#measure-mid-barline),
+[no-exclusion](#no-exclusion),
+[notes@head-chord](#head-chord-notes),
+[notes@rest-chord](#rest-chord-notes),
+[notes@small-chord](#small-chord-notes),
+[number](#time-pair-number),
+[p1](#p1),
+[p2](#p2),
+[page](#page),
+[part](#part),
+[pedal](#pedal),
+[picture](#picture),
+[pivot](#pivot),
+[plucking](#plucking),
+[point](#point),
+[relation](#relation),
+[relations](#relations),
+[repeat-dot](#repeat-dot),
+[repeat-dot-bar](#repeat-dot-bar),
+[repeat-dot-pair](#repeat-dot-pair),
+[rest](#rest),
+[rest-chord](#rest-chord),
+[right-barline](#measure-right-barline),
+[root](#root),
+[run-table](#run-table),
+[scale](#scale),
+[second-interline](#second-interline),
+[segno](#segno),
+[segno-bar](#segno-bar),
+[sentence](#sentence),
+[sheet](#sheet),
+[sig](#sig),
+[skew](#skew),
+[slot](#slot),
+[slots](#slots),
+[slur](#slur),
+[slur-head](#slur-head),
+[small-beam](#small-beam),
+[small-chord](#small-chord),
+[small-flag](#small-flag),
+[staccato](#staccato),
+[stack](#stack),
+[staff](#staff),
+[staff-barline](#staff-barline),
+[stem@scale](#scale-stem),
+[stem](#stem),
+[stem-alignment](#stem-alignment),
+[system](#system),
+[tables](#tables),
+[time-pair](#time-pair),
+[time-top-bottom](#time-top-bottom),
+[time-whole](#time-whole),
+[top](#stem-top),
+[tuplet](#tuplet),
+[value@slots](#slots-value),
+[value@tables](#tables-value),
+[voice](#voice),
+[wedge](#wedge),
+[whole-rest-chord](#whole-rest-chord),
+[words](#words)
+
+
 ##<a name="sheet"></a>sheet
 This is the global wrapping element for a [Sheet class].
 
 children:
-[picture](#picture)
-[scale](#scale)
-[skew](#skew)
-[page](#page) 
+[picture](#picture),
+[scale](#scale),
+[skew](#skew),
+[page](#page),
 [glyph-index](#glyph-index) 
 
 ###sheet.`number`
@@ -88,7 +242,7 @@ children:
 One entry per table
 
 children:
-[key](#tables-key)
+[key](#tables-key),
 [value](#tables-value)
 
 ##<a name="tables-key"></a>[sheet](#sheet)/[picture](#picture)/[tables](#tables)/[entry](#tables-entry)/key
@@ -114,10 +268,10 @@ All sheet scaling informations are gathered in an instance of [Scale class].
 ```
 
 children:
-[line](#scale-line)
-[interline](#interline)
-[second-interline](#second-interline)
-[beam](#scale-beam)
+[line](#scale-line),
+[interline](#interline),
+[second-interline](#second-interline),
+[beam](#scale-beam),
 [stem](#scale-stem)
 
 ##<a name="scale-line"></a>[sheet](#sheet)/[scale](#scale)/line
@@ -188,7 +342,7 @@ But an invalid sheet will contain no page at all.
 And a sheet with a movement start in the middle of the sheet will contain two pages.
 
 children:
-[logical-part](#logical-part)
+[logical-part](#logical-part),
 [system](#system)
 
 ###page.`id`
@@ -240,9 +394,9 @@ Describes a system in page as an instance of [SystemInfo class].
 ```
 
 children:
-[stack](#stack)
-[part](#part)
-[free-glyphs](#free-glyphs)
+[stack](#stack),
+[part](#part),
+[free-glyphs](#free-glyphs),
 [sig](#sig)
 
 ###system.`id`
@@ -348,10 +502,10 @@ A physical [Part class] (sequence of staves, related to a single instrument) in 
 </part>
 ```
 children:
-[staff](#staff)
-[left-barline](#part-left-barline)
-[measure](#measure)
-[lyric-line](#lyric-line)
+[staff](#staff),
+[left-barline](#part-left-barline),
+[measure](#measure),
+[lyric-line](#lyric-line),
 [slur](#slur)
 
 ###part.`id`
@@ -395,10 +549,10 @@ A [Staff class] instance (with imposed number of 5 lines today), and all its rel
 </staff>
 ```
 children:
-[line](#staff-line)
-[header](#header)
-[bar](#bar)
-[head](#head)
+[line](#staff-line),
+[header](#header),
+[bar](#bar),
+[head](#head),
 [rest](#rest)
 
 ###staff.`id`
@@ -451,9 +605,9 @@ sequence of a clef, perhaps followed by a key signature, perhaps followed by a t
 </header>
 ```
 children:
-[clef](#clef)
-[key](#key-sig)
-[time-whole](time-whole)
+[clef](#clef),
+[key](#key-sig),
+[time-whole](time-whole),
 [time-pair](time-pair)
 
 ###header.`start`
@@ -589,7 +743,7 @@ Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, in
 Definition of median segment ([Line2D class]) of the barline
 
 children:
-[p1](#p1)
+[p1](#p1),
 [p2](#p2)
 
 ##<a name="p1"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[bar](#bar)/[median](#median)/p1
@@ -790,13 +944,13 @@ and last staves of the containing part and horizontally by left and right barlin
 ```
 
 children:
-[left-barline](#measure-left-barline)
-[mid-barline](#measure-mid-barline)
-[right-barline](#measure-right-barline)
-[beam-group](#beam-group)
-[head-chord](#head-chord)
-[small-chord](#small-chord)
-[rest-chord](#rest-chord)
+[left-barline](#measure-left-barline),
+[mid-barline](#measure-mid-barline),
+[right-barline](#measure-right-barline),
+[beam-group](#beam-group),
+[head-chord](#head-chord),
+[small-chord](#small-chord),
+[rest-chord](#rest-chord),
 [voice](#voice)
 
 ###measure.`id`
@@ -850,7 +1004,7 @@ split.
 </head-chord>
 ```
 children:
-[notes](#head-chord-notes)
+[notes](#head-chord-notes),
 [beams](#head-chord-beams)
 
 ###head-chord.`stem`
@@ -872,7 +1026,7 @@ List of references of beams this chord is linked to.
 This instance of [SmallChordInter class] defines a chord of one or several cue heads.
 
 children:
-[notes](#small-chord-notes)
+[notes](#small-chord-notes),
 [beams](#small-chord-beams)
 
 ###small-chord.`stem`
@@ -1055,8 +1209,8 @@ for the system at hand.
 ```
 
 children:
-[inter-refs](#inter-refs)
-[inter-defs](#inter-defs)
+[inter-refs](#inter-refs),
+[inter-defs](#inter-defs),
 [relations](#relations)
 
 ##<a name="inter-refs"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/inter-refs
@@ -1078,47 +1232,47 @@ So this `inter-defs` element is a wrapper for many instances of subclasses of [I
 
 children #1: (alphabetical list of classes already defined as potentially contained in [part](#part)
 hierarchy and that can also have instances here as direct children of `inter-defs` element)  
-[clef](#clef)
-[head](#head)
-[head-chord](#head-chord)
-[key](#key-sig)
-[rest](#rest)
-[rest-chord](#rest-chord)
-[small-chord](#small-chord)
-[time-pair](time-pair)
+[clef](#clef),
+[head](#head),
+[head-chord](#head-chord),
+[key](#key-sig),
+[rest](#rest),
+[rest-chord](#rest-chord),
+[small-chord](#small-chord),
+[time-pair](time-pair),
 [time-whole](time-whole)
 
 children #2: (alphabetical list of classes that can appear only here as direct children of `inter-defs`
 element)  
-[alter](#alter)
-[augmentation-dot](#augmentation-dot)
-[bar-connector](#bar-connector)
-[beam-hook](#beam-hook)
-[beam](#beam)
-[brace](#brace)
-[bracket-connector](#bracket-connector)
-[bracket](#bracket)
-[chord-name](#chord-name)
-[coda](#coda)
-[dynamics](#dynamics)
-[ending](#ending)
-[fermata-dot](#fermata-dot)
-[fermata](#fermata)
-[fingering](#fingering)
-[flag](#flag)
-[fret](#fret)
-[lyric-item](#lyric-item)
-[pedal](#pedal)
-[plucking](#plucking)
-[repeat-dot](#repeat-dot)
-[segno](#segno)
-[sentence](#sentence)
-[small-beam](#small-beam)
-[small-flag](#small-flag)
-[staccato](#staccato)
-[stem](#stem)
-[tuplet](#tuplet)
-[wedge](#wedge)
+[alter](#alter),
+[augmentation-dot](#augmentation-dot),
+[bar-connector](#bar-connector),
+[beam-hook](#beam-hook),
+[beam](#beam),
+[brace](#brace),
+[bracket-connector](#bracket-connector),
+[bracket](#bracket),
+[chord-name](#chord-name),
+[coda](#coda),
+[dynamics](#dynamics),
+[ending](#ending),
+[fermata-dot](#fermata-dot),
+[fermata](#fermata),
+[fingering](#fingering),
+[flag](#flag),
+[fret](#fret),
+[lyric-item](#lyric-item),
+[pedal](#pedal),
+[plucking](#plucking),
+[repeat-dot](#repeat-dot),
+[segno](#segno),
+[sentence](#sentence),
+[small-beam](#small-beam),
+[small-flag](#small-flag),
+[staccato](#staccato),
+[stem](#stem),
+[tuplet](#tuplet),
+[wedge](#wedge),
 [word](#word)
 
 ##<a name="alter"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/alter
@@ -1209,8 +1363,8 @@ staff and aligned with a head chord.
 This is a subclass of more general [word](#word), refer to it for word-level attributes.
 
 children:
-[root](#root)
-[bass](#bass)
+[root](#root),
+[bass](#bass),
 [degree](#degree)
 
 ###chord-name.`kind`
@@ -1522,7 +1676,7 @@ One of:
 </wedge>
 ```
 children:
-[l1](#l1)
+[l1](#l1),
 [l2](#l2)
 ##wedge.`shape`
 Either `CRESCENDO` or `DIMINUENDO`
@@ -1591,39 +1745,39 @@ Support relations add quality information (via a `grade` attribute, which is imp
 definitions below).
 
 children: 
-[alter-head](#alter-head)
-[augmentation](#augmentation)
-[bar-connection](#bar-connection)
-[bar-group](#bar-group)
-[beam-head](#beam-head)
-[beam-stem](#beam-stem)
-[chord-dynamics](#chord-dynamics)
-[chord-name](#chord-name-rel)
-[chord-pedal](#chord-pedal)
-[chord-sentence](#chord-sentence)
-[chord-staccato](#chord-staccato)
-[chord-syllable](#chord-syllable)
-[chord-tuplet](#chord-tuplet)
-[chord-wedge](#chord-wedge)
-[clef-key](#clef-key)
-[coda-bar](#coda-bar)
-[dot-fermata](#dot-fermata)
-[double-dot](#double-dot)
-[ending-bar](#ending-bar)
-[ending-sentence](#ending-sentence)
-[exclusion](#exclusion)
-[fermata-bar](#fermata-bar)
-[fermata-chord](#fermata-chord)
-[fermata-note](#fermata-note)
-[flag-stem](#flag-stem)
-[head-stem](#head-stem)
-[key-alters](#key-alters)
-[no-exclusion](#no-exclusion)
-[repeat-dot-bar](#repeat-dot-bar)
-[repeat-dot-pair](#repeat-dot-pair)
-[segno-bar](#segno-bar)
-[slur-head](#slur-head)
-[stem-alignment](#stem-alignment)
+[alter-head](#alter-head),
+[augmentation](#augmentation),
+[bar-connection](#bar-connection),
+[bar-group](#bar-group),
+[beam-head](#beam-head),
+[beam-stem](#beam-stem),
+[chord-dynamics](#chord-dynamics),
+[chord-name](#chord-name-rel),
+[chord-pedal](#chord-pedal),
+[chord-sentence](#chord-sentence),
+[chord-staccato](#chord-staccato),
+[chord-syllable](#chord-syllable),
+[chord-tuplet](#chord-tuplet),
+[chord-wedge](#chord-wedge),
+[clef-key](#clef-key),
+[coda-bar](#coda-bar),
+[dot-fermata](#dot-fermata),
+[double-dot](#double-dot),
+[ending-bar](#ending-bar),
+[ending-sentence](#ending-sentence),
+[exclusion](#exclusion),
+[fermata-bar](#fermata-bar),
+[fermata-chord](#fermata-chord),
+[fermata-note](#fermata-note),
+[flag-stem](#flag-stem),
+[head-stem](#head-stem),
+[key-alters](#key-alters),
+[no-exclusion](#no-exclusion),
+[repeat-dot-bar](#repeat-dot-bar),
+[repeat-dot-pair](#repeat-dot-pair),
+[segno-bar](#segno-bar),
+[slur-head](#slur-head),
+[stem-alignment](#stem-alignment),
 [time-top-bottom](#time-top-bottom)
 
 ###relation.`source`
