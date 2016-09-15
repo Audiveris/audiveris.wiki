@@ -3,11 +3,10 @@ ___
 
 # "sheet#N.xml" file of a project structure
 
-TODO: the [FooBar class] links don't work yet.
+\[TODO: the [FooBar class] links don't work yet\]
 
-This document describes the detailed persistent OMR data for sheet #N.
-
-Here is example abstract shortened at `system` level:
+This document describes in detail the persistent OMR data for sheet #N.
+Here is an example abstract (shortened at `system` level):
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <sheet last-persistent-id="4295" number="1">
@@ -45,11 +44,10 @@ Here is example abstract shortened at `system` level:
 </sheet>
 ```
 
-It would be rather boring to read the whole document sequentially, since it goes through the whole
-list of elements and attributes in the order as they appear in the "sheet#N.xml" file of an 
-Audiveris project.
+This reference documentation goes through the whole list of *elements* and *attributes* in the same
+order as they appear in the "sheet#N.xml" file of an Audiveris project.
 
-Here is an alphabetical index with direct access to each element:
+The following alphabetical index provides a direct access by *element* name:
 
 [alter](#alter),
 [alter-head](#alter-head),
