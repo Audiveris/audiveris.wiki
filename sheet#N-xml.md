@@ -82,19 +82,19 @@ Picture height, in pixels
 Map of available tables.
 
 children:
-[entry](#entry)
+[entry](#tables-entry)
 
-##<a name="entry"></a>[sheet](#sheet)/[picture](#picture)/[tables](#tables)/entry
+##<a name="tables-entry"></a>[sheet](#sheet)/[picture](#picture)/[tables](#tables)/entry
 One entry per table
 
 children:
-[key](#key)
-[value](#value)
+[key](#tables-key)
+[value](#tables-value)
 
-##<a name="key"></a>[sheet](#sheet)/[picture](#picture)/[tables](#tables)/[entry](#entry)/key
+##<a name="tables-key"></a>[sheet](#sheet)/[picture](#picture)/[tables](#tables)/[entry](#tables-entry)/key
 Entry key (`BINARY` or `HEAD_SPOTS`)
 
-##<a name="value"></a>[sheet](#sheet)/[picture](#picture)/[tables](#tables)/[entry](#entry)/value
+##<a name="tables-value"></a>[sheet](#sheet)/[picture](#picture)/[tables](#tables)/[entry](#tables-entry)/value
 Entry value
 
 ###value.`path`
@@ -114,13 +114,13 @@ All sheet scaling informations are gathered in an instance of [Scale class].
 ```
 
 children:
-[line](#line)
+[line](#scale-line)
 [interline](#interline)
 [second-interline](#second-interline)
 [beam](#scale-beam)
 [stem](#scale-stem)
 
-##<a name="line"></a>[sheet](#sheet)/[scale](#scale)/line
+##<a name="scale-line"></a>[sheet](#sheet)/[scale](#scale)/line
 Staff line thickness, as a triplet of integer values in [LineScale class].
 ###line.`min`
 Minimum value
@@ -395,11 +395,11 @@ A [Staff class] instance (with imposed number of 5 lines today), and all its rel
 </staff>
 ```
 children:
-[line](#line)
+[line](#staff-line)
 [header](#header)
 [bar](#bar)
-[head](#staff-head)
-[rest](#staff-rest)
+[head](#head)
+[rest](#rest)
 
 ###staff.`id`
 Staff ID as its rank within the containing `sheet`.
@@ -414,7 +414,7 @@ arranged side-by-side.
 Boolean value to indicate that this staff has a smaller height that others.
 This happens when two populations of staff heights have been detected by the SCALE step.
 
-##<a name="line"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/line
+##<a name="staff-line"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/line
 Element `line` represents a [StaffLine class] instance.
 
 children:
@@ -425,7 +425,7 @@ Average thickness (as a double) of the staff line.
 ###line.`glyph`
 ID of the underlying glyph.
 
-##<a name="point"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[line](#line)/point
+##<a name="point"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[line](#staff-line)/point
 Each defining point, as an instance of [Point2D class], for the staff line.
 (perhaps we could reduce the number of defining points when staff line is really straight?)
 ###point.`x`
@@ -453,8 +453,8 @@ sequence of a clef, perhaps followed by a key signature, perhaps followed by a t
 children:
 [clef](#clef)
 [key](#key-sig)
-[time-whole](#header-time-whole)
-[time-pair](#header-time-pair)
+[time-whole](time-whole)
+[time-pair](time-pair)
 
 ###header.`start`
 Integer abscissa at beginning of header area
@@ -478,7 +478,7 @@ Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, in
 Optional element to describe a key signature ([KeyInter class]).
 
 children:
-[key-alter](#header-key-alter)
+[key-alter](key-alter)
 
 ###key.`fifths`
 A non-zero integer value, from -7 for 7 flats to 7 for 7 sharps.
@@ -491,7 +491,7 @@ Related staff.
 ###key.`id`
 ID assigned to this inter.
 
-##<a name="header-key-alter"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/[key](#key-sig)/key-alter
+##<a name="key-alter"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/[key](#key-sig)/key-alter
 An alteration sign ([KeyAlterInter class]), either a flat or a sharp (natural sign is not yet handled 
 in a key signature)
 ###key-alter.`pitch`
@@ -501,7 +501,7 @@ Vertical pitch position on the staff.
 ###key-alter.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
 Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
-##<a name="header-time-whole"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/time-whole
+##<a name="time-whole"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/time-whole
 Element for a whole time signature ([TimeWholeInter class])
 ###time-whole.`time-rational`
 Time rational value, such as *3/4* or *6/8*
@@ -512,7 +512,7 @@ Or one of predefined time combos: `TIME_FOUR_FOUR`, `TIME_TWO_TWO`, `TIME_TWO_FO
 ###time-whole.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
 Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
-##<a name="header-time-pair"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/time-pair
+##<a name="time-pair"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/time-pair
 Element for a time signature defined as a pair ([TimePairInter class]) of numbers: numerator and denominator.
 ```xml
 <time-pair time-rational="2/4" grade="0.796" ctx-grade="0.796" staff="1" id="250">
@@ -534,7 +534,7 @@ Related staff.
 ###time-pair.`id`
 ID assigned to this inter.
 
-##<a name="time-pair-number"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/[time-pair](#header-time-pair)/number
+##<a name="time-pair-number"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/[time-pair](time-pair)/number
 One element for each number ([TimeNumberInter class]) in pair
 ###number.`side`
 `TOP` for numerator, `BOTTOM` for denominator.
@@ -648,8 +648,8 @@ Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, in
 
 <!-- head -->
 
-##<a name="staff-head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/head
-An instance of [HeadInter class] found in staff.
+##<a name="head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/head
+An instance of [HeadInter class] (standard heads) found in staff.
 
 ```xml
 <head anchor="LEFT_STEM" pitch="1.0" shape="NOTEHEAD_BLACK" glyph="1523" grade="0.702" mirror="1524" frozen="true" ctx-grade="0.889" staff="3" id="3289">
@@ -690,7 +690,7 @@ One of:
 ###head.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
 Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
-##<a name="pivot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[head](#staff-head)/pivot
+##<a name="pivot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[head](#head)/pivot
 Pivot point ([Point class]) chosen for template.
 ###pivot.`x`
 Integer abscissa of pivot
@@ -699,7 +699,7 @@ Integer ordinate of pivot
 
 <!-- rest -->
 
-##<a name="staff-rest"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/rest
+##<a name="rest"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/rest
 Defines a rest sign ([RestInter class]).
 ```xml
 <rest pitch="0.5" shape="ONE_16TH_REST" glyph="4003" grade="0.800" frozen="true" ctx-grade="0.800" staff="1" id="4152"/>
@@ -794,9 +794,9 @@ children:
 [mid-barline](#measure-mid-barline)
 [right-barline](#measure-right-barline)
 [beam-group](#beam-group)
-[head-chord](#measure-head-chord)
-[small-chord](#measure-small-chord)
-[rest-chord](#measure-rest-chord)
+[head-chord](#head-chord)
+[small-chord](#small-chord)
+[rest-chord](#rest-chord)
 [voice](#voice)
 
 ###measure.`id`
@@ -837,8 +837,11 @@ This boolean indicates that the beam group spans several staves.
 This element lists the references of the beams (subclasses of [AbstractBeamInter class]) contained
 in the group.
 
-##<a name="measure-head-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/head-chord
+##<a name="head-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/head-chord
 This instance of [HeadChordInter class] defines a chord of one or several standard head(s).
+
+In a chord, all notes are assumed to have the same duration. Otherwise, the chord should be further
+split.
 
 ```xml
 <head-chord stem="5768" grade="0.886" ctx-grade="0.886" staff="1" id="6744">
@@ -865,7 +868,7 @@ List of references of heads in the chord.
 ##<a name="head-chord-beams"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[head-chord](#head-chord)/beams
 List of references of beams this chord is linked to.
 
-##<a name="measure-small-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/small-chord
+##<a name="small-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/small-chord
 This instance of [SmallChordInter class] defines a chord of one or several cue heads.
 
 children:
@@ -887,7 +890,7 @@ List of references of cue heads in the chord.
 ##<a name="small-chord-beams"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[small-chord](#small-chord)/beams
 List of references of small beams this chord is linked to.
 
-##<a name="measure-rest-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/rest-chord
+##<a name="rest-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/rest-chord
 This instance of [RestChordInter class] defines a chord of just one rest (to be consistent with other chords).
 
 ```xml
@@ -905,7 +908,7 @@ Grade computed for this inter
 ###rest-chord.`id`
 ID assigned to this inter
 
-##<a name="rest-chord-notes"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[head-chord](#head-chord)/notes
+##<a name="rest-chord-notes"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[rest-chord](#head-chord)/notes
 Reference of the chord (single) rest.
 
 <!-- voice -->
@@ -959,8 +962,8 @@ One of:
 
 
 ##<a name="lyric-line"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/lyric-line
-[LyricLineInter class] is a sentence (with `Lyrics` role) formalized as a horizontal sequence of
-[LyricItemInter class] instances.
+[LyricLineInter class] is a specific sentence (with `Lyrics` role) formalized as a horizontal 
+sequence of [LyricItemInter class] instances.
 
 ```xml
 <lyric-line number="1" font="S-42" role="Lyrics" shape="TEXT" grade="0.720" ctx-grade="0.720" staff="4" id="3205">
@@ -968,21 +971,12 @@ One of:
 </lyric-line>
 ```
 
-children:
-[words](#words)
+See description of [sentence](#sentence) attributes.
+
 ###lyric-line.`number`
-The (1-based) number of this line within the part lyric lines.
-###lyric-line.`font`
-The most frequent font among its words
+The (1-based) number of this line within the part lyric lines, ordered vertically.
 ###lyric-line.`role`
 Always `Lyrics`
-###lyric-line.`shape`
-Always `TEXT`
-###lyric-line.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
-
-##<a name="words"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[lyric-line](#lyric-line)/words
-List of references to contained [LyricItemInter class] instances.
 
 ##<a name="slur"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/slur
 [SlurInter class] represents a slur (or a tie) interpretation.
@@ -1078,10 +1072,24 @@ system hierarchy.
 They are generally simply linked (via a relation) to another `Inter` instance, like a "repeat dot" 
 ([RepeatDotInter class]) is linked to a close "barline" ([BarlineInter class]) for example.
 
-All these (not-contained) `Inter` instances are defined here in the XML document.
-So this `inter-defs` element is a wrapper for many instances of subclasses of [Inter class]:
+All these not-contained (or perhaps *not-yet-contained*) `Inter` instances have their definition
+here in the XML document.
+So this `inter-defs` element is a wrapper for many instances of subclasses of [Inter class].
 
-children:
+children #1: (alphabetical list of classes already defined as potentially contained in [part](#part)
+hierarchy and that can also have instances here as direct children of `inter-defs` element)  
+[clef](#clef)
+[head](#head)
+[head-chord](#head-chord)
+[key](#key-sig)
+[rest](#rest)
+[rest-chord](#rest-chord)
+[small-chord](#small-chord)
+[time-pair](time-pair)
+[time-whole](time-whole)
+
+children #2: (alphabetical list of classes that can appear only here as direct children of `inter-defs`
+element)  
 [alter](#alter)
 [augmentation-dot](#augmentation-dot)
 [bar-connector](#bar-connector)
@@ -1091,7 +1099,6 @@ children:
 [bracket-connector](#bracket-connector)
 [bracket](#bracket)
 [chord-name](#chord-name)
-[clef](#clef)
 [coda](#coda)
 [dynamics](#dynamics)
 [ending](#ending)
@@ -1100,26 +1107,18 @@ children:
 [fingering](#fingering)
 [flag](#flag)
 [fret](#fret)
-[key-alter](#key-alter)
-[key](#key)
 [lyric-item](#lyric-item)
 [pedal](#pedal)
 [plucking](#plucking)
 [repeat-dot](#repeat-dot)
-[segment](#segment)
 [segno](#segno)
 [sentence](#sentence)
 [small-beam](#small-beam)
-[small-chord](#small-chord)
 [small-flag](#small-flag)
 [staccato](#staccato)
 [stem](#stem)
-[time-number](#time-number)
-[time-pair](#time-pair)
-[time-whole](#time-whole)
 [tuplet](#tuplet)
 [wedge](#wedge)
-[whole](#whole)
 [word](#word)
 
 ##<a name="alter"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/alter
@@ -1207,10 +1206,68 @@ Audiveris currently recognizes a `Bracket` as such only if it embraces more than
 [ChordNameInter class] defines a chord name indication, such as "C#m", generally located above a 
 staff and aligned with a head chord.
 
-##<a name="clef"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/clef
-[ClefInter class] defines a clef.
-Clefs are most often contained by a staff header.
-They may also appear farther down a staff, generally using a smaller size.
+This is a subclass of more general [word](#word), refer to it for word-level attributes.
+
+children:
+[root](#root)
+[bass](#bass)
+[degree](#degree)
+
+###chord-name.`kind`
+One of:  
+
+    MAJOR (the default)       
+    MINOR                   
+    AUGMENTED               
+    DIMINISHED              
+    DOMINANT                
+    MAJOR_SEVENTH           
+    MINOR_SEVENTH           
+    DIMINISHED_SEVENTH      
+    AUGMENTED_SEVENTH       
+    HALF_DIMINISHED         
+    MAJOR_MINOR             
+    MAJOR_SIXTH             
+    MINOR_SIXTH             
+    DOMINANT_NINTH          
+    MAJOR_NINTH;
+    MINOR_NINTH;
+    DOMINANT_11_TH;
+    MAJOR_11_TH;
+    MINOR_11_TH;
+    DOMINANT_13_TH;
+    MAJOR_13_TH;
+    MINOR_13_TH;
+
+##<a name="root"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[chord-name](#chord-name)/root
+Root note of the chord.
+
+###root.`step`
+One of `A`, `B`, `C`, `D`, `E`, `F`, `G`
+
+###root.`alter`
+Optional alteration value: 1 for sharp, -1 for flat
+
+##<a name="bass"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[chord-name](#chord-name)/bass
+Bass note of the chord, if any.
+
+###bass.`step`
+One of `A`, `B`, `C`, `D`, `E`, `F`, `G`
+
+###bass.`alter`
+Optional alteration value: 1 for sharp, -1 for flat
+
+##<a name="degree"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[chord-name](#chord-name)/degree
+Degree information if any (there may be several elements).
+
+###degree.`value`
+nth value of the degree, with respect to the chord root.
+###degree.`alter`
+Optional alteration value: 1 for sharp, -1 for flat
+###degree.`type`
+Operation: `ADD`, `ALTER` or `SUBTRACT` 
+###degree.`text`
+Specific text display for degree operation, if any.
 
 ##<a name="coda"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/coda
 [CodaInter class] defines a `Coda` sign.
@@ -1276,62 +1333,35 @@ One of:
 ##<a name="fret"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/fret
 [FretInter class] gives fret number indication, typically for guitar left-hand.
 
-##<a name="head-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/head-chord
-[HeadChordInter class] defines a chord of one or several standard head(s).
-
-In a chord, all notes are assumed to have the same duration. Otherwise, the chord should be further
-split.
-
-See description of measure [head-chord](#measure-head-chord).
-
-##<a name="head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/head
-[HeadInter class] defines a head (linked or not to a stem).
-
-See description in staff [head](#staff-head)
-
-```xml
-<head anchor="LEFT_STEM" pitch="1.0" shape="NOTEHEAD_BLACK" glyph="1523" grade="0.702" mirror="1524" frozen="true" ctx-grade="0.889" staff="3" id="3289">
-    <pivot x="1325" y="1079"/>
-</head>
-```
-
-##<a name="key-alter"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/key-alter
-[KeyAlterInter class] defines an alteration sign as part of a key signature.
-See header [key-alter](#header-key-alter)
-
-##<a name="key"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/key
-[KeyInter class] defines a key signature.
-See header [key](#key-sig)
-
 ##<a name="lyric-item"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/lyric-item
 [LyricItemInter class] defines the smallest item within a lyric line.
+It is a subclass of [WordInter class].
 
 ```xml
-<lyric-item kind="Syllable" syllabic="SINGLE" value="Im" font="S-39" shape="TEXT" glyph="3171" grade="0.733" ctx-grade="0.733" staff="4" id="3188">
+<lyric-item kind="Syllable" syllabic="SINGLE" value="Im" font="S:42" shape="TEXT" glyph="3171" grade="0.733" ctx-grade="0.733" staff="4" id="3188">
     <location x="747" y="1584"/>
 </lyric-item>
-<lyric-item kind="Syllable" syllabic="BEGIN" value="Wun" font="S-39" shape="TEXT" glyph="3175" grade="0.701" ctx-grade="0.701" staff="4" id="3189">
+<lyric-item kind="Syllable" syllabic="BEGIN" value="Wun" font="S:40" shape="TEXT" glyph="3175" grade="0.701" ctx-grade="0.701" staff="4" id="3189">
     <location x="833" y="1584"/>
 </lyric-item>
-<lyric-item kind="Hyphen" value="-" font="-39" shape="TEXT" glyph="3166" grade="0.796" ctx-grade="0.796" staff="4" id="3190">
+<lyric-item kind="Hyphen" value="-" font=":41" shape="TEXT" glyph="3166" grade="0.796" ctx-grade="0.796" staff="4" id="3190">
     <location x="978" y="1584"/>
 </lyric-item>
-<lyric-item kind="Syllable" syllabic="MIDDLE" value="der" font="S-39" shape="TEXT" glyph="3176" grade="0.710" ctx-grade="0.710" staff="4" id="3191">
+<lyric-item kind="Syllable" syllabic="MIDDLE" value="der" font="S:42" shape="TEXT" glyph="3176" grade="0.710" ctx-grade="0.710" staff="4" id="3191">
     <location x="1058" y="1584"/>
 </lyric-item>
-<lyric-item kind="Hyphen" value="-" font="S-39" shape="TEXT" glyph="3167" grade="0.710" ctx-grade="0.710" staff="4" id="3192">
+<lyric-item kind="Hyphen" value="-" font="S:44" shape="TEXT" glyph="3167" grade="0.710" ctx-grade="0.710" staff="4" id="3192">
     <location x="1111" y="1584"/>
 </lyric-item>
-<lyric-item kind="Syllable" syllabic="END" value="schönen" font="S-39" shape="TEXT" glyph="3182" grade="0.710" ctx-grade="0.710" staff="4" id="3193">
+<lyric-item kind="Syllable" syllabic="END" value="schönen" font="S:41" shape="TEXT" glyph="3182" grade="0.710" ctx-grade="0.710" staff="4" id="3193">
     <location x="1125" y="1584"/>
 </lyric-item>
 ```
 
-children:
-[location](#lyric-item-location)
+See other attributes in [word](#word).
 
 ###lyric-item.`kind`
-Defines whether the item is a word syllable or a special indication.
+Defines whether the item is a lyric word syllable or a special indication.
 
 One of:
         
@@ -1339,8 +1369,11 @@ One of:
         Extension        
         Hyphen      (between syllables)
         Syllable
+
 ###lyric-item.`syllabic`
-Only for a syllable item, defines how the syllable fits within the containing word if any.
+Only for a syllable item, this defines how the syllable fits within the containing lyric word.
+
+For example, "der" is a MIDDLE syllable in the lyric word (Wun - der - schönen).
 
 One of:
 
@@ -1348,30 +1381,6 @@ One of:
         BEGIN   (Syllable that begins a word)
         MIDDLE  (Syllable at the middle of a word)
         END     (Syllable that ends a word)
-###lyric-item.`value`
-The UTF-8 string value of the item.
-###lyric-item.`font`
-Font indication, formatted as: \[attributes\]-size
-
-Attributes can be any subset of:
-
-    B   (Bold)
-    I   (Italic)
-    U   (Underlined)
-    M   (Monospace)
-    S   (Serif)
-    C   (Smallcaps)
-###lyric-item.`shape`
-Always `TEXT`
-###lyric-item.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
-
-##<a name="lyric-item-location"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[lyric-item](#lyric-item)/location
-Location of item start within sheet.
-###location.`x`
-Integer abscissa of item
-###location.`y`
-Integer ordinate of item (baseline)
 
 ##<a name="pedal"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/pedal
 [PedalInter class] defines a pedal (start) or pedal up (stop) event.
@@ -1406,22 +1415,29 @@ Note that the two repeat dots in a pair support each other.
 `SEGNO`
 
 ##<a name="sentence"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/sentence
-[SentenceInter class] is a sentence composed of words.
+[SentenceInter class] is a horizontal sequence of words.
+
+See more specific subclasses: [lyric-line](#lyric-line) and [chord-name](#chord-name).
 
 ```xml
-<word value="DICHTERLIEBE," font="SC-43" shape="TEXT" glyph="3122" grade="0.645" ctx-grade="0.645" staff="1" id="3140">
+<word value="DICHTERLIEBE," font="SC:58" shape="TEXT" glyph="3122" grade="0.645" ctx-grade="0.645" staff="1" id="3140">
     <location x="973" y="202"/>
 </word>
-<word value="Op." font="S-43" shape="TEXT" glyph="3121" grade="0.735" ctx-grade="0.735" staff="1" id="3141">
+<word value="Op." font="S:59" shape="TEXT" glyph="3121" grade="0.735" ctx-grade="0.735" staff="1" id="3141">
     <location x="1421" y="202"/>
 </word>
-<word value="48" font="S-43" shape="TEXT" glyph="3120" grade="0.691" ctx-grade="0.691" staff="1" id="3142">
+<word value="48" font="S:58" shape="TEXT" glyph="3120" grade="0.691" ctx-grade="0.691" staff="1" id="3142">
     <location x="1520" y="203"/>
 </word>
-<sentence font="SC-58" role="Number" shape="TEXT" grade="0.691" ctx-grade="0.691" staff="1" id="3143">
+<sentence font="SC:58" role="Number" shape="TEXT" grade="0.691" ctx-grade="0.691" staff="1" id="3143">
     <words>3140 3141 3142</words>
 </sentence>
 ```
+
+children:
+[words](#words)
+###sentence.`font`
+The *averaged*  font among line words
 ###sentence.`role`
 Refines the sentence role as one of:
 
@@ -1440,12 +1456,16 @@ Roles assigned in specific sentences subclasses:
 
     Lyrics          // for lyric-line
     ChordName       // for chord-name
+###sentence.`shape`
+Always `TEXT`
+###sentence.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
+Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
+
+##<a name="words">[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[sentence](#sentence)/words
+List of references to contained [WordInter class] instances.
 
 ##<a name="small-beam"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-beam
 [SmallBeamInter class] is a cue beam. Same description as [beam](#beam) but with a `SMALL_BEAM` shape.
-
-##<a name="small-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-chord
-[SmallChordInter class] is like a [head-chord](#head-chord) for cue heads.
 
 ##<a name="small-flag"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-flag
 [SmallFlagInter class] is a  cue [flag](#flag).
@@ -1513,17 +1533,48 @@ Definition of wedge upper line
 Definition of wedge lower line
 
 ##<a name="word"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/word
-[WordInter class] defines a word within a sentence.
-See the description of [lyric-item](#lyric-item) within a [lyric-line](#lyric-line), which are 
-similar though more specific.
+[WordInter class] defines a word within a [sentence](#sentence).
+
 ```xml
-<word value="Piano" font="S-38" shape="TEXT" glyph="3135" grade="0.647" ctx-grade="0.647" staff="2" id="3161">
+<word value="Piano" font="S:42" shape="TEXT" glyph="3135" grade="0.647" ctx-grade="0.647" staff="2" id="3161">
     <location x="234" y="970"/>
 </word>
-<sentence font="S-42" role="PartName" shape="TEXT" grade="0.647" ctx-grade="0.647" staff="2" id="3162">
+<sentence font="S:42" role="PartName" shape="TEXT" grade="0.647" ctx-grade="0.647" staff="2" id="3162">
     <words>3161</words>
 </sentence>
 ```
+See the description of more specific [lyric-item](#lyric-item) within a [lyric-line](#lyric-line).
+
+children:
+[location](#word-location)
+
+###word.`value`
+The UTF-8 string value of the word.
+###word.`font`
+Font information, formatted as: "\[`attributes`\]:`size`"
+
+`attributes` can be any subset of:
+
+    B   (Bold)
+    I   (Italic)
+    U   (Underlined)
+    M   (Monospace)
+    S   (Serif)
+    C   (Smallcaps)
+
+`size` is the font point size.
+
+###word.`shape`
+Always `TEXT`
+###word.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
+Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
+
+##<a name="word-location"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[word](#word)/location
+Location of word start within sheet.
+###location.`x`
+Integer abscissa of word
+###location.`y`
+Integer ordinate of word (baseline)
 
 <!-- relations -->
 
@@ -1826,43 +1877,40 @@ ___
 
 <!-- External references to javadoc items within Java classes -->
 
+[Line2D class]:           [JDK/java/awt/geom/Line2D.java]
 [Point class]:            [JDK/java/awt/Point.java]
 [Point2D class]:          [JDK/java/awt/geom/Point2D.java]
-[Line2D class]:           [JDK/java/awt/geom/Line2D.java]
 
 <!-- External references to javadoc items within Audiveris classes-->
 
 <!-- TBD = https://github.com/Audiveris/audiveris-v5/src/org/audiveris (or similar) -->
 
-[Glyph class]:                  [TBD/omr/glyph/Glyph.java]
-[Sheet class]:                  [TBD/omr/sheet/Sheet.java]
-[StaffLine class]:              [TBD/omr/sheet/StaffLine.java]
-[Part class]:                   [TBD/omr/sheet/Part.java]
-[PartBarline class]:            [TBD/omr/sheet/PartBarline.java]
-[StaffBarline class]:           [TBD/omr/sheet/StaffBarline.java]
-[Picture class]:                [TBD/omr/sheet/Picture.java]
-[Staff class]:                  [TBD/omr/sheet/Staff.java]
-[Scale class]:                  [TBD/omr/sheet/Scale.java]
-[LineScale class]:              [TBD/omr/sheet/Scale#LineScale.java]
-[InterlineScale class]:         [TBD/omr/sheet/Scale#InterlineScale.java]
-[BeamScale class]:              [TBD/omr/sheet/Scale#BeamScale.java]
-[StemScale class]:              [TBD/omr/sheet/Scale#StemScale.java]
-[SystemInfo class]:             [TBD/omr/sheet/SystemInfo.java]
 [BeamGroup class]:              [TBD/omr/sheet/beam/BeamGroup.java]
-[StaffHeader class]:            [TBD/omr/sheet/header/StaffHeader.java]
+[BeamScale class]:              [TBD/omr/sheet/Scale#BeamScale.java]
+[Glyph class]:                  [TBD/omr/glyph/Glyph.java]
+[InterlineScale class]:         [TBD/omr/sheet/Scale#InterlineScale.java]
+[LineScale class]:              [TBD/omr/sheet/Scale#LineScale.java]
+[LogicalPart class]:            [TBD/omr/score/LogicalPart.java]
 [Measure class]:                [TBD/omr/sheet/rhythm/Measure.java]
 [MeasureStack class]:           [TBD/omr/sheet/rhythm/MeasureStack.java]
-[Slot class]:                   [TBD/omr/sheet/rhythm/Slot.java]
-[Voice class]:                  [TBD/omr/sheet/rhythm/Voice.java]
-[SlotVoice class]:              [TBD/omr/sheet/rhythm/Voice#SlotVoice.java]
-[RunTable class]:               [TBD/omr/run/RunTable.java]
-[Skew class]:                   [TBD/omr/sheet/Skew.java]
-
 [Page class]:                   [TBD/omr/score/Page.java]
-[LogicalPart class]:            [TBD/omr/score/LogicalPart.java]
-
+[Part class]:                   [TBD/omr/sheet/Part.java]
+[PartBarline class]:            [TBD/omr/sheet/PartBarline.java]
+[Picture class]:                [TBD/omr/sheet/Picture.java]
+[RunTable class]:               [TBD/omr/run/RunTable.java]
+[Scale class]:                  [TBD/omr/sheet/Scale.java]
+[Sheet class]:                  [TBD/omr/sheet/Sheet.java]
+[Skew class]:                   [TBD/omr/sheet/Skew.java]
 [SIGraph class]:                [TBD/omr/sig/SIGraph.java]
-[Inter class]:                  [TBD/omr/sig/inter/Inter.java]
+[Slot class]:                   [TBD/omr/sheet/rhythm/Slot.java]
+[SlotVoice class]:              [TBD/omr/sheet/rhythm/Voice#SlotVoice.java]
+[Staff class]:                  [TBD/omr/sheet/Staff.java]
+[StaffBarline class]:           [TBD/omr/sheet/StaffBarline.java]
+[StaffHeader class]:            [TBD/omr/sheet/header/StaffHeader.java]
+[StaffLine class]:              [TBD/omr/sheet/StaffLine.java]
+[StemScale class]:              [TBD/omr/sheet/Scale#StemScale.java]
+[SystemInfo class]:             [TBD/omr/sheet/SystemInfo.java]
+[Voice class]:                  [TBD/omr/sheet/rhythm/Voice.java]
 
 [AbstractBeamInter class]:      [TBD/omr/sig/inter/AbstractBeamInter.java]
 [AlterInter class]:             [TBD/omr/sig/inter/AlterInter.java]
@@ -1871,7 +1919,6 @@ ___
 [BarlineInter class]:           [TBD/omr/sig/inter/BarlineInter.java]
 [BeamHookInter class]:          [TBD/omr/sig/inter/BeamHookInter.java]
 [BeamInter class]:              [TBD/omr/sig/inter/BeamInter.java]
-[BlackHeadInter class]:         [TBD/omr/sig/inter/BlackHeadInter.java]
 [BraceInter class]:             [TBD/omr/sig/inter/BraceInter.java]
 [BracketConnectorInter class]:  [TBD/omr/sig/inter/BracketConnectorInter.java]
 [BracketInter class]:           [TBD/omr/sig/inter/BracketInter.java]
@@ -1887,6 +1934,7 @@ ___
 [FretInter class]:              [TBD/omr/sig/inter/FretInter.java]
 [HeadChordInter class]:         [TBD/omr/sig/inter/HeadChordInter.java]
 [HeadInter class]:              [TBD/omr/sig/inter/HeadInter.java]
+[Inter class]:                  [TBD/omr/sig/inter/Inter.java]
 [KeyAlterInter class]:          [TBD/omr/sig/inter/KeyAlterInter.java]
 [KeyInter class]:               [TBD/omr/sig/inter/KeyInter.java]
 [LedgerInter class]:            [TBD/omr/sig/inter/LedgerInter.java]
@@ -1897,25 +1945,19 @@ ___
 [RepeatDotInter class]:         [TBD/omr/sig/inter/RepeatDotInter.java]
 [RestChordInter class]:         [TBD/omr/sig/inter/RestChordInter.java]
 [RestInter class]:              [TBD/omr/sig/inter/RestInter.java]
-[SegmentInter class]:           [TBD/omr/sig/inter/SegmentInter.java]
 [SegnoInter class]:             [TBD/omr/sig/inter/SegnoInter.java]
 [SentenceInter class]:          [TBD/omr/sig/inter/SentenceInter.java]
 [SlurInter class]:              [TBD/omr/sig/inter/SlurInter.java]
 [SmallBeamInter class]:         [TBD/omr/sig/inter/SmallBeamInter.java]
-[SmallBlackHeadInter class]:    [TBD/omr/sig/inter/SmallBlackHeadInter.java]
 [SmallChordInter class]:        [TBD/omr/sig/inter/SmallChordInter.java]
 [SmallFlagInter class]:         [TBD/omr/sig/inter/SmallFlagInter.java]
-[SmallVoidHeadInter class]:     [TBD/omr/sig/inter/SmallVoidHeadInter.java]
-[SmallWholeInter class]:        [TBD/omr/sig/inter/SmallWholeInter.java]
 [StaccatoInter class]:          [TBD/omr/sig/inter/StaccatoInter.java]
 [StemInter class]:              [TBD/omr/sig/inter/StemInter.java]
 [TimeNumberInter class]:        [TBD/omr/sig/inter/TimeNumberInter.java]
 [TimePairInter class]:          [TBD/omr/sig/inter/TimePairInter.java]
 [TimeWholeInter class]:         [TBD/omr/sig/inter/TimeWholeInter.java]
 [TupletInter class]:            [TBD/omr/sig/inter/TupletInter.java]
-[VoidHeadInter class]:          [TBD/omr/sig/inter/VoidHeadInter.java]
 [WedgeInter class]:             [TBD/omr/sig/inter/WedgeInter.java]
-[WholeInter class]:             [TBD/omr/sig/inter/WholeInter.java]
 [WordInter class]:              [TBD/omr/sig/inter/WordInter.java]
 
 
