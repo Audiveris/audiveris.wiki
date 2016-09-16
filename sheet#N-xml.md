@@ -1808,9 +1808,9 @@ children:
 ###word.`value`
 The UTF-8 string value of the word.
 ###word.`font`
-Font information, formatted as: "\[`attributes`\]:`size`"
+Font information, formatted as: "\[`attributes`-\]`size`"
 
-`attributes` can be any subset of:
+`attributes` field can be any subset of:
 
     B   (Bold)
     I   (Italic)
@@ -1819,7 +1819,10 @@ Font information, formatted as: "\[`attributes`\]:`size`"
     S   (Serif)
     C   (Smallcaps)
 
-`size` is the font point size.
+`size` field is the font point size.
+
+The field separator ("-") , between `attributes` and `size` fields, is present only if the 
+`attributes` field is not empty.
 
 ###word.`shape`
 Always `TEXT`
