@@ -131,6 +131,8 @@ The following alphabetical index provides a direct access by *element* name:
 [ledgers-entry](#ledgers-entry),
 [left-barline@measure](#measure-left-barline),
 [left-barline@part](#part-left-barline),
+[left-leg](#left-leg),
+[line@ending](#ending-line),
 [line@scale](#scale-line),
 [line@staff](#staff-line),
 [location](#word-location),
@@ -150,9 +152,13 @@ The following alphabetical index provides a direct access by *element* name:
 [p1@bar](#bar-p1),
 [p1@connector](#connector-p1),
 [p1@beam](#beam-p1),
+[p1@ending-line](#ending-line-p1),
+[p1@left-leg](#left-leg-p1),
 [p2@bar](#bar-p2),
 [p2@connector](#connector-p2),
 [p2@beam](#beam-p2),
+[p2@ending-line](#ending-line-p2),
+[p2@left-leg](#left-leg-p2),
 [page](#page),
 [part](#part),
 [pedal](#pedal),
@@ -168,6 +174,7 @@ The following alphabetical index provides a direct access by *element* name:
 [rest](#rest),
 [rest-chord](#rest-chord),
 [right-barline](#measure-right-barline),
+[right-leg](#right-leg),
 [root](#root),
 [run-table](#run-table),
 [scale](#scale),
@@ -705,17 +712,17 @@ Integer value of the number sign.
 ###number.`shape`
 One of:
 
-    TIME_ONE        1
-    TIME_TWO        2
-    TIME_THREE      3
-    TIME_FOUR       4
-    TIME_FIVE       5
-    TIME_SIX        6
-    TIME_SEVEN      7
-    TIME_EIGHT      8
-    TIME_NINE       9
-    TIME_TWELVE    12
-    TIME_SIXTEEN   16
+    TIME_ONE        //  1
+    TIME_TWO        //  2
+    TIME_THREE      //  3
+    TIME_FOUR       //  4
+    TIME_FIVE       //  5
+    TIME_SIX        //  6
+    TIME_SEVEN      //  7
+    TIME_EIGHT      //  8
+    TIME_NINE       //  9
+    TIME_TWELVE     // 12
+    TIME_SIXTEEN    // 16
 
 ###number.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
 Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
@@ -825,14 +832,14 @@ children:
 ###head.`anchor`
 Defines the kind of anchor used for template, one of:
 
-    CENTER            (area center)
-    MIDDLE_LEFT       (X at symbol left abscissa, Y at middle)
-    TOP_LEFT_STEM     (X at symbol left stem, Y at high stem ordinate)
-    LEFT_STEM         (X at symbol left stem, Y at middle)
-    BOTTOM_LEFT_STEM  (X at symbol left stem, Y at low stem ordinate)
-    TOP_RIGHT_STEM    (X at symbol right stem, Y at high stem ordinate)
-    RIGHT_STEM        (X at symbol right stem, Y at middle)
-    BOTTOM_RIGHT_STEM (X at symbol right stem, Y at low stem ordinate)
+    CENTER            // area center
+    MIDDLE_LEFT       // X at symbol left abscissa, Y at middle
+    TOP_LEFT_STEM     // X at symbol left stem, Y at high stem ordinate
+    LEFT_STEM         // X at symbol left stem, Y at middle
+    BOTTOM_LEFT_STEM  // X at symbol left stem, Y at low stem ordinate
+    TOP_RIGHT_STEM    // X at symbol right stem, Y at high stem ordinate
+    RIGHT_STEM        // X at symbol right stem, Y at middle
+    BOTTOM_RIGHT_STEM // X at symbol right stem, Y at low stem ordinate
 
 ###head.`frozen`
 Indicates that this inter cannot be called into question anymore
@@ -848,7 +855,7 @@ One of:
     NOTEHEAD_BLACK_SMALL
     NOTEHEAD_VOID_SMALL
     WHOLE_NOTE_SMALL
-    BREVE (not yet implemented)
+    BREVE               // not yet implemented
 ###head.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
 Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
@@ -1119,8 +1126,8 @@ Reference of chord (head-chord or rest-chord).
 ###value.`status`
 One of:
 
-    BEGIN    (chord begins at this slot)
-    CONTINUE (chord is still active at this slot)
+    BEGIN    // chord begins at this slot
+    CONTINUE // chord is still active at this slot
 
 
 ##<a name="lyric-line"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/lyric-line
@@ -1474,7 +1481,7 @@ children:
 ###chord-name.`kind`
 One of:  
 
-    MAJOR (the default)       
+    MAJOR               // the default
     MINOR                   
     AUGMENTED               
     DIMINISHED              
@@ -1553,6 +1560,76 @@ One of:
 [EndingInter class] defines an ending indication. It is made of a horizontal segment above a staff,
 with a vertical leg on the left, and an optional vertical leg on the right.
 
+```xml
+<ending shape="ENDING" grade="0.631" ctx-grade="0.631" id="1469">
+    <left-leg>
+        <p1 x="3471.5" y="14.0"/>
+        <p2 x="3471.5" y="79.0"/>
+    </left-leg>
+    <line>
+        <p1 x="3474.0" y="15.0"/>
+        <p2 x="4510.0" y="15.0"/>
+    </line>
+    <right-leg>
+        <p1 x="4512.5" y="14.0"/>
+        <p2 x="4512.5" y="79.0"/>
+    </right-leg>
+</ending>
+```
+
+children:
+[left-leg](#left-leg),
+[line](#ending-line),
+[right-leg](#right-leg)
+
+###ending.`shape`
+`ENDING`
+
+##<a name="left-leg">   </a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[ending](#ending)/left-leg
+Defines the vertical leg, implemented by [Line2D class] on left side of ending line.
+
+children:
+[p1](#left-leg-p1),
+[p2](#left-leg-p2)
+
+##<a name="left-leg-p1"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[ending](#ending)/[left-leg](#left-leg)/p1
+Top point of leg ([Point2D class])
+###p1.`x`
+Abscissa (double)
+###p1.`y`
+Ordinate (double)
+
+##<a name="left-leg-p2"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[ending](#ending)/[left-leg](#left-leg)/p2
+Bottom point of leg ([Point2D class])
+###p2.`x`
+Abscissa (double)
+###p2.`y`
+Ordinate (double)
+
+##<a name="ending-line"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[ending](#ending)/line
+Defines the horizontal ending line, implemented by [Line2D class].
+
+children:
+[p1](#ending-line-p1),
+[p2](#ending-line-p2)
+
+##<a name="ending-line-p1"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[ending](#ending)/[line](#ending-line)/p1
+Left point of ending line ([Point2D class])
+###p1.`x`
+Abscissa (double)
+###p1.`y`
+Ordinate (double)
+
+##<a name="ending-line-p2"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[ending](#ending)/[line](#ending-line)/p2
+Right point of ending line ([Point2D class])
+###p2.`x`
+Abscissa (double)
+###p2.`y`
+Ordinate (double)
+
+##<a name="right-leg"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[ending](#ending)/right-leg
+Optional element for a vertical leg on right side of ending line, similar to [left-leg](#left-leg).
+
 ##<a name="fermata-dot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/fermata-dot
 [FermataDotInter class] defines a dot considered as part of a fermata.
 
@@ -1571,22 +1648,22 @@ Either `FERMATA` or `FERMATA_BELOW`
 [FlagInter class] defines a compound of one or several flags (since they are often tightly 
 intermixed). 
 ```xml
-                    <flag shape="FLAG_2" glyph="4155" grade="0.780" frozen="true" ctx-grade="0.912" id="4156"/>
-                    <flag shape="FLAG_1_UP" glyph="4161" grade="0.800" frozen="true" ctx-grade="0.921" id="4162"/>
+<flag shape="FLAG_2" glyph="4155" grade="0.780" frozen="true" ctx-grade="0.912" id="4156"/>
+<flag shape="FLAG_1_UP" glyph="4161" grade="0.800" frozen="true" ctx-grade="0.921" id="4162"/>
 ```
 ###flag.`shape`
 One of:
 
-    FLAG_1      (Single flag down)
-    FLAG_1_UP   (Single flag up)
-    FLAG_2      (Double flag down)
-    FLAG_2_UP   (Double flag up)
-    FLAG_3      (Triple flag down)
-    FLAG_3_UP   (Triple flag up)
-    FLAG_4      (Quadruple flag down)
-    FLAG_4_UP   (Quadruple flag up)
-    FLAG_5      (Quintuple flag down)
-    FLAG_5_UP   (Quintuple flag up)
+    FLAG_1      // Single flag down
+    FLAG_1_UP   // Single flag up
+    FLAG_2      // Double flag down
+    FLAG_2_UP   // Double flag up
+    FLAG_3      // Triple flag down
+    FLAG_3_UP   // Triple flag up
+    FLAG_4      // Quadruple flag down
+    FLAG_4_UP   // Quadruple flag up
+    FLAG_5      // Quintuple flag down
+    FLAG_5_UP   // Quintuple flag up
 
 ##<a name="fret"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/fret
 [FretInter class] gives fret number indication, typically for guitar left-hand.
@@ -1625,7 +1702,7 @@ One of:
         
         Elision
         Extension        
-        Hyphen      (between syllables)
+        Hyphen      // between syllables
         Syllable
 
 ###lyric-item.`syllabic`
@@ -1635,11 +1712,10 @@ For example, "der" is a MIDDLE syllable in the lyric word (Wun - der - schönen)
 
 One of:
 
-        SINGLE  (Single-syllable word)
-        BEGIN   (Syllable that begins a word)
-        MIDDLE  (Syllable at the middle of a word)
-        END     (Syllable that ends a word)
-
+        SINGLE  // Single-syllable word
+        BEGIN   // Syllable that begins a word
+        MIDDLE  // Syllable at the middle of a word
+        END     // Syllable that ends a word
 ##<a name="pedal"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/pedal
 [PedalInter class] defines a pedal (start) or pedal up (stop) event.
 
@@ -1693,7 +1769,7 @@ See more specific subclasses: [lyric-line](#lyric-line) and [chord-name](#chord-
 children:
 [words](#words)
 ###sentence.`font`
-The *averaged*  font among line words
+The *averaged*  font among line words. See font description in [word](#word).
 ###sentence.`role`
 Refines the sentence role as one of:
 
@@ -1761,8 +1837,8 @@ Embraced chords are linked via [ChordTupletRelation class] instances.
 ###tuplet.`shape`
 One of:
 
-    TUPLET_THREE    3
-    TUPLET_SIX      6
+    TUPLET_THREE    // 3
+    TUPLET_SIX      // 6
 
 ##<a name="wedge"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/wedge
 [WedgeInter class] defines a hairpin-shape dynamic sign.
@@ -1972,8 +2048,8 @@ Negative relation that indicates [Exclusion class] between two possible interpre
 ###exclusion.`cause`
 One of:
 
-    OVERLAP      (physical overlap)
-    INCOMPATIBLE (some logical incompatibility)
+    OVERLAP      // physical overlap
+    INCOMPATIBLE // some logical incompatibility
 
 ##<a name="fermata-bar"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/fermata-bar
 Support [FermataBarRelation class] between a fermata and a barline.
