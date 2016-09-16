@@ -80,6 +80,8 @@ The following alphabetical index provides a direct access by *element* name:
 [chord-syllable](#chord-syllable),
 [chord-tuplet](#chord-tuplet),
 [chord-wedge](#chord-wedge),
+[chords@beam](#beam-chords),
+[chords@hook](#hook-chords),
 [clef](#clef),
 [clef-key](#clef-key),
 [coda](#coda),
@@ -131,19 +133,26 @@ The following alphabetical index provides a direct access by *element* name:
 [left-barline@part](#part-left-barline),
 [line@scale](#scale-line),
 [line@staff](#staff-line),
+[location](#word-location),
 [logical-part](#logical-part),
 [lyric-item](#lyric-item),
 [lyric-line](#lyric-line),
 [measure](#measure),
-[median](#median),
+[median@bar](#bar-median),
+[median@connector](#connector-median),
+[median@beam](#beam-median),
 [mid-barline](#measure-mid-barline),
 [no-exclusion](#no-exclusion),
 [notes@head-chord](#head-chord-notes),
 [notes@rest-chord](#rest-chord-notes),
 [notes@small-chord](#small-chord-notes),
 [number](#time-pair-number),
-[p1](#p1),
-[p2](#p2),
+[p1@bar](#bar-p1),
+[p1@connector](#connector-p1),
+[p1@beam](#beam-p1),
+[p2@bar](#bar-p2),
+[p2@connector](#connector-p2),
+[p2@beam](#beam-p2),
 [page](#page),
 [part](#part),
 [pedal](#pedal),
@@ -195,6 +204,7 @@ The following alphabetical index provides a direct access by *element* name:
 [voice](#voice),
 [wedge](#wedge),
 [whole-rest-chord](#whole-rest-chord),
+[word](#word),
 [words](#words)
 
 
@@ -725,7 +735,7 @@ line of a staff.
 </bar>
 ```
 children:
-[median](#median)
+[median](#bar-median)
 
 ###bar.`staff-end`
 Optional attribute to indicate whether this barline is a staff end.
@@ -737,21 +747,21 @@ Measured value (as a double) of barline width
 ###bar.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
 Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
-##<a name="median"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[bar](#bar)/median
+##<a name="bar-median"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[bar](#bar)/median
 Definition of median segment ([Line2D class]) of the barline
 
 children:
-[p1](#p1),
-[p2](#p2)
+[p1](#bar-p1),
+[p2](#bar-p2)
 
-##<a name="p1"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[bar](#bar)/[median](#median)/p1
+##<a name="bar-p1"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[bar](#bar)/[median](#bar-median)/p1
 Top middle point ([Point2D class])
 ###p1.`x`
 Abscissa (double)
 ###p1.`y`
 Ordinate (double)
 
-##<a name="p2"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[bar](#bar)/[median](#median)/p2
+##<a name="bar-p2"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[bar](#bar)/[median](#bar-median)/p2
 Bottom middle point ([Point2D class])
 ###p2.`x`
 Abscissa (double)
@@ -1150,7 +1160,7 @@ Reference of slur (in previous system of the same sheet) which extends this slur
 Reference of slur (in next system of the same sheet) which extends this slur.
 
 ##<a name="curve"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[slur](#slur)/curve
-The underlying bézier curve.
+The underlying bézier curve for the slur.
 ###curve.`x1`
 Abscissa of starting point
 ###curve.`y1`
@@ -1159,14 +1169,14 @@ Ordinate of starting point
 Abscissa of first control point
 ###curve.`ctrly1`
 Ordinate of first control point
-###curve.`x2`
-Abscissa of ending point
-###curve.`y2`
-Ordinate of ending point
 ###curve.`ctrlx2`
 Abscissa of second control point
 ###curve.`ctrly2`
 Ordinate of second control point
+###curve.`x2`
+Abscissa of ending point
+###curve.`y2`
+Ordinate of ending point
 
 <!-- free-glyphs -->
 
@@ -1273,6 +1283,13 @@ element)
 [wedge](#wedge),
 [word](#word)
 
+Nota: all the children #2 described here below are instances of subclasses of [Inter class].
+As such, they all provide the usual attributes (`glyph`, `grade`, `ctx-grade`, `staff` and `id`) 
+which are (glyph ID, intrinsic grade, contextual grade, related staff and inter ID) respectively.
+
+There is thus no need to replicate these attributes descriptions for each element, except where
+any special case is encountered.
+
 ##<a name="alter"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/alter
 [AlterInter class] defines an isolated alteration sign (as opposed to a key alter).
 
@@ -1286,8 +1303,6 @@ One of:
     SHARP
     DOUBLE_SHARP
     DOUBLE_FLAT
-###alter.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
 ##<a name="augmentation-dot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/augmentation-dot
 [AugmentationDotInter class] defines a dot interpreted as an augmentation symbol linked (via an 
@@ -1296,7 +1311,7 @@ or other augmentation dot.
 
 ##<a name="bar-connector"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/bar-connector
 [BarConnectorInter class] defines a concrete connector between two physical [BarlineInter class] 
-instances.
+instances (see [bar](#bar).
 Remember that the [BarlineInter class] refers only to the vertical segment of a (potentially very long)
 vertical barline, as limited by staff height. A connector is simply the portion from one staff to
 the staff below.
@@ -1309,6 +1324,114 @@ the staff below.
     </median>
 </bar-connector>
 ```
+children:
+[median](#connector-median)
+
+Note there is of course no related `staff`.
+There is no underlying `glyph` either but a rather vertical parallelogram is used instead. 
+
+###bar-connector.`width`
+Measured value (as a double) of connector width
+###bar-connector.`shape`
+`THIN_CONNECTOR` or `THICK_CONNECTOR`
+
+##<a name="connector-median"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[bar-connector](#bar-connector)/median
+Definition of rather vertical median segment ([Line2D class]) of the connector.
+
+children:
+[p1](#connector-p1),
+[p2](#connector-p2)
+
+##<a name="connector-p1"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[bar-connector](#bar-connector)/[median](#connector-median)/p1
+Top middle point ([Point2D class])
+###p1.`x`
+Abscissa (double)
+###p1.`y`
+Ordinate (double)
+
+##<a name="connector-p2"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[bar-connector](#bar-connector)/[median](#connector-median)/p2
+Bottom middle point ([Point2D class])
+###p2.`x`
+Abscissa (double)
+###p2.`y`
+Ordinate (double)
+
+##<a name="bracket-connector"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/bracket-connector
+[BracketConnectorInter class] defines a concrete vertical connector between two instances of 
+[BracketInter class] instances, just like a `BarConnector` between two `Barline` instances.
+
+Same elements and attributes of [bar-connector](#bar-connector), except `shape` attribute set to 
+`BRACKET_CONNECTOR`.
+
+##<a name="bracket"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/bracket
+[BracketInter class] defines a *portion of* a bracket which is a vertical segment, 
+often rather thick, with serifs on each vertical end.
+
+NOTA: Today, Audiveris recognizes a `Bracket` as such only if it embraces more than one staff.
+
+```xml
+<bracket kind="TOP" width="5.0" shape="BRACKET" glyph="5" grade="0.800" staff="1" id="6">
+    <median>
+        <p1 x="394.0" y="318.0"/>
+        <p2 x="394.0" y="369.0"/>
+    </median>
+</bracket>
+```
+Same elements and attributes of [bar](#bar) except for `shape` set as `BRACKET`.
+###bracket.`kind`
+Based on number of serif's (for the staff portion at hand only). It's one of:  
+
+        TOP     // Serif on top of bracket portion
+        BOTH    // Serif's on both ends of bracket portion
+        BOTTOM  // Serif on bottom of bracket portion
+        NONE    // No serif at all (for this portion)
+###bracket.`shape`
+`BRACKET`
+
+##<a name="beam"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/beam
+[BeamInter class] defines a beam linked to several stems (at least one on each horizontal side, plus
+perhaps others in the middle). See also [beam-hook](#beam-hook).
+
+```xml
+<beam height="11.0" shape="BEAM" grade="0.667" ctx-grade="0.954" id="734">
+    <median>
+        <p1 x="368.0" y="432.4"/>
+        <p2 x="511.0" y="432.7"/>
+    </median>
+    <chords>2068 2069 2070</chords>
+</beam>
+```
+Note there is no underlying `glyph` defined for a `beam` (or `beam-hook`), the area is handled as
+a parallelogram.
+There is no related `staff` either, because a beam may be "shared" between two staves.
+###beam.`height`
+Vertical thickness (as a double) of beam.
+###beam.`shape`
+`BEAM`
+
+##<a name="beam-median"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[beam](#beam)/median
+Definition of (rather horizontal) median segment ([Line2D class]) of the beam.
+
+children:
+[p1](#beam-p1),
+[p2](#beam-p2)
+
+##<a name="beam-p1"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[beam](#beam)/[median](#beam-median)/p1
+Left center point ([Point2D class])
+###p1.`x`
+Abscissa (double)
+###p1.`y`
+Ordinate (double)
+
+##<a name="beam-p2"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[beam](#beam)/[median](#beam-median)/p2
+Right center point ([Point2D class])
+###p2.`x`
+Abscissa (double)
+###p2.`y`
+Ordinate (double)
+
+##<a name="beam-chords"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[beam](#beam)/chords
+List of references to connected chords.
 
 ##<a name="beam-hook"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/beam-hook
 [BeamHookInter class] defines a (short) beam linked to a stem on only one side.
@@ -1322,20 +1445,10 @@ the staff below.
     <chords>3274</chords>
 </beam-hook>
 ```
-
-##<a name="beam"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/beam
-[BeamInter class] defines a beam linked to several stems (at least one on each horizontal side, plus
-perhaps others in the middle).
-
-```xml
-<beam height="11.0" shape="BEAM" grade="0.667" ctx-grade="0.954" id="734">
-    <median>
-        <p1 x="368.0" y="432.4"/>
-        <p2 x="511.0" y="432.7"/>
-    </median>
-    <chords>2068 2069 2070</chords>
-</beam>
-```
+Same elements and attribute as [beam](#beam), except for `shape` attribute.
+Note that the `words` element contains just the reference to a single chord.
+###beam-hook.`shape`
+`BEAM_HOOK`
 
 ##<a name="brace"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/brace
 [BraceInter class] defines a curly brace on the left side of staves, embracing 2 or more staves, to
@@ -1344,21 +1457,14 @@ define either a part or a group.
 ```xml
 <brace shape="BRACE" glyph="1" grade="0.800" ctx-grade="0.800" id="2"/>
 ```
-
-##<a name="bracket-connector"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/bracket-connector
-[BracketConnectorInter class] defines a concrete vertical connector between two instances of 
-[BracketInter class] instances, just like a `BarConnector` between two `Barline` instances.
-
-##<a name="bracket"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/bracket
-[BracketInter class] defines a bracket which is a vertical segment, often rather thick, with serifs
-on each vertical end.
-Audiveris currently recognizes a `Bracket` as such only if it embraces more than one staff.
+###brace.`shape`
+`BRACE`
 
 ##<a name="chord-name"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/chord-name
-[ChordNameInter class] defines a chord name indication, such as "C#m", generally located above a 
+[ChordNameInter class] defines a chord name indication, such as "F#m7", generally located above a 
 staff and aligned with a head chord.
 
-This is a subclass of more general [word](#word), refer to it for word-level attributes.
+This is a subclass of more general [word](#word), refer to it for word-level attributes and elements.
 
 children:
 [root](#root),
@@ -1490,22 +1596,22 @@ One of:
 It is a subclass of [WordInter class].
 
 ```xml
-<lyric-item kind="Syllable" syllabic="SINGLE" value="Im" font="S:42" shape="TEXT" glyph="3171" grade="0.733" ctx-grade="0.733" staff="4" id="3188">
+<lyric-item kind="Syllable" syllabic="SINGLE" value="Im" font="S-42" shape="TEXT" glyph="3171" grade="0.733" ctx-grade="0.733" staff="4" id="3188">
     <location x="747" y="1584"/>
 </lyric-item>
-<lyric-item kind="Syllable" syllabic="BEGIN" value="Wun" font="S:40" shape="TEXT" glyph="3175" grade="0.701" ctx-grade="0.701" staff="4" id="3189">
+<lyric-item kind="Syllable" syllabic="BEGIN" value="Wun" font="S-40" shape="TEXT" glyph="3175" grade="0.701" ctx-grade="0.701" staff="4" id="3189">
     <location x="833" y="1584"/>
 </lyric-item>
-<lyric-item kind="Hyphen" value="-" font=":41" shape="TEXT" glyph="3166" grade="0.796" ctx-grade="0.796" staff="4" id="3190">
+<lyric-item kind="Hyphen" value="-" font="41" shape="TEXT" glyph="3166" grade="0.796" ctx-grade="0.796" staff="4" id="3190">
     <location x="978" y="1584"/>
 </lyric-item>
-<lyric-item kind="Syllable" syllabic="MIDDLE" value="der" font="S:42" shape="TEXT" glyph="3176" grade="0.710" ctx-grade="0.710" staff="4" id="3191">
+<lyric-item kind="Syllable" syllabic="MIDDLE" value="der" font="S-42" shape="TEXT" glyph="3176" grade="0.710" ctx-grade="0.710" staff="4" id="3191">
     <location x="1058" y="1584"/>
 </lyric-item>
-<lyric-item kind="Hyphen" value="-" font="S:44" shape="TEXT" glyph="3167" grade="0.710" ctx-grade="0.710" staff="4" id="3192">
+<lyric-item kind="Hyphen" value="-" font="S-44" shape="TEXT" glyph="3167" grade="0.710" ctx-grade="0.710" staff="4" id="3192">
     <location x="1111" y="1584"/>
 </lyric-item>
-<lyric-item kind="Syllable" syllabic="END" value="schönen" font="S:41" shape="TEXT" glyph="3182" grade="0.710" ctx-grade="0.710" staff="4" id="3193">
+<lyric-item kind="Syllable" syllabic="END" value="schönen" font="S-41" shape="TEXT" glyph="3182" grade="0.710" ctx-grade="0.710" staff="4" id="3193">
     <location x="1125" y="1584"/>
 </lyric-item>
 ```
@@ -1542,8 +1648,6 @@ One of:
 ```
 ###pedal.`shape`
 Either `PEDAL_MARK` or `PEDAL_UP_MARK`
-###pedal.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
 ##<a name="plucking"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/plucking
 [PluckingInter class] defines fingering indication typically for guitar right-hand.
@@ -1572,16 +1676,16 @@ Note that the two repeat dots in a pair support each other.
 See more specific subclasses: [lyric-line](#lyric-line) and [chord-name](#chord-name).
 
 ```xml
-<word value="DICHTERLIEBE," font="SC:58" shape="TEXT" glyph="3122" grade="0.645" ctx-grade="0.645" staff="1" id="3140">
+<word value="DICHTERLIEBE," font="SC-58" shape="TEXT" glyph="3122" grade="0.645" ctx-grade="0.645" staff="1" id="3140">
     <location x="973" y="202"/>
 </word>
-<word value="Op." font="S:59" shape="TEXT" glyph="3121" grade="0.735" ctx-grade="0.735" staff="1" id="3141">
+<word value="Op." font="S-59" shape="TEXT" glyph="3121" grade="0.735" ctx-grade="0.735" staff="1" id="3141">
     <location x="1421" y="202"/>
 </word>
-<word value="48" font="S:58" shape="TEXT" glyph="3120" grade="0.691" ctx-grade="0.691" staff="1" id="3142">
+<word value="48" font="S-58" shape="TEXT" glyph="3120" grade="0.691" ctx-grade="0.691" staff="1" id="3142">
     <location x="1520" y="203"/>
 </word>
-<sentence font="SC:58" role="Number" shape="TEXT" grade="0.691" ctx-grade="0.691" staff="1" id="3143">
+<sentence font="SC-58" role="Number" shape="TEXT" grade="0.691" ctx-grade="0.691" staff="1" id="3143">
     <words>3140 3141 3142</words>
 </sentence>
 ```
@@ -1610,8 +1714,6 @@ Roles assigned in specific sentences subclasses:
     ChordName       // for chord-name
 ###sentence.`shape`
 Always `TEXT`
-###sentence.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
 ##<a name="words">[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[sentence](#sentence)/words
 List of references to contained [WordInter class] instances.
@@ -1628,12 +1730,15 @@ List of references to contained [WordInter class] instances.
 ##<a name="stem"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/stem
 [StemInter class] defines a vertical segment as a stem.
 
+Note there is no `staff` attribute for a stem, because it may embrace two staves.
+
 ```xml
 <stem shape="STEM" glyph="355" grade="0.788" ctx-grade="0.939" id="2746">
     <top x="677.5" y="766.0"/>
     <bottom x="677.5" y="835.0"/>
 </stem>
 ```
+
 ##<a name="stem-top"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[stem](#stem)/top
 Top point ([Point2D class])
 ###top.`x`
@@ -1688,10 +1793,10 @@ Definition of wedge lower line
 [WordInter class] defines a word within a [sentence](#sentence).
 
 ```xml
-<word value="Piano" font="S:42" shape="TEXT" glyph="3135" grade="0.647" ctx-grade="0.647" staff="2" id="3161">
+<word value="Piano" font="S-42" shape="TEXT" glyph="3135" grade="0.647" ctx-grade="0.647" staff="2" id="3161">
     <location x="234" y="970"/>
 </word>
-<sentence font="S:42" role="PartName" shape="TEXT" grade="0.647" ctx-grade="0.647" staff="2" id="3162">
+<sentence font="S-42" role="PartName" shape="TEXT" grade="0.647" ctx-grade="0.647" staff="2" id="3162">
     <words>3161</words>
 </sentence>
 ```
@@ -1718,15 +1823,13 @@ Font information, formatted as: "\[`attributes`\]:`size`"
 
 ###word.`shape`
 Always `TEXT`
-###word.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
 ##<a name="word-location"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[word](#word)/location
 Location of word start within sheet.
 ###location.`x`
 Integer abscissa of word
 ###location.`y`
-Integer ordinate of word (baseline)
+Integer *baseline* ordinate of word
 
 <!-- relations -->
 
