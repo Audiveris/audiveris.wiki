@@ -8,7 +8,6 @@ file.
 * Group: `args4j`
 * Artifact: `args4j`
 * Home: [http://args4j.kohsuke.org/](http://args4j.kohsuke.org/)
-* toto [I'm an inline-style link](https://www.google.com)
 * License: [MIT]
 * Features: Parsing of command line options and arguments.
 
@@ -49,17 +48,17 @@ Used to implement the Audiveris glyph classifier.
 * Features: Tools for PDF creation, editing and inspection. Used to print out in PDF format.
 
 # JAI
-* #### Group: `javax.media`
-* Artifact: `jai-core`
-* Home: [http://www.oracle.com/technetwork/java/javase/tech/jai-142803.html](http://www.oracle.com/technetwork/java/javase/tech/jai-142803.html)
-* License: [JRL]
-* Features: Java Advanced Imaging API Core. Used for some image processing.
-* #### Group: `net.java.dev.jai-imageio`
-* Artifact: `jai-imageio-core-standalone`
-* Home: [https://github.com/jai-imageio/jai-imageio-core](https://github.com/jai-imageio/jai-imageio-core)
-* License: [BSD]
-* Features: Java Advanced Imaging Image I/O Tools API Core (standalone fork, without JPEG 2000).
-Used for few image I/O cases not addressed by Java Image I/O (such as `.png` format).
+* Group: `javax.media`
+    * Artifact: `jai-core`
+    * Home: [http://www.oracle.com/technetwork/java/javase/tech/jai-142803.html](http://www.oracle.com/technetwork/java/javase/tech/jai-142803.html)
+    * License: [JRL]
+    * Features: Java Advanced Imaging API Core. Used for some image processing.
+* Group: `net.java.dev.jai-imageio`
+    * Artifact: `jai-imageio-core-standalone`
+    * Home: [https://github.com/jai-imageio/jai-imageio-core](https://github.com/jai-imageio/jai-imageio-core)
+    * License: [BSD]
+    * Features: Java Advanced Imaging Image I/O Tools API Core (standalone fork, without JPEG 2000).
+    Used for few image I/O cases not addressed by Java Image I/O (such as `.png` format).
 
 # Jama
 * Group: `gov.nist.math`
@@ -92,27 +91,25 @@ To be replaced by ND4J, because this is the package needed by [DeepLearning4J](#
 
 # JGoodies
 * Group: `com.jgoodies`
-* #### Artifact: `jgoodies-forms`
-* Home: [http://www.jgoodies.com/freeware/libraries/forms/](http://www.jgoodies.com/freeware/libraries/forms/)
-* License: [BSD]
-* Features: Lay out of standardized Swing panels.
-* #### Artifact: `jgoodies-looks`
-* Home: [http://www.jgoodies.com/freeware/libraries/looks/](http://www.jgoodies.com/freeware/libraries/looks/)
-* License: [BSD]
-* Features: Multiple Look & Feel definitions for Swing.
+* Artifact: `jgoodies-forms`
+    * Home: [http://www.jgoodies.com/freeware/libraries/forms/](http://www.jgoodies.com/freeware/libraries/forms/)
+    * License: [BSD]
+    * Features: Layout of standardized Swing panels.
+* Artifact: `jgoodies-looks`
+    * Home: [http://www.jgoodies.com/freeware/libraries/looks/](http://www.jgoodies.com/freeware/libraries/looks/)
+    * License: [BSD]
+    * Features: Multiple Look & Feel definitions for Swing.
 
 # JGrapht
 * Group: `org.jgrapht`
-* #### Artifact: `jgrapht-core`
-* Home: [http://jgrapht.org/](http://jgrapht.org/)
-* License: [LGPL v2.1]
-* Features: Java class library for graph-theory data structures and algorithms. Used for SIG mainly.
-
-* Group: `org.jgrapht`
-* #### Artifact: `jgrapht-ext`
-* Home: [http://jgrapht.org/](http://jgrapht.org/)
-* License: [LGPL v2.1]
-* Features: Extensions for `jgrapht`. Only used for unitary tests.
+* Artifact: `jgrapht-core`
+    * Home: [http://jgrapht.org/](http://jgrapht.org/)
+    * License: [LGPL v2.1]
+    * Features: Java class library for graph-theory data structures and algorithms. Used for SIG mainly.
+* Artifact: `jgrapht-ext`
+    * Home: [http://jgrapht.org/](http://jgrapht.org/)
+    * License: [LGPL v2.1]
+    * Features: Extensions for `jgrapht`. Only used for unitary tests.
 
 # JPodRenderer
 * Group: `de.intarsys.opensource`
@@ -126,7 +123,7 @@ To be replaced by ND4J, because this is the package needed by [DeepLearning4J](#
 * Artifact: `logback-classic`
 * Home: [http://logback.qos.ch/](http://logback.qos.ch/)
 * License: [LGPL v2.1]
-* Features: Native implementation of [SLF4J](#SLF4J) logging API.
+* Features: Native implementation of [SLF4J](#slf4j) logging API.
 
 # ND4J
 * Group: `org.nd4j`
@@ -145,22 +142,21 @@ Needed by [DeepLearning4J](#deeplearning4j), and used by Audiveris for some arra
 
 # Tesseract & Leptonica
 * Group: `org.bytedeco.javacpp-presets`
-* #### Artifact: `tesseract`
-* Home: [https://github.com/tesseract-ocr/tesseract](https://github.com/tesseract-ocr/tesseract)
-* License: [Apache]
-* Features: OCR engine library. Used for all text recognition.
-* #### Artifact: `leptonica`
-* Home: [http://www.leptonica.com/](http://www.leptonica.com/)
-* License: [http://www.leptonica.com/about-the-license.html](http://www.leptonica.com/about-the-license.html)
-* Features: Image processing and image analysis. Used by Tesseract.
+* Artifact: `tesseract`
+    * Home: [https://github.com/tesseract-ocr/tesseract](https://github.com/tesseract-ocr/tesseract)
+    * License: [Apache]
+    * Features: OCR engine library. Used for all text recognition.
+* Artifact: `leptonica`
+    * Home: [http://www.leptonica.com/](http://www.leptonica.com/)
+    * License: [http://www.leptonica.com/about-the-license.html](http://www.leptonica.com/about-the-license.html)
+    * Features: Image processing and image analysis. Used by Tesseract.
 
-#SLF4J<a name="SLF4J"></a>SLF4J
+#SLF4J<a name="slf4j"></a>
 * Group: `org.slf4j`
 * Artifact: `slf4j-api`
 * Home: [http://www.slf4j.org/](http://www.slf4j.org/)
 * License: [MIT]
 * Features: Simple Logging Facade for Java. This decouples from the underlying logging utility.
-
 
 <!-- Licenses -->
 
