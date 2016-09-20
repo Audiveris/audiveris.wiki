@@ -66,7 +66,7 @@ Used to implement the Audiveris glyph classifier.
 * Home: [http://math.nist.gov/javanumerics/jama/](http://math.nist.gov/javanumerics/jama/)
 * License: [Public Domain]
 * Features: Basic linear algebra package for Java. Used by Audiveris for matrix computation.
-To be replaced by ND4J, because this is the package needed by [DeepLearning4J](#deeplearning4j).
+To be replaced by [ND4J](#nd4j), because this is the package needed by [DeepLearning4J](#deeplearning4j).
 
 # JavaCPP
 * Group: `org.bytedeco`
@@ -118,19 +118,19 @@ To be replaced by ND4J, because this is the package needed by [DeepLearning4J](#
 * License: [GPL v3]
 * Features: Rendering of PDF documents. Used for loading PDF image.
 
-#Logback Classic
+# Logback Classic
 * Group: `ch.qos.logback`
 * Artifact: `logback-classic`
 * Home: [http://logback.qos.ch/](http://logback.qos.ch/)
 * License: [LGPL v2.1]
 * Features: Native implementation of [SLF4J](#slf4j) logging API.
 
-# ND4J
+# ND4J<a name="nd4j"></a>
 * Group: `org.nd4j`
 * Artifact: `nd4j-native`
 * Home: [http://nd4j.org/](http://nd4j.org/)
 * License: [Apache]
-* Features: Native backend for N-Dimensional Arrays for Java.
+* Features: Native backend for N-Dimensional arrays for Java.
 Needed by [DeepLearning4J](#deeplearning4j), and used by Audiveris for some array computation.
 
 # ProxyMusic
@@ -151,7 +151,7 @@ Needed by [DeepLearning4J](#deeplearning4j), and used by Audiveris for some arra
     * License: [http://www.leptonica.com/about-the-license.html](http://www.leptonica.com/about-the-license.html)
     * Features: Image processing and image analysis. Used by Tesseract.
 
-#SLF4J<a name="slf4j"></a>
+# SLF4J<a name="slf4j"></a>
 * Group: `org.slf4j`
 * Artifact: `slf4j-api`
 * Home: [http://www.slf4j.org/](http://www.slf4j.org/)
