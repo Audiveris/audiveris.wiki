@@ -1,0 +1,178 @@
+
+Here is the alphabetical list of all external software components that are *direct* dependencies of 
+Audiveris V5.
+The precise component version can be found in the `dependencies` section of `build.gradle` project
+file.
+
+# Args4J
+* Group: `args4j`
+* Artifact: `args4j`
+* Home: [http://args4j.kohsuke.org/](http://args4j.kohsuke.org/)
+* toto [I'm an inline-style link](https://www.google.com)
+* License: [MIT]
+* Features: Parsing of command line options and arguments.
+
+# BSAF
+* Group: `org.jdesktop.bsaf`
+* Artifact: `bsaf`
+* Home: [https://kenai.com/projects/bsaf/pages/Home](https://kenai.com/projects/bsaf/pages/Home)
+* License: [LGPL v2.1]
+* Features: A rather light framework for Java Swing-based applications (Graphical UI and lifecycle).
+
+# DeepLearning4J<a name="deeplearning4j"></a>
+* Group: `org.deeplearning4j`
+* Artifact: `deeplearning4j-core`
+* Home: [http://deeplearning4j.org/](http://deeplearning4j.org/)
+* License: [Apache]
+* Features: Deep-learning library written for Java and Scala.
+Used to implement the Audiveris glyph classifier.
+
+# EventBus
+* Group: `org.bushe`
+* Artifact: `eventbus`
+* Home: [https://eventbus.org/](https://eventbus.org/)
+* License: [Apache]
+* Features: Publish-subscribe API with annotations. Audiveris uses EventBus for UI events only.
+
+# ImageJ
+* Group: `net.imagej`
+* Artifact: `ij`
+* Home: [http://imagej.net/ImageJ](http://imagej.net/ImageJ)
+* License: [Public Domain]
+* Features: Java image processing. Used for main image processing via its ByteProcessor.
+
+# iTextPdf
+* Group: `com.itextpdf`
+* Artifact: `itextpdf`
+* Home: [http://itextpdf.com](http://itextpdf.com)
+* License: [AGPL v3]
+* Features: Tools for PDF creation, editing and inspection. Used to print out in PDF format.
+
+# JAI
+* #### Group: `javax.media`
+* Artifact: `jai-core`
+* Home: [http://www.oracle.com/technetwork/java/javase/tech/jai-142803.html](http://www.oracle.com/technetwork/java/javase/tech/jai-142803.html)
+* License: [JRL]
+* Features: Java Advanced Imaging API Core. Used for some image processing.
+* #### Group: `net.java.dev.jai-imageio`
+* Artifact: `jai-imageio-core-standalone`
+* Home: [https://github.com/jai-imageio/jai-imageio-core](https://github.com/jai-imageio/jai-imageio-core)
+* License: [BSD]
+* Features: Java Advanced Imaging Image I/O Tools API Core (standalone fork, without JPEG 2000).
+Used for few image I/O cases not addressed by Java Image I/O (such as `.png` format).
+
+# Jama
+* Group: `gov.nist.math`
+* Artifact: `jama`
+* Home: [http://math.nist.gov/javanumerics/jama/](http://math.nist.gov/javanumerics/jama/)
+* License: [Public Domain]
+* Features: Basic linear algebra package for Java. Used by Audiveris for matrix computation.
+To be replaced by ND4J, because this is the package needed by [DeepLearning4J](#deeplearning4j).
+
+# JavaCPP
+* Group: `org.bytedeco`
+* Artifact: `javacpp`
+* Home: [https://github.com/bytedeco/javacpp](https://github.com/bytedeco/javacpp)
+* License: [Apache], [GPL v2] or later, [GPL v2 classpath]
+* Features: Bridge between Java and native C++. Used to interact with Tesseract.
+
+# JCIP
+* Group: `net.jcip`
+* Artifact: `jcip-annotations`
+* Home: [http://jcip.net/](http://jcip.net/)
+* License: [Apache]
+* Features: Java Concurrency In Practice. Audiveris uses JCIP annotations for documentation purpose.
+
+# JFreeChart
+* Group: `org.jfree`
+* Artifact: `jfreechart`
+* Home: [http://www.jfree.org/jfreechart/](http://www.jfree.org/jfreechart/)
+* License: [LGPL]
+* Features: Java chart library. Used for generation of all charts (scale, stem, staff).
+
+# JGoodies
+* Group: `com.jgoodies`
+* #### Artifact: `jgoodies-forms`
+* Home: [http://www.jgoodies.com/freeware/libraries/forms/](http://www.jgoodies.com/freeware/libraries/forms/)
+* License: [BSD]
+* Features: Lay out of standardized Swing panels.
+* #### Artifact: `jgoodies-looks`
+* Home: [http://www.jgoodies.com/freeware/libraries/looks/](http://www.jgoodies.com/freeware/libraries/looks/)
+* License: [BSD]
+* Features: Multiple Look & Feel definitions for Swing.
+
+# JGrapht
+* Group: `org.jgrapht`
+* #### Artifact: `jgrapht-core`
+* Home: [http://jgrapht.org/](http://jgrapht.org/)
+* License: [LGPL v2.1]
+* Features: Java class library for graph-theory data structures and algorithms. Used for SIG mainly.
+
+* Group: `org.jgrapht`
+* #### Artifact: `jgrapht-ext`
+* Home: [http://jgrapht.org/](http://jgrapht.org/)
+* License: [LGPL v2.1]
+* Features: Extensions for `jgrapht`. Only used for unitary tests.
+
+# JPodRenderer
+* Group: `de.intarsys.opensource`
+* Artifact: `jPodRenderer`
+* Home: [http://www.intarsys.de](http://www.intarsys.de)
+* License: [GPL v3]
+* Features: Rendering of PDF documents. Used for loading PDF image.
+
+#Logback Classic
+* Group: `ch.qos.logback`
+* Artifact: `logback-classic`
+* Home: [http://logback.qos.ch/](http://logback.qos.ch/)
+* License: [LGPL v2.1]
+* Features: Native implementation of [SLF4J](#SLF4J) logging API.
+
+# ND4J
+* Group: `org.nd4j`
+* Artifact: `nd4j-native`
+* Home: [http://nd4j.org/](http://nd4j.org/)
+* License: [Apache]
+* Features: Native backend for N-Dimensional Arrays for Java.
+Needed by [DeepLearning4J](#deeplearning4j), and used by Audiveris for some array computation.
+
+# ProxyMusic
+* Group: `org.audiveris`
+* Artifact: `proxymusic`
+* Home: [https://github.com/Audiveris/proxymusic](https://github.com/Audiveris/proxymusic)
+* License: [LGPL v3]
+* Features: Java binding for MusicXML. Used for MusicXML export.
+
+# Tesseract & Leptonica
+* Group: `org.bytedeco.javacpp-presets`
+* #### Artifact: `tesseract`
+* Home: [https://github.com/tesseract-ocr/tesseract](https://github.com/tesseract-ocr/tesseract)
+* License: [Apache]
+* Features: OCR engine library. Used for all text recognition.
+* #### Artifact: `leptonica`
+* Home: [http://www.leptonica.com/](http://www.leptonica.com/)
+* License: [http://www.leptonica.com/about-the-license.html](http://www.leptonica.com/about-the-license.html)
+* Features: Image processing and image analysis. Used by Tesseract.
+
+#SLF4J<a name="SLF4J"></a>SLF4J
+* Group: `org.slf4j`
+* Artifact: `slf4j-api`
+* Home: [http://www.slf4j.org/](http://www.slf4j.org/)
+* License: [MIT]
+* Features: Simple Logging Facade for Java. This decouples from the underlying logging utility.
+
+
+<!-- Licenses -->
+
+[AGPL v3]:          https://opensource.org/licenses/AGPL-3.0
+[Apache]:           https://opensource.org/licenses/Apache-2.0
+[BSD]:              https://opensource.org/licenses/bsd-license.html
+[GPL v3]:           https://opensource.org/licenses/GPL-3.0
+[GPL v2]:           https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html
+[GPL v2 classpath]: https://www.gnu.org/software/classpath/license.html
+[JRL]:              https://github.com/mauricio/jai-core/blob/master/LICENSE-JRL.txt
+[LGPL]:             http://www.gnu.org/licenses/lgpl.txt
+[LGPL v2.1]:        https://opensource.org/licenses/LGPL-2.1
+[LGPL v3]:          https://opensource.org/licenses/LGPL-3.0
+[MIT]:              https://opensource.org/licenses/MIT
+[Public Domain]:    http://creativecommons.org/licenses/publicdomain
