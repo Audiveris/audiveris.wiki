@@ -326,7 +326,7 @@ Most frequent integer value of (vertical) thickness of beams.
 This boolean is present if the SCALE step was not able to detect a histogram peak likely to
 correspond to beams. In that case, a `main-thickness` value is simply extrapolated from sheet
 `line` and `interline` values.
-###beam.`main-distance`
+###beam.`mean-distance`
 Average, as a double, of vertical distance (center to center) between two successive beams in the 
 same group.
 ###beam.`sigma-distance`
@@ -841,6 +841,9 @@ Defines the kind of anchor used for template, one of:
     RIGHT_STEM        // X at symbol right stem, Y at middle
     BOTTOM_RIGHT_STEM // X at symbol right stem, Y at low stem ordinate
 
+###head.`mirror`
+Indicates that this head inter is mirrored with another head inter.
+(see [mirrored](https://github.com/Audiveris/audiveris-v5/wiki/Main-Concepts#mirrored))
 ###head.`frozen`
 Indicates that this inter cannot be called into question anymore
 ###head.`pitch`
@@ -1162,9 +1165,9 @@ Boolean telling whether the slur goes above or below the embraced heads.
 ###slur.`tie`
 Boolean to indicate a tie, rather than a plain slur.
 ###slur.`left-extension`
-Reference of slur (in previous system of the same sheet) which extends this slur.
+Reference of slur (in previous system of the same page) which extends this slur.
 ###slur.`right-extension`
-Reference of slur (in next system of the same sheet) which extends this slur.
+Reference of slur (in next system of the same page) which extends this slur.
 
 ##<a name="curve"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[slur](#slur)/curve
 The underlying bézier curve for the slur.
@@ -1367,7 +1370,7 @@ Ordinate (double)
 [BracketConnectorInter class] defines a concrete vertical connector between two instances of 
 [BracketInter class] instances, just like a `BarConnector` between two `Barline` instances.
 
-Same elements and attributes of [bar-connector](#bar-connector), except `shape` attribute set to 
+Same elements and attributes as [bar-connector](#bar-connector), except `shape` attribute set to 
 `BRACKET_CONNECTOR`.
 
 ##<a name="bracket"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/bracket
@@ -1453,7 +1456,7 @@ List of references to connected chords.
 </beam-hook>
 ```
 Same elements and attribute as [beam](#beam), except for `shape` attribute.
-Note that the `words` element contains just the reference to a single chord.
+Note that the `chords` element contains just the reference to a single chord.
 ###beam-hook.`shape`
 `BEAM_HOOK`
 
@@ -1472,6 +1475,9 @@ define either a part or a group.
 staff and aligned with a head chord.
 
 This is a subclass of more general [word](#word), refer to it for word-level attributes and elements.
+
+NOTA: Though fully defined here in this documentation, chord names are not yet detected by Audiveris
+OMR which today considers them as plain words.
 
 children:
 [root](#root),
@@ -1726,7 +1732,7 @@ One of:
 Either `PEDAL_MARK` or `PEDAL_UP_MARK`
 
 ##<a name="plucking"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/plucking
-[PluckingInter class] defines fingering indication typically for guitar right-hand.
+[PluckingInter class] defines plucking indication typically for guitar right-hand.
 ###plucking.`letter`
 Either 'p', 'm', 'i' or 'a'.
 
@@ -1794,6 +1800,51 @@ Always `TEXT`
 ##<a name="words">[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[sentence](#sentence)/words
 List of references to contained [WordInter class] instances.
 
+##<a name="word"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/word
+[WordInter class] defines a word within a [sentence](#sentence).
+
+```xml
+<word value="Piano" font="S-42" shape="TEXT" glyph="3135" grade="0.647" ctx-grade="0.647" staff="2" id="3161">
+    <location x="234" y="970"/>
+</word>
+<sentence font="S-42" role="PartName" shape="TEXT" grade="0.647" ctx-grade="0.647" staff="2" id="3162">
+    <words>3161</words>
+</sentence>
+```
+See the description of more specific [lyric-item](#lyric-item) within a [lyric-line](#lyric-line).
+
+children:
+[location](#word-location)
+
+###word.`value`
+The UTF-8 string value of the word.
+###word.`font`
+Font information, formatted as: "\[`attributes`-\]`size`"
+
+`attributes` field can be any subset of:
+
+    B   (Bold)
+    I   (Italic)
+    U   (Underlined)
+    M   (Monospace)
+    S   (Serif)
+    C   (Smallcaps)
+
+`size` field is the font point size.
+
+The field separator ("-") , between `attributes` and `size` fields, is present only if the 
+`attributes` field is not empty.
+
+###word.`shape`
+Always `TEXT`
+
+##<a name="word-location"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[word](#word)/location
+Location of word start within sheet.
+###location.`x`
+Integer abscissa of word
+###location.`y`
+Integer *baseline* ordinate of word
+
 ##<a name="small-beam"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-beam
 [SmallBeamInter class] is a cue beam. Same description as [beam](#beam) but with a `SMALL_BEAM` shape.
 
@@ -1841,7 +1892,7 @@ One of:
     TUPLET_SIX      // 6
 
 ##<a name="wedge"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/wedge
-[WedgeInter class] defines a hairpin-shape dynamic sign.
+[WedgeInter class] defines a hairpin-shaped dynamic sign.
 ```xml
 <wedge shape="CRESCENDO" grade="0.779" ctx-grade="0.779" id="3960">
     <l1>
@@ -1864,51 +1915,6 @@ Either `CRESCENDO` or `DIMINUENDO`
 Definition of wedge upper line 
 ##<a name="wedge-l2"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[wedge](#wedge)/l2
 Definition of wedge lower line
-
-##<a name="word"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/word
-[WordInter class] defines a word within a [sentence](#sentence).
-
-```xml
-<word value="Piano" font="S-42" shape="TEXT" glyph="3135" grade="0.647" ctx-grade="0.647" staff="2" id="3161">
-    <location x="234" y="970"/>
-</word>
-<sentence font="S-42" role="PartName" shape="TEXT" grade="0.647" ctx-grade="0.647" staff="2" id="3162">
-    <words>3161</words>
-</sentence>
-```
-See the description of more specific [lyric-item](#lyric-item) within a [lyric-line](#lyric-line).
-
-children:
-[location](#word-location)
-
-###word.`value`
-The UTF-8 string value of the word.
-###word.`font`
-Font information, formatted as: "\[`attributes`-\]`size`"
-
-`attributes` field can be any subset of:
-
-    B   (Bold)
-    I   (Italic)
-    U   (Underlined)
-    M   (Monospace)
-    S   (Serif)
-    C   (Smallcaps)
-
-`size` field is the font point size.
-
-The field separator ("-") , between `attributes` and `size` fields, is present only if the 
-`attributes` field is not empty.
-
-###word.`shape`
-Always `TEXT`
-
-##<a name="word-location"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[word](#word)/location
-Location of word start within sheet.
-###location.`x`
-Integer abscissa of word
-###location.`y`
-Integer *baseline* ordinate of word
 
 <!-- relations -->
 
@@ -1976,7 +1982,6 @@ instance
 ##<a name="bar-connection"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/bar-connection
 Support [BarConnectionRelation class] between the source barline (in top staff) and the target 
 barline (in bottom staff) that indicates a connection (via a concrete connector).
-Support relation between an augmentation dot and the related note (head or rest).
 
 ##<a name="bar-group"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/bar-group
 Link [BarGroupRelation class] between two consecutive barlines in a bar group.
@@ -2006,7 +2011,7 @@ Support [ChordNameRelation class] between a chord and a chord name (such as "Am"
 Support [ChordPedalRelation class] between a chord and a pedal item (either start or stop).
 
 ##<a name="chord-sentence"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/chord-sentence
-Support [ChordSentenceRelation class] between a chord and a sentence (direction, chord name).
+Support [ChordSentenceRelation class] between a chord and a sentence (direction).
 
 ##<a name="chord-staccato"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/chord-staccato
 Support [ChordStaccatoRelation class] between a head-based chord and a staccato dot.

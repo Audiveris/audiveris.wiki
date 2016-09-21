@@ -120,7 +120,7 @@ consecutive barlines, making them part of the same beam group.
 
     A typical example is a black head interpretation and a stem interpretation nearby with a 
     suitable connection between them.  
-    [[https://github.com/Audiveris/docs/blob/master/images/batuque-HeadStem.png|Mirrored Head]]  
+    [[https://github.com/Audiveris/docs/blob/master/images/batuque-HeadStem.png|Head-Stem relation]]  
     This is implemented by a `head-stem` relation (an instance of [HeadStemRelation class]), whose 
     `grade` attribute formalizes the connection quality.  
     As a supporting relation, the `HeadStemRelation` class predefines a support ratio for source
@@ -137,7 +137,7 @@ The `no-exclusion` relation ([NoExclusion class]) is a special supporting relati
 predefined ratios set to 0.
 Its purpose is simply to tell that the source and target interpretations do not exclude one
 another ( *although they may physically overlap* ).  
-*Mirrored* heads is a typical example using such `no-exclusion`:
+<a name="mirrored"></a>*Mirrored* heads is a typical example using such `no-exclusion`:
 A physical note head with one stem on bottom left corner and another stem on top right corner, 
 will give birth to two separate (but "mirrored") `Head` inter instances, each linked to its 
 own `Stem`.  
