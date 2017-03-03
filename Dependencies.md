@@ -73,7 +73,8 @@ To be replaced by [ND4J](#nd4j), because this is the package needed by [DeepLear
 * Artifact: `javacpp`
 * Home: [https://github.com/bytedeco/javacpp](https://github.com/bytedeco/javacpp)
 * License: [Apache], [GPL v2] or later, [GPL v2 classpath]
-* Features: Bridge between Java and native C++. Used to interact with Tesseract.
+* Features: Bridge between Java and native code. Used to interact with
+[Tesseract](https://github.com/tesseract-ocr/tesseract) Optical Character Recognition engine.
 
 # JCIP
 * Group: `net.jcip`
@@ -116,7 +117,7 @@ To be replaced by [ND4J](#nd4j), because this is the package needed by [DeepLear
 * Artifact: `jPodRenderer`
 * Home: [http://www.intarsys.de](http://www.intarsys.de)
 * License: [GPL v3]
-* Features: Rendering of PDF documents. Used for loading PDF image.
+* Features: Rendering of PDF documents. Used for converting input PDFs to grayscale images.
 
 # Logback Classic
 * Group: `ch.qos.logback`
