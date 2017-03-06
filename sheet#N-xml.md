@@ -2271,6 +2271,7 @@ ___
 [CodaInter class]:              ../blob/master/src/main/org/audiveris/omr/sig/inter/CodaInter.java
 [DynamicsInter class]:          ../blob/master/src/main/org/audiveris/omr/sig/inter/DynamicsInter.java
 [EndingInter class]:            ../blob/master/src/main/org/audiveris/omr/sig/inter/EndingInter.java
+[FermataArcInter class]:        ../blob/master/src/main/org/audiveris/omr/sig/inter/FermataArcInter.java
 [FermataDotInter class]:        ../blob/master/src/main/org/audiveris/omr/sig/inter/FermataDotInter.java
 [FermataInter class]:           ../blob/master/src/main/org/audiveris/omr/sig/inter/FermataInter.java
 [FingeringInter class]:         ../blob/master/src/main/org/audiveris/omr/sig/inter/FingeringInter.java
