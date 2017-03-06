@@ -12,7 +12,7 @@ This is why all information here consists only in virtual references (via their 
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<book software-version="5.0" software-revision="3685" path="D:\soft\audiveris-ng\data\examples\Dichterliebe01.pdf">
+<book software-version="5.0.0" software-build="c0fd325" path="D:\soft\audiveris-ng\data\examples\Dichterliebe01.pdf">
     <sheet number="1">
         <steps>LOAD BINARY SCALE GRID HEADERS STEM_SEEDS BEAMS LEDGERS HEADS STEMS REDUCTION CUE_BEAMS TEXTS MEASURES CHORDS CURVES SYMBOLS RHYTHMS LINKS PAGE</steps>
         <page id="1" movement-start="true" delta-measure-id="11"/>
@@ -34,9 +34,9 @@ This is why all information here consists only in virtual references (via their 
 This is the global wrapping [Book class] element
 
 ###book.`software-version`
-Specification version of Audiveris software that wrote this file, using `major.minor` format.
+Specification version of Audiveris software that wrote this file, using `x.y.z` format.
 
-###book.`software-revision`
+###book.`software-build`
 Build version of Audiveris
 
 ###book.`path`

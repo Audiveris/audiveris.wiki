@@ -99,6 +99,7 @@ The following alphabetical index provides a direct access by *element* name:
 [extension-point@flag](#flag-extension-point),
 [extension-point@head](#head-extension-point),
 [fermata](#fermata),
+[fermata-arc](#fermata-arc),
 [fermata-bar](#fermata-bar),
 [fermata-chord](#fermata-chord),
 [fermata-dot](#fermata-dot),
@@ -176,7 +177,6 @@ The following alphabetical index provides a direct access by *element* name:
 [root](#root),
 [run-table](#run-table),
 [scale](#scale),
-[second-interline](#second-interline),
 [segno](#segno),
 [segno-bar](#segno-bar),
 [sentence](#sentence),
@@ -190,6 +190,7 @@ The following alphabetical index provides a direct access by *element* name:
 [small-beam](#small-beam),
 [small-chord](#small-chord),
 [small-flag](#small-flag),
+[small-interline](#small-interline),
 [staccato](#staccato),
 [stack](#stack),
 [staff](#staff),
@@ -283,7 +284,7 @@ All sheet scaling informations are gathered in an instance of [Scale class].
 children:
 [line](#scale-line),
 [interline](#interline),
-[second-interline](#second-interline),
+[small-interline](#small-interline),
 [beam](#scale-beam),
 [stem](#scale-stem)
 
@@ -297,7 +298,7 @@ Most frequent value
 Maximum value
 
 ##<a name="interline"></a>[sheet](#sheet)/[scale](#scale)/interline
-Most frequent staff interline, value measured from line center to line center.
+Typical staff interline, value measured from line center to line center.
 It is a triplet of integer values in [InterlineScale class].
 ###interline.`min`
 Minimum value
@@ -306,14 +307,15 @@ Most frequent value
 ###interline.`max`
 Maximum value
 
-##<a name="second-interline"></a>[sheet](#sheet)/[scale](#scale)/second-interline
-The sheet may exhibit a second population of staves (generally smaller than the most frequent ones,
-but sometimes larger). In such case this `second-interline` element is present.
-###second-interline.`min`
+##<a name="small-interline"></a>[sheet](#sheet)/[scale](#scale)/small-interline
+The sheet may exhibit two populations of staves (one smaller, one larger).
+In such case this `small-interline` element is present and describes the smaller size,
+while the `interline` element describes the larger size.
+###small-interline.`min`
 Minimum value
-###second-interline.`main`
+###small-interline.`main`
 Most frequent value
-###second-interline.`max`
+###small-interline.`max`
 Maximum value
 
 ##<a name="scale-beam"></a>[sheet](#sheet)/[scale](#scale)/beam
@@ -1272,6 +1274,7 @@ element)
 [coda](#coda),
 [dynamics](#dynamics),
 [ending](#ending),
+[fermata-arc](#fermata-arc),
 [fermata-dot](#fermata-dot),
 [fermata](#fermata),
 [fingering](#fingering),
@@ -1634,14 +1637,21 @@ Ordinate (double)
 ##<a name="right-leg"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[ending](#ending)/right-leg
 Optional element for a vertical leg on right side of ending line, similar to [left-leg](#left-leg).
 
+##<a name="fermata-arc"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/fermata-arc
+[FermataArcInter class] defines an arc considered as part of a fermata.
+
 ##<a name="fermata-dot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/fermata-dot
 [FermataDotInter class] defines a dot considered as part of a fermata.
 
 ##<a name="fermata"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/fermata
-[FermataInter class] defines a `fermata` sign, above or below a staff.
+[FermataInter class] defines a `fermata` sign, above or below a staff, composed of an arc and a dot.
 ```xml
-<fermata shape="FERMATA" glyph="2746" grade="0.793" ctx-grade="0.968" staff="5" id="2747"/>
+<fermata arc="632" dot="639" shape="FERMATA_BELOW" grade="0.950" ctx-grade="0.987" staff="2" id="642"/>
 ```
+###fermata.`arc`
+ID of fermata arc.
+###fermata.`dot`
+ID of fermata dot.
 ###fermata.`shape`
 Either `FERMATA` or `FERMATA_BELOW`
 
@@ -2033,8 +2043,7 @@ instance of [ClefKeyRelation class].
 Support [CodaBarRelation class] between a coda and a barline.
 
 ##<a name="dot-fermata"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/dot-fermata
-Support [DotFermataRelation class] between a dot in the middle of a fermata half-circle and the 
-fermata symbol (perhaps just the half-circle).
+Support [DotFermataRelation class] between a fermata dot and a fermata arc.
 
 ##<a name="double-dot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/double-dot
 Support [DoubleDotRelation class] between a second augmentation dot and a first augmentation dot 
