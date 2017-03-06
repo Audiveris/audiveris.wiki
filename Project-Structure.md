@@ -50,7 +50,7 @@ instances (or Stub for short) with a one-to-one relationship between `SheetStub`
 In the following class diagram, physical entities are displayed in blue, and logical entities in 
 yellow.
 
-[[../../docs/blob/master/images/Book.png|Book Model]]
+[[../../docs/tree/master/images/Book.png|Book Model]]
 
 On the left side, the "book.xml" artifact represents the content of the *book.xml* part within an 
 Audiveris project file, and is kept in memory.
