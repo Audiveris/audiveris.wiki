@@ -20,13 +20,13 @@ is nothing more than a **Zip** archive whose content can be easily browsed (and 
 
 Its structure is a sequence of 3 kinds of XML files as follows:
 
-| File Name                                                                           | Content                                  |
-| :-------------------------------------------------------------------------------:   | :--------------------------------------- |
-| [book.xml](https://github.com/Audiveris/audiveris-v5/wiki/book-xml)                 | The skeleton of book hierarchy           |
-| sheet#N/                                                                            | Specific folder for sheet #N             |
-| sheet#N/[BINARY.xml](https://github.com/Audiveris/audiveris-v5/wiki/binary-xml)     | Run table of binarized image of sheet #N |
-| sheet#N/HEAD_SPOTS.xml                                                              | Run table of head spots for sheet #N     |
-| sheet#N/[sheet#N.xml](https://github.com/Audiveris/audiveris-v5/wiki/sheet%23N-xml) | OMR details for sheet #N                 |
+| File Name                              | Content                                  |
+| :----------------------------------:   | :--------------------------------------- |
+| [book.xml](./book-xml)                 | The skeleton of book hierarchy           |
+| sheet#N/                               | Specific folder for sheet #N             |
+| sheet#N/[BINARY.xml](./binary-xml)     | Run table of binarized image of sheet #N |
+| sheet#N/HEAD_SPOTS.xml                 | Run table of head spots for sheet #N     |
+| sheet#N/[sheet#N.xml](./sheet%23N-xml) | OMR details for sheet #N                 |
 
 The `HEAD_SPOTS` run table is a temporary information carried over from `BEAMS` step to `HEADS` 
 step. It takes advantage of the image processing performed during the `BEAMS` step to provide the
@@ -41,7 +41,7 @@ In terms of Audiveris project file, this means that just the *book.xml* part is 
 while the various *sheet#N/BINARY.xml* and *sheet#N/sheet#N.xml* are loaded on demand.
 
 So, the physical and logical containments are implemented as follows:
-(see [Containers](https://github.com/Audiveris/audiveris-v5/wiki/Main-Concepts#containers))
+(see [Containers](./Main-Concepts#containers))
 
 * A `Book` does not directly contain `Sheet`'s but only a sequence of **SheetStub** 
 instances (or Stub for short) with a one-to-one relationship between `SheetStub` and `Sheet`. 
@@ -50,7 +50,7 @@ instances (or Stub for short) with a one-to-one relationship between `SheetStub`
 In the following class diagram, physical entities are displayed in blue, and logical entities in 
 yellow.
 
-[[https://github.com/Audiveris/docs/blob/master/images/Book.png|Book Model]]
+[[../../docs/blob/master/images/Book.png|Book Model]]
 
 On the left side, the "book.xml" artifact represents the content of the *book.xml* part within an 
 Audiveris project file, and is kept in memory.

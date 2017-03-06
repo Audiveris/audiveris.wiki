@@ -289,16 +289,16 @@ status (read: no step is in progress).
 
 <!-- External references to Audiveris classes-->
 
-[Book class]:                   [TBD/omr/sheet/Book.java]
-[Exclusion class]:              [TBD/omr/sig/relation/Exclusion.java]
-[Filament class]:               [TBD/omr/glyph/dynamic/Filament.java]
+[Book class]:                   ../blob/master/src/main/org/audiveris/omr/sheet/Book.java
+[Exclusion class]:              ../blob/master/src/main/org/audiveris/omr/sig/relation/Exclusion.java
+[Filament class]:               ../blob/master/src/main/org/audiveris/omr/glyph/dynamic/Filament.java
 [Glyph class]:                  ../blob/master/src/main/org/audiveris/omr/glyph/Glyph.java
-[HeadStemRelation class]:       [TBD/omr/sig/relation/HeadStemRelation.java]
-[Inter class]:                  [TBD/omr/sig/inter/Inter.java]
-[NoExclusion class]:            [TBD/omr/sig/relation/NoExclusion.java]
-[Page class]:                   [TBD/omr/score/Page.java]
-[Relation class]:               [TBD/omr/sig/relation/Relation.java]
-[SIGraph class]:                [TBD/omr/sig/SIGraph.java]
-[Sample class]:                 [TBD/omr/classifier/Sample.java]
-[Score class]:                  [TBD/omr/score/Score.java]
-[Sheet class]:                  [TBD/omr/sheet/Sheet.java]
+[HeadStemRelation class]:       ../blob/master/src/main/org/audiveris/omr/sig/relation/HeadStemRelation.java
+[Inter class]:                  ../blob/master/src/main/org/audiveris/omr/sig/inter/Inter.java
+[NoExclusion class]:            ../blob/master/src/main/org/audiveris/omr/sig/relation/NoExclusion.java
+[Page class]:                   ../blob/master/src/main/org/audiveris/omr/score/Page.java
+[Relation class]:               ../blob/master/src/main/org/audiveris/omr/sig/relation/Relation.java
+[SIGraph class]:                ../blob/master/src/main/org/audiveris/omr/sig/SIGraph.java
+[Sample class]:                 ../blob/master/src/main/org/audiveris/omr/classifier/Sample.java
+[Score class]:                  ../blob/master/src/main/org/audiveris/omr/score/Score.java
+[Sheet class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/Sheet.java
