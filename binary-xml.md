@@ -3,8 +3,6 @@ ___
 
 #"BINARY.xml" file of a project structure
 
-TODO: the [FooBar class] links don't work yet.
-
 This file is nothing more than the XML-marshalling of the run-table that represents the binarized
 image of sheet #N.
 
@@ -87,6 +85,4 @@ ___
 
 <!-- External references to Audiveris classes -->
 
-<!-- TBD = https://github.com/Audiveris/audiveris-v5/src/org/audiveris (or similar) -->
-
-[RunTable class]:                   [TBD/omr/run/RunTable.java]
+[RunTable class]:                   ../blob/master/src/main/org/audiveris/omr/run/RunTable.java]

@@ -3,8 +3,6 @@ ___
 
 #"book.xml" file of a project structure
 
-TODO: the [FooBar class] links to Java source don't work yet.
-
 This file represents the skeleton of a `Book` hierarchy.
 
 The information is persisted as the *book.xml* part of any Audiveris project file and is kept in 
@@ -119,14 +117,10 @@ ___
 
 <!-- External references to Audiveris classes -->
 
-<!-- TBD = https://github.com/Audiveris/audiveris-v5/src/org/audiveris (or similar) -->
-
-[Book class]:                   [TBD/omr/sheet/Book.java]
-[Sheet class]:                  [TBD/omr/sheet/Sheet.java]
-[SheetStub class]:              [TBD/omr/sheet/SheetStub.java]
-[Page class]:                   [TBD/omr/score/Page.java]
-[PageRef class]:                [TBD/omr/score/PageRef.java]
-[Score class]:                  [TBD/omr/score/Score.java]
-[LogicalPart class]:            [TBD/omr/score/LogicalPart.java]
-
-[FooBar class]:                 [TBD/omr/sig/relation/FooBar.java]
+[Book class]:                   ../blob/master/src/main/org/audiveris/omr/sheet/Book.java
+[Sheet class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/Sheet.java
+[SheetStub class]:              ../blob/master/src/main/org/audiveris/omr/sheet/SheetStub.java
+[Page class]:                   ../blob/master/src/main/org/audiveris/omr/score/Page.java
+[PageRef class]:                ../blob/master/src/main/org/audiveris/omr/score/PageRef.java
+[Score class]:                  ../blob/master/src/main/org/audiveris/omr/score/Score.java
+[LogicalPart class]:            ../blob/master/src/main/org/audiveris/omr/score/LogicalPart.java
