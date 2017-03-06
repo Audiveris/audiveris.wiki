@@ -85,4 +85,4 @@ ___
 
 <!-- External references to Audiveris classes -->
 
-[RunTable class]:                   ../blob/master/src/main/org/audiveris/omr/run/RunTable.java]
+[RunTable class]:                   ../blob/master/src/main/org/audiveris/omr/run/RunTable.java
