@@ -292,7 +292,7 @@ status (read: no step is in progress).
 [Book class]:                   [TBD/omr/sheet/Book.java]
 [Exclusion class]:              [TBD/omr/sig/relation/Exclusion.java]
 [Filament class]:               [TBD/omr/glyph/dynamic/Filament.java]
-[Glyph class]:                  [../blob/master/src/main/org/audiveris/omr/glyph/Glyph.java]
+[Glyph class]:                  ../blob/master/src/main/org/audiveris/omr/glyph/Glyph.java
 [HeadStemRelation class]:       [TBD/omr/sig/relation/HeadStemRelation.java]
 [Inter class]:                  [TBD/omr/sig/inter/Inter.java]
 [NoExclusion class]:            [TBD/omr/sig/relation/NoExclusion.java]
