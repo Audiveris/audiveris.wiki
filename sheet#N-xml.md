@@ -113,8 +113,9 @@ The following alphabetical index provides a direct access by *element* name:
 [glyph-index](#glyph-index),
 [head](#head),
 [head-chord](#head-chord),
-[header](#header),
+[head-head](#head-head),
 [head-stem](#head-stem),
+[header](#header),
 [inter-defs](#inter-defs),
 [interline](#interline),
 [inter-refs](#inter-refs),
@@ -1964,6 +1965,7 @@ children:
 [fermata-chord](#fermata-chord),
 [fermata-note](#fermata-note),
 [flag-stem](#flag-stem),
+[head-head](#head-head),
 [head-stem](#head-stem),
 [key-alters](#key-alters),
 [no-exclusion](#no-exclusion),
@@ -2084,6 +2086,10 @@ Used to dynamically tell the kind of connection ([StemPortion class]):
 Abscissa (as a double) of extension point
 ###extension-point.`y`
 Ordinate (as a double) of extension point
+
+##<a name="head-head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/head-head
+Support [HeadHeadRelation class] between two `head` inters of the same kind (black, void, small) 
+on a common `stem` inter.
 
 ##<a name="head-stem"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/head-stem
 Support [HeadStemRelation class] based on connection between a note `head` inter and a `stem` inter.
@@ -2333,6 +2339,7 @@ ___
 [FermataChordRelation class]:   ../blob/master/src/main/org/audiveris/omr/sig/relation/FermataChordRelation.java
 [FermataNoteRelation class]:    ../blob/master/src/main/org/audiveris/omr/sig/relation/FermataNoteRelation.java
 [FlagStemRelation class]:       ../blob/master/src/main/org/audiveris/omr/sig/relation/FlagStemRelation.java
+[HeadHeadRelation class]:       ../blob/master/src/main/org/audiveris/omr/sig/relation/HeadHeadRelation.java
 [HeadStemRelation class]:       ../blob/master/src/main/org/audiveris/omr/sig/relation/HeadStemRelation.java
 [KeyAltersRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/KeyAltersRelation.java
 [NoExclusion class]:            ../blob/master/src/main/org/audiveris/omr/sig/relation/NoExclusion.java
