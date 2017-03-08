@@ -481,6 +481,12 @@ Theoretical rational value of measure stack duration, based on time signature
 ###stack.`duration`
 Actual rational value of measure stack duration, based on measure (stack) content
 
+###stack.`excess`
+If present, rational value of measure stack excess duration
+
+###stack.`abnormal`
+If present, this boolean signals that stack is abnormal.
+
 ###stack.`repeat`
 A `repeat` attribute is present when the measure (stack) contains a repeat sign
 (value can be `LEFT` or `RIGHT` or both).
@@ -493,6 +499,8 @@ Rank of time slot within containing stack
 Integer abscissa offset since measure start
 ###slot.`time-offset`
 Rational value of time offset since measure start
+###slot.`suspicious`
+Boolean value that indicates that this time slot is suspicious
 
 <!-- part -->
 
@@ -1132,6 +1140,8 @@ One of:
 
     BEGIN    // chord begins at this slot
     CONTINUE // chord is still active at this slot
+###value.`excess`
+Rational value of duration excess, if any, for this voice within the measure.
 
 
 ##<a name="lyric-line"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/lyric-line
