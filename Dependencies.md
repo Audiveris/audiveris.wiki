@@ -18,7 +18,7 @@ file.
 * License: [LGPL v2.1]
 * Features: A rather light framework for Java Swing-based applications (Graphical UI and lifecycle).
 
-# DeepLearning4J<a name="deeplearning4j"></a>
+# DeepLearning4J
 * Group: `org.deeplearning4j`
 * Artifact: `deeplearning4j-core`
 * Home: [http://deeplearning4j.org/](http://deeplearning4j.org/)
@@ -126,7 +126,7 @@ To be replaced by [ND4J](#nd4j), because this is the package needed by [DeepLear
 * License: [LGPL v2.1]
 * Features: Native implementation of [SLF4J](#slf4j) logging API.
 
-# ND4J<a name="nd4j"></a>
+# ND4J
 * Group: `org.nd4j`
 * Artifact: `nd4j-native`
 * Home: [http://nd4j.org/](http://nd4j.org/)
@@ -141,7 +141,21 @@ Needed by [DeepLearning4J](#deeplearning4j), and used by Audiveris for some arra
 * License: [LGPL v3]
 * Features: Java binding for MusicXML. Used for MusicXML export.
 
-# Tesseract & Leptonica
+# Reflections
+* Group: `org.reflections`
+* Artifact: `reflections`
+* Home: [https://github.com/ronmamo/reflections](https://github.com/ronmamo/reflections)
+* License: [WTFPL]
+* Features: Java runtime metadata analysis. Used for retrieving all Audiveris constants.
+
+# SLF4J
+* Group: `org.slf4j`
+* Artifact: `slf4j-api`
+* Home: [http://www.slf4j.org/](http://www.slf4j.org/)
+* License: [MIT]
+* Features: Simple Logging Facade for Java. This decouples from the underlying logging utility.
+
+# Tesseract and Leptonica
 * Group: `org.bytedeco.javacpp-presets`
 * Artifact: `tesseract`
     * Home: [https://github.com/tesseract-ocr/tesseract](https://github.com/tesseract-ocr/tesseract)
@@ -151,13 +165,6 @@ Needed by [DeepLearning4J](#deeplearning4j), and used by Audiveris for some arra
     * Home: [http://www.leptonica.com/](http://www.leptonica.com/)
     * License: [http://www.leptonica.com/about-the-license.html](http://www.leptonica.com/about-the-license.html)
     * Features: Image processing and image analysis. Used by Tesseract.
-
-# SLF4J<a name="slf4j"></a>
-* Group: `org.slf4j`
-* Artifact: `slf4j-api`
-* Home: [http://www.slf4j.org/](http://www.slf4j.org/)
-* License: [MIT]
-* Features: Simple Logging Facade for Java. This decouples from the underlying logging utility.
 
 <!-- Licenses -->
 
@@ -173,3 +180,4 @@ Needed by [DeepLearning4J](#deeplearning4j), and used by Audiveris for some arra
 [LGPL v3]:          https://opensource.org/licenses/LGPL-3.0
 [MIT]:              https://opensource.org/licenses/MIT
 [Public Domain]:    http://creativecommons.org/licenses/publicdomain
+[WTFPL]:            http://www.wtfpl.net
