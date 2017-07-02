@@ -1,7 +1,7 @@
 
 ___
 
-#"BINARY.xml" file of a project structure
+# "BINARY.xml" file of a project structure
 
 This file is nothing more than the XML-marshalling of the run-table that represents the binarized
 image of sheet #N.
@@ -29,20 +29,20 @@ compressed at about 90% within a zip project file, and turns out to be really sm
 </run-table>
 ```
 
-##<a name="run-table"></a>run-table
+## <a name="run-table"></a>run-table
 Wrapping element for the binary [RunTable class].
 
-###run-table.`orientation`
+### run-table.`orientation`
 Could be either `HORIZONTAL` or `VERTICAL` for a run table, to indicate the orientation of runs.
 (Here for sheet binary table, we always use `VERTICAL`)
 
-###run-table.`width`
+### run-table.`width`
 Image width, in pixels
 
-###run-table.`height`
+### run-table.`height`
 Image height, in pixels
 
-###<a name="runs"></a>[run-table](#run-table)/runs
+### <a name="runs"></a>[run-table](#run-table)/runs
 This element defines a sequence of runs
 
 For `VERTICAL` orientation, it's a column of runs.
@@ -67,7 +67,7 @@ The number of runs is always an odd number (we stop at last black run).
 
 No run length can be zero, except for the case of the dummy initial black run described above.
 
-####Sequence examples:
+#### Sequence examples:
 
 * `<runs></runs>`: An empty sequence represents an image column (or row) with no black pixel at all.
 
