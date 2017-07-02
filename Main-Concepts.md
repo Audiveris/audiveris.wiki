@@ -27,7 +27,7 @@ sorted in alphabetical order:
 * [Pipeline Steps](#steps)
 
 
-##<a name="glyph"></a>Glyph
+## <a name="glyph"></a>Glyph
 
 A glyph ([Glyph class]) is nothing more than an un-mutable set of foreground (black) pixels, 
 precisely located in a sheet image.
@@ -41,7 +41,7 @@ two staves: does it belong to the upper or the lower system/staff?
 
 These restrictions on glyphs don't apply to glyph *interpretations* (see [Inter](#inter)).
 
-##<a name="filament"></a>Filament
+## <a name="filament"></a>Filament
 
 As opposed to Glyph instances which are un-mutable and thus fixed in shape, some entities may vary
 as we add pixels to them.
@@ -52,13 +52,13 @@ long symbols such as staff lines.
 Such filaments are used only within a step, they are not persisted in a project file, although their
 final value may get converted to a (fixed) glyph which can then be stored.
 
-##<a name="sample"></a>Sample
+## <a name="sample"></a>Sample
 
 A sample ([Sample class]) is a `Glyph` augmented by `shape` and scale informations. 
 It is meant only to store concrete training samples to be used later for training the glyph
 classifier (implemented as a neural network).
 
-##<a name="inter"></a>Inter
+## <a name="inter"></a>Inter
 
 An interpretation, or `inter` for short, (implemented by [Inter class]) is precisely meant to 
 formalize any reasonable interpretation of a glyph.
@@ -80,7 +80,7 @@ Later, the `inter` will generally be assigned a *contextual* grade, based on the
 supporting relations with other inter instances nearby.
 
 
-##<a name="relation"></a>Relation
+## <a name="relation"></a>Relation
 
 A `Relation` ([Relation class]) defines a relation between a *source* [Inter class] instance and 
 a (different) *target* [Inter class] instance.
@@ -148,7 +148,7 @@ also a `no-exclusion` relation with the other `Head`.
 \[Side question: to which `Head` inter does the augmentation dot relate? :-) \]
 
 
-##<a name="sig"></a>SIG
+## <a name="sig"></a>SIG
 
 A **Symbol Interpretation Graph** (SIG), implemented by [SIGraph class], is simply a graph with 
 [Inter class] instances as vertices and [Relation class] instances as edges.
@@ -161,9 +161,9 @@ There is one `sig` per system, and at some points in OMR pipeline (typically the
 and the `RHYTHMS` step), the `sig` is *reduced* so that no exclusion remains in its graph.
 
 
-##<a name="containers"></a>Containers
+## <a name="containers"></a>Containers
 
-###<a name="physical-containment"></a>Physical containment: Book and Sheet
+### <a name="physical-containment"></a>Physical containment: Book and Sheet
 
 An image file fed into OMR software contains one or several images.
 Typically PDF and TIFF formats support the notion of multi-image files while, for example, JPEG or
@@ -175,7 +175,7 @@ corresponding to one image).
 
 A (super-) `Book` instance could recursively contain (sub-) `Book` instances.
 
-###<a name="logical-containment"></a>Logical containment: Score and Page
+### <a name="logical-containment"></a>Logical containment: Score and Page
 
 At the sheet level, staves are gathered into systems, and a given sheet generally contains several
 systems.
@@ -194,7 +194,7 @@ of the sheet, thus beginning a new page within the same sheet.
 Several `Score` instances could be gathered into one instance of **Opus**.
 
 
-##<a name="ids"></a>IDs
+## <a name="ids"></a>IDs
 
 Unless explicitly stated otherwise, an entity ID is an integer representing the rank, *always 
 starting from 1*, within the containing object.
@@ -218,7 +218,7 @@ Hence in pseudo Java code, `entity.id == container.indexOf(entity) + 1`
 
 
 
-##<a name="steps"></a>Sheet processing steps
+## <a name="steps"></a>Sheet processing steps
 
 Audiveris OMR processes each sheet in a pipeline manner. As of this writing, the pipeline is made of
 20 steps as follows:
