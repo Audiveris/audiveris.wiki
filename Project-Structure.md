@@ -12,7 +12,7 @@ for public access, either via Audiveris API or by direct extraction of project X
 Project structure will be further described below, following the concrete structure of a project 
 file.
 
-##<a name="project-file"></a>Project file
+## <a name="project-file"></a>Project file
 
 An Audiveris project file (a file with a **".omr"** extension), dedicated to one `Book` hierarchy,
 is nothing more than a **Zip** archive whose content can be easily browsed (and even modified --
@@ -33,7 +33,7 @@ step. It takes advantage of the image processing performed during the `BEAMS` st
 image areas (spots) where black heads are likely to be recognized. 
 This data is discarded at end of `HEADS` step.
 
-##<a name="memory-constraint"></a>Memory constraint
+## <a name="memory-constraint"></a>Memory constraint
 
 To be able to handle books with more than a few sheets, we keep book-related top data in memory, 
 while sheet "details" are loaded only when they are really needed.

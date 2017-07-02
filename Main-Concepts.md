@@ -112,7 +112,7 @@ There are 3 kinds of relation:
 * **Neutral** relation
 
     The only case of such neutral relation is the `bar-group` relation that ties two close 
-consecutive barlines, making them part of the same beam group.
+consecutive barlines, making them part of the same barline group.
 
 * **Positive** relation
 

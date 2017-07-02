@@ -1,7 +1,7 @@
 
 ___
 
-#"book.xml" file of a project structure
+# "book.xml" file of a project structure
 
 This file represents the skeleton of a `Book` hierarchy.
 
@@ -30,47 +30,47 @@ This is why all information here consists only in virtual references (via their 
 </book>
 ```
 
-##<a name="book"></a>book
+## <a name="book"></a>book
 This is the global wrapping [Book class] element
 
-###book.`software-version`
+### book.`software-version`
 Specification version of Audiveris software that wrote this file, using `x.y.z` format.
 
-###book.`software-build`
+### book.`software-build`
 Build version of Audiveris
 
-###book.`path`
+### book.`path`
 Absolute path to book input image file.
 
-###book.`alias`
+### book.`alias`
 Optional attribute giving a (short) alias for this book. 
 For example we can use just the IMSLP ID for relevant files.
 
 <!-- sheet -->
 
-##<a name="sheet"></a>[book](#book)/sheet
+## <a name="sheet"></a>[book](#book)/sheet
 A sheet stub ([SheetStub class]).
 All sheet stubs elements appear in sequence, even if the corresponding sheet is invalid or has not
 yet been processed.
 
-###sheet.`number`
+### sheet.`number`
 Sheet ID: rank within book (counted from 1).
 
-###sheet.`invalid`
+### sheet.`invalid`
 Presence of this `invalid` boolean attribute signals that the sheet represents no valid music.
 This occurs mainly at beginning or end of a book, where sometimes sheets are left blank or contain 
 just illustrations, and this is generally detected during the SCALE step.
 
-##<a name="steps"></a>[book](#book)/[sheet](#sheet)/steps
+## <a name="steps"></a>[book](#book)/[sheet](#sheet)/steps
 Ordered list of steps already performed on this sheet.
 
-##<a name="sheet-page"></a>[book](#book)/[sheet](#sheet)/page
+## <a name="sheet-page"></a>[book](#book)/[sheet](#sheet)/page
 Logical reference ([PageRef class]) to a [Page class] instance in its containing sheet.
 
-###page.`id`
+### page.`id`
 Page ID: rank (counted from 1) of this page within the sheet.
 
-###page.`movement-start`
+### page.`movement-start`
 This optional boolean attribute indicates that the page is a movement start
 (this can be automatically detected when its first system is indented).
 
@@ -79,13 +79,13 @@ Increase of measure IDs during this page.
 
 <!-- score -->
 
-##<a name="score"></a>[book](#book)/score
+## <a name="score"></a>[book](#book)/score
 A logical score (also known as movement) implemented by [Score class].
 
-###score.`id`
+### score.`id`
 Score ID: rank (counted from 1) of this score within the containing book.
 
-##<a name="logical-part"></a>[book](#book)/[score](#score)/logical-part
+## <a name="logical-part"></a>[book](#book)/[score](#score)/logical-part
 Definition of a [LogicalPart class] within the score.
 A score-level logical part will have a corresponding logical part in each of the score pages.
 
@@ -93,24 +93,24 @@ However, a page-level logical part may lack corresponding physical part in some 
 In that case, the exported MusicXML will contain "filling parts" (made of measures with a single
 whole rest) for the missing physical parts.
 
-###logical-part.`id`
+### logical-part.`id`
 Rank (counted from 1) of this logical part within score.
 
-###logical-part.`staff-count`
+### logical-part.`staff-count`
 Number of staves in this logical part.
 
-###logical-part.`name`
+### logical-part.`name`
 Name assigned to this logical part.
 If no part name has been OCR'ed or manually assigned, default names are generated as `Part_n`,
 where `n` is the part rank within score.
 
-##<a name="score-page"></a>[book](#book)/[score](#score)/page
+## <a name="score-page"></a>[book](#book)/[score](#score)/page
 Logical reference to a [PageRef class] from its containing score
 
-###page.`sheet-number`
+### page.`sheet-number`
 Rank (counted from 1) of the containing sheet within book.
 
-###page.`sheet-page-id`
+### page.`sheet-page-id`
 Rank (counted from 1) of this page within containing sheet.
 
 ___
