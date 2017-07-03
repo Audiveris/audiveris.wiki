@@ -27,6 +27,109 @@ sorted in alphabetical order:
 * [Pipeline Steps](#steps)
 
 
+## <a name="containers"></a>Containers
+
+### <a name="physical-containment"></a>Physical containment: Book and Sheet
+
+An image file fed into OMR software contains one or several images.
+Typically PDF and TIFF formats support the notion of multi-image files while, for example, JPEG or
+PNG formats can deal only with single-image files.
+
+For Audiveris, this physical containment is modeled as one [Book class] instance (corresponding to
+the input file) which contains a sequence of one or several [Sheet class] instances (one sheet 
+corresponding to one image).
+
+A (super-) `Book` instance could recursively contain (sub-) `Book` instances.
+
+### <a name="logical-containment"></a>Logical containment: Score and Page
+
+At the sheet level, staves are gathered into systems, and a given sheet generally contains several
+systems.
+
+A system may be left-indented with respect to the other systems in the sheet, to indicate the
+beginning of a movement.
+A non-indented system is assumed to belong to the same movement as the previous system (located
+just above in current sheet or at the end of the previous sheet).
+
+In Audiveris, this logical containment is modeled as one instance of [Score class] per movement 
+(since "Score" is the word used by MusicXML), the score containing a sequence of one or several
+[Page class] instances.
+Generally, there is exactly one page per sheet, except when an indented system occurs in the middle
+of the sheet, thus beginning a new page within the same sheet.
+
+Several `Score` instances could be gathered into one instance of **Opus**.
+
+
+
+## <a name="steps"></a>Sheet processing steps
+
+Audiveris OMR processes each sheet in a pipeline manner. As of this writing, the pipeline is made of
+20 steps as follows:
+
+    LOAD       : Load the sheet (gray) picture
+    BINARY     : Binarize the sheet picture
+    SCALE      : Compute sheet line thickness, interline, beam thickness
+    GRID       : Retrieve staff lines, barlines, systems & parts
+    HEADERS    : Retrieve Clef-Key-Time systems headers
+    STEM_SEEDS : Retrieve stem thickness & seeds for stems
+    BEAMS      : Retrieve beams
+    LEDGERS    : Retrieve ledgers
+    HEADS      : Retrieve note heads & whole notes
+    STEMS      : Build stems connected to heads & beams
+    REDUCTION  : Reduce structures of heads, stems & beams
+    CUE_BEAMS  : Retrieve cue beams
+    TEXTS      : Call OCR on textual items
+    MEASURES   : Retrieve raw measures from groups of bar lines
+    CHORDS     : Gather notes heads into chords
+    CURVES     : Retrieve slurs, wedges & endings
+    SYMBOLS    : Retrieve fixed-shape symbols
+    RHYTHMS    : Handle rhythms within measures
+    LINKS      : Link symbols
+    PAGE       : Connect systems within page
+
+Pages connection within score takes place at Book/Score level when the relevant valid sheets have 
+reached their PAGE step.
+
+[[https://github.com/Audiveris/docs/blob/master/images/Pipeline.png|Pipeline Model]]
+
+The diagram above depicts the typical life cycle of an Audiveris project:
+
+1. Project is created from an input images file, with as many stubs as there are images in input file.
+2. LOAD step attempts to load image #N from the input file
+3. BINARY step binarizes the image to black & white and can save the result into BINARY.xml.
+From that point on, the binary table is used as the original reference.
+4. Any other sheet processing step of the pipeline builds upon the results on the previous step. 
+If so desired, current sheet data can be saved on disk at successful end of step, for later reload.
+
+Remarks:
+
+* As of this writing, there is no easy way to move OMR one step backward, i.e. cancel step S and get
+back to step S-1. 
+This would be possible at the cost of implementing some kind of "transactional" approach.  
+    * Today we can restart from either the initial image (read from input file) or from the binary 
+    table (read from project file) and then run sheet until step S-1.  
+    * We can also save data at end of step S-1, and reload from the saved project file.
+
+
+* From OMR engine point of view, the smallest processing increment is to run a given step on a given 
+sheet. But there are also convenient ways to process, for example:
+    * all steps for a given sheet,
+    * a given step for all book sheets, 
+    * all steps for all book sheets.  
+
+* Depending on which resources are most critical between elapsed time, CPU and memory, several 
+options are available for engine internal scheduling:
+    * Sheets can be processed sequentially or in parallel,
+    * Within certain steps, systems of a sheet can be processed in parallel if so desired.
+
+* Any external program can read the project data it needs, provided that OMR has reached a stable 
+status (read: no step is in progress).
+    * An example is to make GRID data available (staves, barlines, parts, systems) with precise 
+    location in original image for easy online tracking. 
+    * Another example is to export a given movement (score) of a book into a MusicXML file or 
+    on-the-fly as a data stream to a sequencer.
+
+
 ## <a name="glyph"></a>Glyph
 
 A glyph ([Glyph class]) is nothing more than an un-mutable set of foreground (black) pixels, 
@@ -161,39 +264,6 @@ There is one `sig` per system, and at some points in OMR pipeline (typically the
 and the `RHYTHMS` step), the `sig` is *reduced* so that no exclusion remains in its graph.
 
 
-## <a name="containers"></a>Containers
-
-### <a name="physical-containment"></a>Physical containment: Book and Sheet
-
-An image file fed into OMR software contains one or several images.
-Typically PDF and TIFF formats support the notion of multi-image files while, for example, JPEG or
-PNG formats can deal only with single-image files.
-
-For Audiveris, this physical containment is modeled as one [Book class] instance (corresponding to
-the input file) which contains a sequence of one or several [Sheet class] instances (one sheet 
-corresponding to one image).
-
-A (super-) `Book` instance could recursively contain (sub-) `Book` instances.
-
-### <a name="logical-containment"></a>Logical containment: Score and Page
-
-At the sheet level, staves are gathered into systems, and a given sheet generally contains several
-systems.
-
-A system may be left-indented with respect to the other systems in the sheet, to indicate the
-beginning of a movement.
-A non-indented system is assumed to belong to the same movement as the previous system (located
-just above in current sheet or at the end of the previous sheet).
-
-In Audiveris, this logical containment is modeled as one instance of [Score class] per movement 
-(since "Score" is the word used by MusicXML), the score containing a sequence of one or several
-[Page class] instances.
-Generally, there is exactly one page per sheet, except when an indented system occurs in the middle
-of the sheet, thus beginning a new page within the same sheet.
-
-Several `Score` instances could be gathered into one instance of **Opus**.
-
-
 ## <a name="ids"></a>IDs
 
 Unless explicitly stated otherwise, an entity ID is an integer representing the rank, *always 
@@ -215,77 +285,6 @@ Hence in pseudo Java code, `entity.id == container.indexOf(entity) + 1`
 | `MeasureStack`        | `System`       | <u><b>`Page`</b></u>   | measures restart from 1 at `Page` break |
 | `BeamGroup`           | `Measure`      | <u><b>`MeasureStack`</b></u> |                          |
 | `Inter`               | `Sig`          | <u><b>`Sheet`</b></u>  | scope shared with `Glyph`|
-
-
-
-## <a name="steps"></a>Sheet processing steps
-
-Audiveris OMR processes each sheet in a pipeline manner. As of this writing, the pipeline is made of
-20 steps as follows:
-
-    LOAD       : Load the sheet (gray) picture
-    BINARY     : Binarize the sheet picture
-    SCALE      : Compute sheet line thickness, interline, beam thickness
-    GRID       : Retrieve staff lines, barlines, systems & parts
-    HEADERS    : Retrieve Clef-Key-Time systems headers
-    STEM_SEEDS : Retrieve stem thickness & seeds for stems
-    BEAMS      : Retrieve beams
-    LEDGERS    : Retrieve ledgers
-    HEADS      : Retrieve note heads & whole notes
-    STEMS      : Build stems connected to heads & beams
-    REDUCTION  : Reduce structures of heads, stems & beams
-    CUE_BEAMS  : Retrieve cue beams
-    TEXTS      : Call OCR on textual items
-    MEASURES   : Retrieve raw measures from groups of bar lines
-    CHORDS     : Gather notes heads into chords
-    CURVES     : Retrieve slurs, wedges & endings
-    SYMBOLS    : Retrieve fixed-shape symbols
-    RHYTHMS    : Handle rhythms within measures
-    LINKS      : Link symbols
-    PAGE       : Connect systems within page
-
-Pages connection within score takes place at Book/Score level when the relevant valid sheets have 
-reached their PAGE step.
-
-[[https://github.com/Audiveris/docs/blob/master/images/Pipeline.png|Pipeline Model]]
-
-The diagram above depicts the typical life cycle of an Audiveris project:
-
-1. Project is created from an input images file, with as many stubs as there are images in input file.
-2. LOAD step attempts to load image #N from the input file
-3. BINARY step binarizes the image to black & white and can save the result into BINARY.xml.
-From that point on, the binary table is used as the original reference.
-4. Any other sheet processing step of the pipeline builds upon the results on the previous step. 
-If so desired, current sheet data can be saved on disk at successful end of step, for later reload.
-
-Remarks:
-
-* As of this writing, there is no easy way to move OMR one step backward, i.e. cancel step S and get
-back to step S-1. 
-This would be possible at the cost of implementing some kind of "transactional" approach.  
-    * Today we can restart from either the initial image (read from input file) or from the binary 
-    table (read from project file) and then run sheet until step S-1.  
-    * We can also save data at end of step S-1, and reload from the saved project file.
-
-
-* From OMR engine point of view, the smallest processing increment is to run a given step on a given 
-sheet. But there are also convenient ways to process, for example:
-    * all steps for a given sheet,
-    * a given step for all book sheets, 
-    * all steps for all book sheets.  
-
-* Depending on which resources are most critical between elapsed time, CPU and memory, several 
-options are available for engine internal scheduling:
-    * Sheets can be processed sequentially or in parallel,
-    * Within certain steps, systems of a sheet can be processed in parallel if so desired.
-
-* Any external program can read the project data it needs, provided that OMR has reached a stable 
-status (read: no step is in progress).
-    * An example is to make GRID data available (staves, barlines, parts, systems) with precise 
-    location in original image for easy online tracking. 
-    * Another example is to export a given movement (score) of a book into a MusicXML file or 
-    on-the-fly as a data stream to a sequencer.
-
 
 <!-- External references to Audiveris classes-->
 

@@ -753,9 +753,14 @@ Or one of predefined time combos: `TIME_FOUR_FOUR`, `TIME_TWO_TWO`, `TIME_TWO_FO
 ## <a name="time-pair"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/time-pair
 Element for a time signature defined as a pair ([TimePairInter class]) of numbers: numerator and denominator.
 ```xml
-<time-pair time-rational="2/4" grade="0.796" ctx-grade="0.796" staff="1" id="250">
-    <number side="TOP" value="2" shape="TIME_TWO" glyph="232" grade="0.795" ctx-grade="0.951" staff="1" id="233"/>
-    <number side="BOTTOM" value="4" shape="TIME_FOUR" glyph="235" grade="0.798" ctx-grade="0.952" staff="1" id="236"/>
+<time-pair time-rational="4/4" grade="0.798" frozen="true" ctx-grade="0.798" staff="1" id="277">
+    <bounds x="444" y="796" w="26" h="68"/>
+    <number side="TOP" value="4" shape="TIME_FOUR" glyph="253" grade="0.797" frozen="true" ctx-grade="0.952" staff="1" id="254">
+        <bounds x="444" y="796" w="25" h="32"/>
+    </number>
+    <number side="BOTTOM" value="4" shape="TIME_FOUR" glyph="249" grade="0.799" frozen="true" ctx-grade="0.952" staff="1" id="257">
+        <bounds x="445" y="832" w="25" h="32"/>
+    </number>
 </time-pair>
 ```
 children:
@@ -888,7 +893,7 @@ Ledger staff-relative position: -1, -2, -3, etc above the staff and 1, 2, 3, etc
 ## <a name="ledger"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[ledgers](#ledgers)/[ledgers-entry](#ledgers-entry)/ledger
 One element per ledger ([LedgerInter class]), ordered horizontally, for the same index (position) value
 ### ledger.`shape`
-`LEDGER`
+Always `LEDGER`
 
 <!-- head -->
 
@@ -1400,7 +1405,7 @@ One of:
 ## <a name="arpeggiato"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/arpeggiato
 [ArpeggiatoInter class] defines the arpeggiato notation along the heads of a chord.
 ### arpeggiato.`shape`
-    ARPEGGIATO
+Always `ARPEGGIATO`
 
 ## <a name="articulation"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/articulation
 [ArticulationInter class] defines an articulation related to a chord.
@@ -1499,7 +1504,7 @@ Based on number of serif's (for the staff portion at hand only). It's one of:
         BOTTOM  // Serif on bottom of bracket portion
         NONE    // No serif at all (for this portion)
 ### bracket.`shape`
-`BRACKET`
+ALways `BRACKET`
 
 ## <a name="beam"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/beam
 [BeamInter class] defines a beam linked to several stems (at least one on each horizontal side, plus
@@ -1521,7 +1526,7 @@ There is no related `staff` either, because a beam may be "shared" between two s
 ### beam.`height`
 Vertical thickness (as a double) of beam.
 ### beam.`shape`
-`BEAM`
+Always `BEAM`
 
 ## <a name="beam-median"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[beam](#beam)/median
 Definition of (rather horizontal) median segment ([Line2D class]) of the beam.
@@ -1563,7 +1568,7 @@ List of references to connected chords.
 Same elements and attribute as [beam](#beam), except for `shape` attribute.
 Note that the `chords` element contains just the reference to a single chord.
 ### beam-hook.`shape`
-`BEAM_HOOK`
+Always `BEAM_HOOK`
 
 ## <a name="brace"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/brace
 [BraceInter class] defines a curly brace on the left side of staves, embracing 2 or more staves, to
@@ -1575,7 +1580,7 @@ define either a part or a group.
 </brace>
 ```
 ### brace.`shape`
-`BRACE`
+Always `BRACE`
 
 ## <a name="chord-name"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/chord-name
 [ChordNameInter class] defines a chord name indication, such as "F#m7", generally located above a 
@@ -1696,7 +1701,7 @@ children:
 [right-leg](#right-leg)
 
 ### ending.`shape`
-`ENDING`
+Always `ENDING`
 
 ## <a name="left-leg">   </a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[ending](#ending)/left-leg
 Defines the vertical leg, implemented by [Line2D class] on left side of ending line.
