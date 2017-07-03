@@ -849,14 +849,26 @@ position with respect to the staff.
 ```xml
 <ledgers>
     <ledgers-entry index="-1">
-        <ledger shape="LEDGER" glyph="1066" grade="0.765" ctx-grade="0.765" staff="6" id="1067"/>
-        <ledger shape="LEDGER" glyph="1074" grade="0.765" ctx-grade="0.765" staff="6" id="1075"/>
-        <ledger shape="LEDGER" glyph="1068" grade="0.765" ctx-grade="0.765" staff="6" id="1069"/>
-        <ledger shape="LEDGER" glyph="1070" grade="0.765" ctx-grade="0.765" staff="6" id="1071"/>
+        <ledger shape="LEDGER" glyph="1216" grade="0.765" ctx-grade="0.765" staff="6" id="1217">
+            <bounds x="467" y="1901" w="35" h="4"/>
+        </ledger>
+        <ledger shape="LEDGER" glyph="1224" grade="0.765" ctx-grade="0.765" staff="6" id="1225">
+            <bounds x="585" y="1901" w="34" h="4"/>
+        </ledger>
+        <ledger shape="LEDGER" glyph="1218" grade="0.765" ctx-grade="0.765" staff="6" id="1219">
+            <bounds x="997" y="1901" w="35" h="4"/>
+        </ledger>
+        <ledger shape="LEDGER" glyph="1220" grade="0.765" ctx-grade="0.765" staff="6" id="1221">
+            <bounds x="2023" y="1901" w="35" h="4"/>
+        </ledger>
     </ledgers-entry>
     <ledgers-entry index="1">
-        <ledger shape="LEDGER" glyph="1080" grade="0.765" ctx-grade="0.765" staff="6" id="1081"/>
-        <ledger shape="LEDGER" glyph="1082" grade="0.765" ctx-grade="0.765" staff="6" id="1083"/>
+        <ledger shape="LEDGER" glyph="1242" grade="0.765" ctx-grade="0.765" staff="6" id="1243">
+            <bounds x="1352" y="2013" w="35" h="4"/>
+        </ledger>
+        <ledger shape="LEDGER" glyph="1244" grade="0.765" ctx-grade="0.765" staff="6" id="1245">
+            <bounds x="2329" y="2013" w="34" h="4"/>
+        </ledger>
     </ledgers-entry>
 </ledgers>
 ```
@@ -884,8 +896,9 @@ One element per ledger ([LedgerInter class]), ordered horizontally, for the same
 An instance of [HeadInter class] (standard heads) found in staff.
 
 ```xml
-<head anchor="LEFT_STEM" pitch="1.0" shape="NOTEHEAD_BLACK" glyph="1523" grade="0.702" mirror="1524" frozen="true" ctx-grade="0.889" staff="3" id="3289">
-    <pivot x="1325" y="1079"/>
+<head anchor="RIGHT_STEM" pitch="-5" shape="NOTEHEAD_BLACK" glyph="1470" grade="0.603" frozen="true" ctx-grade="0.833" staff="2" id="1471">
+    <bounds x="1154" y="787" w="23" h="20"/>
+    <pivot x="1176" y="797"/>
 </head>
 ```
 
@@ -935,7 +948,9 @@ Integer ordinate of pivot
 ## <a name="rest"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/rest
 Defines a rest sign ([RestInter class]).
 ```xml
-<rest pitch="0.5" shape="ONE_16TH_REST" glyph="4003" grade="0.800" frozen="true" ctx-grade="0.800" staff="1" id="4152"/>
+<rest pitch="0.5" shape="ONE_16TH_REST" glyph="3639" grade="0.8" frozen="true" ctx-grade="0.8" staff="1" id="3788">
+    <bounds x="655" y="603" w="24" h="55"/>
+</rest>
 ```
 ### rest.`frozen`
 Indicates that this inter cannot be called into question anymore
@@ -994,17 +1009,19 @@ and last staves of the containing part and horizontally by left and right barlin
         <staff-barline>23</staff-barline>
         <staff-barline>33</staff-barline>
     </right-barline>
-    <head-chord stem="2746" grade="0.843" frozen="true" ctx-grade="0.843" staff="2" id="3262">
-        <notes>1331</notes>
+    <head-chord stem="2389" grade="0.8" frozen="true" ctx-grade="0.8" staff="2" id="2806">
+        <bounds x="655" y="766" w="24" h="78"/>
+        <notes>1489</notes>
     </head-chord>
-    <rest-chord grade="0.800" frozen="true" ctx-grade="0.800" staff="3" id="4170">
-        <notes>4153</notes>
+    <rest-chord grade="0.8" frozen="true" ctx-grade="0.8" staff="3" id="3804">
+        <bounds x="655" y="1053" w="24" h="55"/>
+        <notes>3789</notes>
     </rest-chord>
     <voice id="1">
         <slots>
             <entry>
                 <key>1</key>
-                <value chord="3262" status="BEGIN"/>
+                <value chord="2806" status="BEGIN"/>
             </entry>
         </slots>
     </voice>
@@ -1012,7 +1029,7 @@ and last staves of the containing part and horizontally by left and right barlin
         <slots>
             <entry>
                 <key>1</key>
-                <value chord="4170" status="BEGIN"/>
+                <value chord="3804" status="BEGIN"/>
             </entry>
         </slots>
     </voice>
@@ -1074,9 +1091,10 @@ In a chord, all notes are assumed to have the same duration. Otherwise, the chor
 split.
 
 ```xml
-<head-chord stem="5768" grade="0.886" ctx-grade="0.886" staff="1" id="6744">
-    <notes>2308 2172</notes>
-    <beams>1282 1283</beams>
+<head-chord stem="2416" grade="0.679" frozen="true" ctx-grade="0.679" staff="2" id="2814">
+    <bounds x="1506" y="872" w="48" h="93"/>
+    <notes>1561 1537</notes>
+    <beams>1078 1077</beams>
 </head-chord>
 ```
 children:
@@ -1124,8 +1142,9 @@ List of references of small beams this chord is linked to.
 This instance of [RestChordInter class] defines a chord of just one rest (to be consistent with other chords).
 
 ```xml
-<rest-chord grade="0.797" frozen="true" ctx-grade="0.797" staff="4" id="4211">
-    <notes>4179</notes>
+<rest-chord grade="0.8" frozen="true" ctx-grade="0.8" staff="1" id="3803">
+    <bounds x="655" y="603" w="24" h="55"/>
+    <notes>3788</notes>
 </rest-chord>
 ```
 
@@ -1214,11 +1233,13 @@ Always `Lyrics`
 ## <a name="slur"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/slur
 [SlurInter class] represents a slur (or a tie) interpretation.
 ```xml
-<slur above="true" shape="SLUR" glyph="3469" grade="0.738" ctx-grade="0.957" id="3470">
-    <curve x1="698.0" y1="772.0" ctrlx1="844.8" ctrly1="678.6" ctrlx2="1193.7" ctrly2="663.1" x2="1337.0" y2="763.0"/>
+<slur above="true" right-extension="3120" shape="SLUR" glyph="3021" grade="0.683" ctx-grade="0.901" id="3022">
+    <bounds x="2176" y="688" w="220" h="34"/>
+    <curve x1="2176" y1="721" ctrlx1="2241.6" ctrly1="677.3" ctrlx2="2329.7" ctrly2="676.7" x2="2395" y2="721"/>
 </slur>
-<slur above="false" tie="true" shape="SLUR" glyph="3490" grade="0.619" ctx-grade="0.924" id="3491">
-    <curve x1="784.0" y1="1082.0" ctrlx1="860.3" ctrly1="1109.2" ctrlx2="950.0" ctrly2="1098.6" x2="1029.0" y2="1087.0"/>
+<slur above="false" tie="true" shape="SLUR" glyph="3026" grade="0.65" ctx-grade="0.924" id="3027">
+    <bounds x="784" y="1082" w="234" h="18"/>
+    <curve x1="784" y1="1082" ctrlx1="847" ctrly1="1104.4" ctrlx2="954.8" ctrly2="1104.9" x2="1017" y2="1082"/>
 </slur>
 ```
 ### slur.`above`
@@ -1937,11 +1958,13 @@ List of references to contained [WordInter class] instances.
 [WordInter class] defines a word within a [sentence](#sentence).
 
 ```xml
-<word value="Piano" font="S-42" shape="TEXT" glyph="3135" grade="0.647" ctx-grade="0.647" staff="2" id="3161">
-    <location x="234" y="970"/>
+<word value="Voice" font="S-39" shape="TEXT" glyph="2678" grade="0.703" ctx-grade="0.703" staff="1" id="2703">
+    <bounds x="235" y="605" w="92" h="29"/>
+    <location x="235" y="634"/>
 </word>
-<sentence font="S-42" role="PartName" shape="TEXT" grade="0.647" ctx-grade="0.647" staff="2" id="3162">
-    <words>3161</words>
+<sentence font="S-39" role="PartName" shape="TEXT" grade="0.703" ctx-grade="0.703" staff="1" id="2704">
+    <bounds x="235" y="605" w="92" h="29"/>
+    <words>2703</words>
 </sentence>
 ```
 See the description of more specific [lyric-item](#lyric-item) within a [lyric-line](#lyric-line).
