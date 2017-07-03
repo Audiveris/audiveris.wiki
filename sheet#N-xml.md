@@ -674,13 +674,24 @@ sequence of a clef, perhaps followed by a key signature, perhaps followed by a t
 
 ```xml
 <header start="379" stop="592">
-    <clef kind="TREBLE" pitch="2.0" shape="G_CLEF" glyph="148" grade="0.794" ctx-grade="0.958" staff="1" id="149"/>
-    <key fifths="3" grade="0.972" ctx-grade="0.994" staff="1" id="192">
-        <key-alter pitch="-4.0" shape="SHARP" glyph="174" grade="0.798" ctx-grade="0.973" staff="1" id="175"/>
-        <key-alter pitch="-1.0" shape="SHARP" glyph="176" grade="0.794" ctx-grade="0.972" staff="1" id="177"/>
-        <key-alter pitch="-5.0" shape="SHARP" glyph="178" grade="0.796" ctx-grade="0.972" staff="1" id="179"/>
+    <clef kind="TREBLE" pitch="0.1" shape="G_CLEF" glyph="148" grade="0.796" frozen="true" ctx-grade="0.958" staff="1" id="149">
+        <bounds x="399" y="550" w="49" h="139"/>
+    </clef>
+    <key fifths="3" grade="0.961" frozen="true" ctx-grade="0.992" staff="1" id="193">
+        <bounds x="471" y="546" w="60" h="89"/>
+        <key-alter pitch="-4" shape="SHARP" glyph="173" grade="0.74" frozen="true" ctx-grade="0.96" staff="1" id="190">
+            <bounds x="471" y="555" w="18" h="52"/>
+        </key-alter>
+        <key-alter pitch="-1" shape="SHARP" glyph="174" grade="0.736" frozen="true" ctx-grade="0.96" staff="1" id="191">
+            <bounds x="492" y="580" w="18" h="55"/>
+        </key-alter>
+        <key-alter pitch="-5" shape="SHARP" glyph="189" grade="0.763" frozen="true" ctx-grade="0.964" staff="1" id="192">
+            <bounds x="513" y="546" w="18" h="51"/>
+        </key-alter>
     </key>
-    <time-whole time-rational="2/4" shape="TIME_TWO_FOUR" glyph="198" grade="0.796" ctx-grade="0.796" staff="1" id="200"/>
+    <time-whole time-rational="2/4" shape="TIME_TWO_FOUR" glyph="240" grade="0.8" frozen="true" staff="1" id="241">
+        <bounds x="565" y="582" w="27" h="75"/>
+    </time-whole>
 </header>
 ```
 children:
@@ -789,10 +800,11 @@ This element represents the physical barline portion ([BarlineInter class]) betw
 line of a staff.
 
 ```xml
-<bar staff-end="LEFT" width="4.0" shape="THIN_BARLINE" glyph="7" grade="0.800" ctx-grade="0.944" staff="1" id="8">
+<bar staff-end="LEFT" width="4" shape="THIN_BARLINE" glyph="7" grade="0.8" ctx-grade="0.944" staff="1" id="8">
+    <bounds x="375" y="581" w="4" h="75"/>
     <median>
-        <p1 x="376.5" y="581.0"/>
-        <p2 x="376.5" y="656.0"/>
+        <p1 x="376.5" y="581"/>
+        <p2 x="376.5" y="656"/>
     </median>
 </bar>
 ```
@@ -1186,8 +1198,9 @@ Rational value of duration excess, if any, for this voice within the measure.
 sequence of [LyricItemInter class] instances.
 
 ```xml
-<lyric-line number="1" font="S-42" role="Lyrics" shape="TEXT" grade="0.720" ctx-grade="0.720" staff="4" id="3205">
-    <words>3188 3189 3190 3191 3192 3193 3194 3195 3196 3197 3198 3199 3200 3201 3202 3203 3204</words>
+<lyric-line number="1" font="S-41" role="Lyrics" shape="TEXT" grade="0.695" ctx-grade="0.695" staff="4" id="3336">
+    <bounds x="328" y="1121" w="2045" h="38"/>
+    <words>3314 3315 3316 3317 3318 3319 3320 3321 3322 3323 3324 3325 3326 3327 3328 3329 3330 3331 3332 3333 3334 3335</words>
 </lyric-line>
 ```
 
@@ -1394,10 +1407,11 @@ vertical barline, as limited by staff height. A connector is simply the portion 
 the staff below.
 
 ```xml
-<bar-connector width="4.0" shape="THIN_CONNECTOR" grade="0.800" ctx-grade="0.800" id="85">
+<bar-connector width="4" shape="THIN_CONNECTOR" grade="0.8" ctx-grade="0.8" id="85">
+    <bounds x="375" y="656" w="4" h="150"/>
     <median>
-        <p1 x="376.5" y="656.0"/>
-        <p2 x="376.5" y="806.0"/>
+        <p1 x="376.5" y="656"/>
+        <p2 x="376.5" y="806"/>
     </median>
 </bar-connector>
 ```
@@ -1448,6 +1462,7 @@ NOTA: Today, Audiveris recognizes a `Bracket` as such only if it embraces more t
 
 ```xml
 <bracket kind="TOP" width="5.0" shape="BRACKET" glyph="5" grade="0.800" staff="1" id="6">
+    <bounds x="392" y="318" w="5" h="51"/>
     <median>
         <p1 x="394.0" y="318.0"/>
         <p2 x="394.0" y="369.0"/>
@@ -1470,12 +1485,13 @@ Based on number of serif's (for the staff portion at hand only). It's one of:
 perhaps others in the middle). See also [beam-hook](#beam-hook).
 
 ```xml
-<beam height="11.0" shape="BEAM" grade="0.667" ctx-grade="0.954" id="734">
+<beam height="9.1" shape="BEAM" grade="0.664" ctx-grade="0.964" id="1072">
+    <bounds x="789" y="941" w="195" h="48"/>
     <median>
-        <p1 x="368.0" y="432.4"/>
-        <p2 x="511.0" y="432.7"/>
+        <p1 x="789" y="983.4"/>
+        <p2 x="983" y="946.5"/>
     </median>
-    <chords>2068 2069 2070</chords>
+    <chords>2842 2843 2844 2845</chords>
 </beam>
 ```
 Note there is no underlying `glyph` defined for a `beam` (or `beam-hook`), the area is handled as
@@ -1515,6 +1531,7 @@ List of references to connected chords.
 
 ```xml
 <beam-hook height="9.0" shape="BEAM_HOOK" grade="0.652" ctx-grade="0.885" id="972">
+    <bounds x="1812" y="787" w="17" h="11"/>
     <median>
         <p1 x="1812.0" y="792.0"/>
         <p2 x="1828.0" y="792.0"/>
@@ -1532,7 +1549,9 @@ Note that the `chords` element contains just the reference to a single chord.
 define either a part or a group.
 
 ```xml
-<brace shape="BRACE" glyph="1" grade="0.800" ctx-grade="0.800" id="2"/>
+<brace shape="BRACE" glyph="1" grade="0.8" ctx-grade="0.8" id="2">
+    <bounds x="347" y="806" w="18" h="301"/>
+</brace>
 ```
 ### brace.`shape`
 `BRACE`
@@ -1611,7 +1630,9 @@ Specific text display for degree operation, if any.
 [DynamicsInter class] defines a dynamics indication (forte, piano, ...)
 
 ```xml
-<dynamics shape="DYNAMICS_FP" glyph="5076" grade="0.567" ctx-grade="0.567" id="5077"/>
+<dynamics shape="DYNAMICS_P" glyph="3670" grade="0.799" ctx-grade="0.799" staff="4" id="3832">
+    <bounds x="736" y="1395" w="38" h="33"/>
+</dynamics>
 ```
 ### dynamics.`shape`
 One of:
@@ -1631,18 +1652,19 @@ One of:
 with a vertical leg on the left, and an optional vertical leg on the right.
 
 ```xml
-<ending shape="ENDING" grade="0.631" ctx-grade="0.631" id="1469">
+<ending shape="ENDING" grade="0.747" ctx-grade="0.747" id="3673">
+    <bounds x="1469" y="1564" w="411" h="2"/>
     <left-leg>
-        <p1 x="3471.5" y="14.0"/>
-        <p2 x="3471.5" y="79.0"/>
+        <p1 x="1466.9" y="1563"/>
+        <p2 x="1466.8" y="1630"/>
     </left-leg>
     <line>
-        <p1 x="3474.0" y="15.0"/>
-        <p2 x="4510.0" y="15.0"/>
+        <p1 x="1469" y="1564"/>
+        <p2 x="1879" y="1565"/>
     </line>
     <right-leg>
-        <p1 x="4512.5" y="14.0"/>
-        <p2 x="4512.5" y="79.0"/>
+        <p1 x="1881.8" y="1563"/>
+        <p2 x="1882.1" y="1627"/>
     </right-leg>
 </ending>
 ```
@@ -1709,7 +1731,9 @@ Optional element for a vertical leg on right side of ending line, similar to [le
 ## <a name="fermata"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/fermata
 [FermataInter class] defines a `fermata` sign, above or below a staff, composed of an arc and a dot.
 ```xml
-<fermata arc="632" dot="639" shape="FERMATA_BELOW" grade="0.950" ctx-grade="0.987" staff="2" id="642"/>
+<fermata arc="4708" dot="4747" shape="FERMATA" grade="0.949" ctx-grade="0.988" staff="11" id="4751">
+    <bounds x="1973" y="2595" w="49" h="29"/>
+</fermata>
 ```
 ### fermata.`arc`
 ID of fermata arc.
@@ -1725,8 +1749,9 @@ Either `FERMATA` or `FERMATA_BELOW`
 [FlagInter class] defines a compound of one or several flags (since they are often tightly 
 intermixed). 
 ```xml
-<flag shape="FLAG_2" glyph="4155" grade="0.780" frozen="true" ctx-grade="0.912" id="4156"/>
-<flag shape="FLAG_1_UP" glyph="4161" grade="0.800" frozen="true" ctx-grade="0.921" id="4162"/>
+<flag shape="FLAG_2_UP" glyph="4371" grade="0.693" frozen="true" ctx-grade="0.86" staff="3" id="4557">
+    <bounds x="761" y="814" w="22" h="50"/>
+</flag>
 ```
 ### flag.`shape`
 One of:
@@ -1750,22 +1775,28 @@ One of:
 It is a subclass of [WordInter class].
 
 ```xml
-<lyric-item kind="Syllable" syllabic="SINGLE" value="Im" font="S-42" shape="TEXT" glyph="3171" grade="0.733" ctx-grade="0.733" staff="4" id="3188">
+<lyric-item kind="Syllable" syllabic="SINGLE" value="Im" font="S-42" shape="TEXT" glyph="2730" grade="0.733" ctx-grade="0.733" staff="4" id="2747">
+    <bounds x="747" y="1557" w="45" h="27"/>
     <location x="747" y="1584"/>
 </lyric-item>
-<lyric-item kind="Syllable" syllabic="BEGIN" value="Wun" font="S-40" shape="TEXT" glyph="3175" grade="0.701" ctx-grade="0.701" staff="4" id="3189">
+<lyric-item kind="Syllable" syllabic="BEGIN" value="Wun" font="S-40" shape="TEXT" glyph="2734" grade="0.701" ctx-grade="0.701" staff="4" id="2748">
+    <bounds x="833" y="1557" w="78" h="28"/>
     <location x="833" y="1584"/>
 </lyric-item>
-<lyric-item kind="Hyphen" value="-" font="41" shape="TEXT" glyph="3166" grade="0.796" ctx-grade="0.796" staff="4" id="3190">
+<lyric-item kind="Hyphen" value="-" font="41" shape="TEXT" glyph="2725" grade="0.796" ctx-grade="0.796" staff="4" id="2749">
+    <bounds x="978" y="1573" w="11" h="3"/>
     <location x="978" y="1584"/>
 </lyric-item>
-<lyric-item kind="Syllable" syllabic="MIDDLE" value="der" font="S-42" shape="TEXT" glyph="3176" grade="0.710" ctx-grade="0.710" staff="4" id="3191">
+<lyric-item kind="Syllable" syllabic="MIDDLE" value="der" font="S-42" shape="TEXT" glyph="2735" grade="0.699" ctx-grade="0.699" staff="4" id="2750">
+    <bounds x="1058" y="1555" w="52" h="30"/>
     <location x="1058" y="1584"/>
 </lyric-item>
-<lyric-item kind="Hyphen" value="-" font="S-44" shape="TEXT" glyph="3167" grade="0.710" ctx-grade="0.710" staff="4" id="3192">
+<lyric-item kind="Hyphen" value="-" font="S-44" shape="TEXT" glyph="2726" grade="0.699" ctx-grade="0.699" staff="4" id="2751">
+    <bounds x="1111" y="1573" w="11" h="3"/>
     <location x="1111" y="1584"/>
 </lyric-item>
-<lyric-item kind="Syllable" syllabic="END" value="schönen" font="S-41" shape="TEXT" glyph="3182" grade="0.710" ctx-grade="0.710" staff="4" id="3193">
+<lyric-item kind="Syllable" syllabic="END" value="schönen" font="S-41" shape="TEXT" glyph="2741" grade="0.699" ctx-grade="0.699" staff="4" id="2752">
+    <bounds x="1125" y="1555" w="132" h="30"/>
     <location x="1125" y="1584"/>
 </lyric-item>
 ```
@@ -1823,7 +1854,9 @@ One of:
 [PedalInter class] defines a pedal (start) or pedal up (stop) event.
 
 ```xml
-<pedal shape="PEDAL_UP_MARK" glyph="5686" grade="0.679" ctx-grade="0.679" id="5687"/>
+<pedal shape="PEDAL_MARK" glyph="3795" grade="0.787" ctx-grade="0.787" id="3796">
+    <bounds x="637" y="1125" w="60" h="38"/>
+</pedal>
 ```
 ### pedal.`shape`
 Either `PEDAL_MARK` or `PEDAL_UP_MARK`
@@ -1837,8 +1870,12 @@ Either 'p', 'm', 'i' or 'a'.
 [RepeatDotInter class] defines a repeat dot (related to a barline).
 
 ```xml
-<repeat-dot pitch="-1.0" shape="REPEAT_DOT" glyph="2495" grade="0.798" ctx-grade="0.969" staff="1" id="2641"/>
-<repeat-dot pitch="1.0" shape="REPEAT_DOT" glyph="2496" grade="0.798" ctx-grade="0.969" staff="1" id="2643"/>
+<repeat-dot pitch="-1" shape="REPEAT_DOT" glyph="2318" grade="0.799" ctx-grade="0.969" staff="1" id="2434">
+    <bounds x="1274" y="356" w="11" h="10"/>
+</repeat-dot>
+<repeat-dot pitch="1" shape="REPEAT_DOT" glyph="2319" grade="0.8" ctx-grade="0.969" staff="1" id="2435">
+    <bounds x="1274" y="377" w="10" h="10"/>
+</repeat-dot>
 ```
 ### repeat-dot.`pitch`
 -1.0 for the upper dot and +1.0 for the lower dot.
@@ -1850,17 +1887,21 @@ Note that the two repeat dots in a pair support each other.
 See more specific subclasses: [lyric-line](#lyric-line) and [chord-name](#chord-name).
 
 ```xml
-<word value="DICHTERLIEBE," font="SC-58" shape="TEXT" glyph="3122" grade="0.645" ctx-grade="0.645" staff="1" id="3140">
+<word value="DICHTERLIEBE," font="SC-58" shape="TEXT" glyph="2681" grade="0.628" ctx-grade="0.628" staff="1" id="2699">
+    <bounds x="973" y="163" w="428" h="49"/>
     <location x="973" y="202"/>
 </word>
-<word value="Op." font="S-59" shape="TEXT" glyph="3121" grade="0.735" ctx-grade="0.735" staff="1" id="3141">
+<word value="Op." font="S-59" shape="TEXT" glyph="2680" grade="0.728" ctx-grade="0.728" staff="1" id="2700">
+    <bounds x="1421" y="163" w="80" h="52"/>
     <location x="1421" y="202"/>
 </word>
-<word value="48" font="S-58" shape="TEXT" glyph="3120" grade="0.691" ctx-grade="0.691" staff="1" id="3142">
+<word value="48" font="S-58" shape="TEXT" glyph="2679" grade="0.675" ctx-grade="0.675" staff="1" id="2701">
+    <bounds x="1520" y="163" w="54" h="40"/>
     <location x="1520" y="203"/>
 </word>
-<sentence font="SC-58" role="Number" shape="TEXT" grade="0.691" ctx-grade="0.691" staff="1" id="3143">
-    <words>3140 3141 3142</words>
+<sentence font="SC-58" role="Number" shape="TEXT" grade="0.677" ctx-grade="0.677" staff="1" id="2702">
+    <bounds x="973" y="163" w="601" h="52"/>
+    <words>2699 2700 2701</words>
 </sentence>
 ```
 
@@ -1949,9 +1990,10 @@ Integer *baseline* ordinate of word
 Note there is no `staff` attribute for a stem, because it may embrace two staves.
 
 ```xml
-<stem shape="STEM" glyph="355" grade="0.788" ctx-grade="0.939" id="2746">
-    <top x="677.5" y="766.0"/>
-    <bottom x="677.5" y="835.0"/>
+<stem shape="STEM" glyph="469" grade="0.788" ctx-grade="0.934" id="2389">
+    <bounds x="677" y="766" w="2" h="70"/>
+    <top x="677.5" y="766"/>
+    <bottom x="677.5" y="835"/>
 </stem>
 ```
 
@@ -1972,7 +2014,9 @@ Ordinate (double)
 [TupletInter class] represents a tuplet sign (3 or 6).
 Embraced chords are linked via [ChordTupletRelation class] instances.
 ```xml
-<tuplet shape="TUPLET_THREE" glyph="2290" grade="0.796" frozen="true" ctx-grade="0.912" id="2712"/>
+<tuplet shape="TUPLET_THREE" glyph="3728" grade="0.792" frozen="true" ctx-grade="0.906" staff="3" id="4341">
+    <bounds x="438" y="1188" w="22" h="33"/>
+</tuplet>
 ```
 ### tuplet.`shape`
 One of:
@@ -1984,6 +2028,7 @@ One of:
 [WedgeInter class] defines a hairpin-shaped dynamic sign.
 ```xml
 <wedge shape="CRESCENDO" grade="0.779" ctx-grade="0.779" id="3960">
+    <bounds x="981" y="2322" w="295" h="30"/>
     <l1>
         <p1 x="981.0" y="2337.0"/>
         <p2 x="1275.0" y="2322.0"/>
