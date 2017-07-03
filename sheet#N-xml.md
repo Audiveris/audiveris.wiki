@@ -64,23 +64,23 @@ An [Inter class] instance formalizes an interpretation of a glyph (or a location
 as some musical object.
 
 Note that `Inter` is just an interface and many classes implements `Inter`.
-All of them are described under the [system](#system) element hierarchy, and they appear under their
-own name.
+All of them are described under the [system](#system) element hierarchy, where they appear under
+their own name.
 
 children:
 [bounds](#bounds)
 
 ### inter.`id`
-This ID is the rank of this inter instance within the sheet inter index.
+This ID attribute is the rank of the inter instance within the sheet inter index.
 ### inter.`grade`
 This is the value, between 0.0 and 1.0, assigned to the *intrinsic* quality of this interpretation.
 ### inter.`ctx-grade`
 This is the value, between 0.0 and 1.0, assigned to the *contextual* quality, which depends on the
 (intrinsic) grade, possibly augmented by the contribution of supporting elements nearby.
 ### inter.`frozen`
-If present, this attribute signals that this interpretation can not be challenged any longer. 
+If present, this attribute signals that this interpretation cannot be challenged any more. 
 ### inter.`staff`
-If present, this attribute if the ID of the containing staff.
+If present, this attribute is the ID of the containing staff.
 For some Inters, such as `beam` or `stem`, there is not always a unique containing staff.
 ### inter.`glyph`
 If present, this attribute is the ID of the underlying glyph.
@@ -2311,10 +2311,10 @@ ___
 <!-- External references to javadoc items within Audiveris classes-->
 
 [BeamGroup class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/beam/BeamGroup.java
-[BeamScale class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/Scale#BeamScale.java
+[BeamScale class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/Scale.java#BeamScale
 [Glyph class]:                      ../blob/master/src/main/org/audiveris/omr/glyph/Glyph.java
-[InterlineScale class]:             ../blob/master/src/main/org/audiveris/omr/sheet/Scale#InterlineScale.java
-[LineScale class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/Scale#LineScale.java
+[InterlineScale class]:             ../blob/master/src/main/org/audiveris/omr/sheet/Scale.java#InterlineScale
+[LineScale class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/Scale.java#LineScale
 [LogicalPart class]:                ../blob/master/src/main/org/audiveris/omr/score/LogicalPart.java
 [Measure class]:                    ../blob/master/src/main/org/audiveris/omr/sheet/rhythm/Measure.java
 [MeasureStack class]:               ../blob/master/src/main/org/audiveris/omr/sheet/rhythm/MeasureStack.java
@@ -2328,12 +2328,12 @@ ___
 [Skew class]:                       ../blob/master/src/main/org/audiveris/omr/sheet/Skew.java
 [SIGraph class]:                    ../blob/master/src/main/org/audiveris/omr/sig/SIGraph.java
 [Slot class]:                       ../blob/master/src/main/org/audiveris/omr/sheet/rhythm/Slot.java
-[SlotVoice class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/rhythm/Voice#SlotVoice.java
+[SlotVoice class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/rhythm/Voice.java#SlotVoice
 [Staff class]:                      ../blob/master/src/main/org/audiveris/omr/sheet/Staff.java
 [StaffBarline class]:               ../blob/master/src/main/org/audiveris/omr/sheet/StaffBarline.java
 [StaffHeader class]:                ../blob/master/src/main/org/audiveris/omr/sheet/header/StaffHeader.java
 [StaffLine class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/StaffLine.java
-[StemScale class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/Scale#StemScale.java
+[StemScale class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/Scale.java#StemScale
 [SystemInfo class]:                 ../blob/master/src/main/org/audiveris/omr/sheet/SystemInfo.java
 [Voice class]:                      ../blob/master/src/main/org/audiveris/omr/sheet/rhythm/Voice.java
 
