@@ -104,6 +104,7 @@ The following **alphabetical** index provides a direct access by *element* name:
 
 [alter](#alter),
 [alter-head](#alter-head),
+[arpeggiato](#arpeggiato),
 [articulation](#articulation),
 [augmentation](#augmentation),
 [augmentation-dot](#augmentation-dot),
@@ -125,6 +126,7 @@ The following **alphabetical** index provides a direct access by *element* name:
 [brace](#brace),
 [bracket](#bracket),
 [bracket-connector](#bracket-connector),
+[chord-arpeggiato](#chord-arpeggiato),
 [chord-articulation](#chord-articulation),
 [chord-dynamics](#chord-dynamics),
 [chord-name](#chord-name),
@@ -138,8 +140,6 @@ The following **alphabetical** index provides a direct access by *element* name:
 [chords@hook](#hook-chords),
 [clef](#clef),
 [clef-key](#clef-key),
-[coda](#coda),
-[coda-bar](#coda-bar),
 [curve](#curve),
 [degree](#degree),
 [dot-fermata](#dot-fermata),
@@ -195,6 +195,7 @@ The following **alphabetical** index provides a direct access by *element* name:
 [logical-part](#logical-part),
 [lyric-item](#lyric-item),
 [lyric-line](#lyric-line),
+[marker](#marker),
 [measure](#measure),
 [median@bar](#bar-median),
 [median@connector](#connector-median),
@@ -205,6 +206,7 @@ The following **alphabetical** index provides a direct access by *element* name:
 [notes@rest-chord](#rest-chord-notes),
 [notes@small-chord](#small-chord-notes),
 [number](#time-pair-number),
+[ornament](#ornament),
 [p1@bar](#bar-p1),
 [p1@connector](#connector-p1),
 [p1@beam](#beam-p1),
@@ -234,8 +236,6 @@ The following **alphabetical** index provides a direct access by *element* name:
 [root](#root),
 [run-table](#run-table),
 [scale](#scale),
-[segno](#segno),
-[segno-bar](#segno-bar),
 [sentence](#sentence),
 [sheet](#sheet),
 [sig](#sig),
@@ -704,8 +704,6 @@ In a 5-line staff, 0 is mid line, -4 top line, +4 bottom line
 ### clef.`shape`
 Shape of the clef: `G_CLEF`, `G_CLEF_8VA`, `G_CLEF_8VB`, `C_CLEF`, `F_CLEF`, `F_CLEF_8VA`, 
 `F_CLEF_8VB` or `PERCUSSION_CLEF`
-### clef.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
 ## <a name="key-sig"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/key
 Optional element to describe a key signature ([KeyInter class]).
@@ -731,8 +729,6 @@ in a key signature)
 Vertical pitch position on the staff.
 ### key-alter.`shape`
 `FLAT` or `SHARP`
-### key-alter.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
 ## <a name="time-whole"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/time-whole
 Element for a whole time signature ([TimeWholeInter class])
@@ -742,8 +738,6 @@ Time rational value, such as *3/4* or *6/8*
 Standard shape `COMMON_TIME` or `CUT_TIME`.
 Or one of predefined time combos: `TIME_FOUR_FOUR`, `TIME_TWO_TWO`, `TIME_TWO_FOUR`, 
 `TIME_THREE_FOUR`, `TIME_FIVE_FOUR`, `TIME_THREE_EIGHT` or `TIME_SIX_EIGHT`.
-### time-whole.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
 ## <a name="time-pair"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[header](#header)/time-pair
 Element for a time signature defined as a pair ([TimePairInter class]) of numbers: numerator and denominator.
@@ -788,9 +782,6 @@ One of:
     TIME_TWELVE     // 12
     TIME_SIXTEEN    // 16
 
-### number.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
-
 <!-- bar -->
 
 ## <a name="bar"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/bar
@@ -815,8 +806,6 @@ Value is either `LEFT` or `RIGHT`.
 Measured value (as a double) of barline width
 ### bar.`shape`
 `THIN_BARLINE` or `THICK_BARLINE`
-### bar.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
 ## <a name="bar-median"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[bar](#bar)/median
 Definition of median segment ([Line2D class]) of the barline
@@ -876,8 +865,6 @@ Ledger staff-relative position: -1, -2, -3, etc above the staff and 1, 2, 3, etc
 One element per ledger ([LedgerInter class]), ordered horizontally, for the same index (position) value
 ### ledger.`shape`
 `LEDGER`
-### ledger.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
 <!-- head -->
 
@@ -923,8 +910,6 @@ One of:
     NOTEHEAD_VOID_SMALL
     WHOLE_NOTE_SMALL
     BREVE               // not yet implemented
-### head.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
 ## <a name="pivot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[staff](#staff)/[head](#head)/pivot
 Pivot point ([Point class]) chosen for template.
@@ -957,9 +942,6 @@ One of:
     ONE_32ND_REST
     ONE_64TH_REST
     ONE_128TH_REST
-
-### rest.`glyph`, `grade`, `ctx-grade`, `staff`, `id`
-Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, inter ID.
 
 
 ## <a name="part-left-barline"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/left-barline
@@ -1329,6 +1311,7 @@ hierarchy and that can also have instances here as direct children of `inter-def
 children #2: (alphabetical list of classes that can appear only here as direct children of `inter-defs`
 element)  
 [alter](#alter),
+[arpeggiato](#arpeggiato),
 [articulation](#articulation),
 [augmentation-dot](#augmentation-dot),
 [bar-connector](#bar-connector),
@@ -1338,7 +1321,6 @@ element)
 [bracket-connector](#bracket-connector),
 [bracket](#bracket),
 [chord-name](#chord-name),
-[coda](#coda),
 [dynamics](#dynamics),
 [ending](#ending),
 [fermata-arc](#fermata-arc),
@@ -1348,10 +1330,11 @@ element)
 [flag](#flag),
 [fret](#fret),
 [lyric-item](#lyric-item),
+[marker](#marker),
+[ornament](#ornament),
 [pedal](#pedal),
 [plucking](#plucking),
 [repeat-dot](#repeat-dot),
-[segno](#segno),
 [sentence](#sentence),
 [small-beam](#small-beam),
 [small-flag](#small-flag),
@@ -1361,11 +1344,10 @@ element)
 [word](#word)
 
 Nota: all the children #2 described here below are instances of subclasses of [Inter class].
-As such, they all provide the usual attributes (`glyph`, `grade`, `ctx-grade`, `staff` and `id`) 
-which are (glyph ID, intrinsic grade, contextual grade, related staff and inter ID) respectively.
-
-There is thus no need to replicate these attributes descriptions for each element, except where
-any special case is encountered.
+As such, they all provide the common [inter](#inter) attributes (`glyph`, `grade`, `ctx-grade`,
+`frozen`, `staff` and `id`) and `bounds` sub-element.
+There is thus no need to replicate these descriptions for each element, except where any special 
+case is encountered.
 
 ## <a name="alter"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/alter
 [AlterInter class] defines an isolated alteration sign (as opposed to a key alter).
@@ -1381,8 +1363,13 @@ One of:
     DOUBLE_SHARP
     DOUBLE_FLAT
 
+## <a name="arpeggiato"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/arpeggiato
+[ArpeggiatoInter class] defines the arpeggiato notation along the heads of a chord.
+### arpeggiato.`shape`
+    ARPEGGIATO
+
 ## <a name="articulation"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/articulation
-[ArticulationInter class] defines an articulation related to a chord).
+[ArticulationInter class] defines an articulation related to a chord.
 
 ### articulation.`shape`
 One of:
@@ -1620,9 +1607,6 @@ Operation: `ADD`, `ALTER` or `SUBTRACT`
 ### degree.`text`
 Specific text display for degree operation, if any.
 
-## <a name="coda"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/coda
-[CodaInter class] defines a `Coda` sign.
-
 ## <a name="dynamics"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/dynamics
 [DynamicsInter class] defines a dynamics indication (forte, piano, ...)
 
@@ -1809,6 +1793,32 @@ One of:
         BEGIN   // Syllable that begins a word
         MIDDLE  // Syllable at the middle of a word
         END     // Syllable that ends a word
+
+## <a name="marker"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/marker
+[MarkerInter class] defines a score marker.
+### marker.`shape`
+One of:
+
+    CODA
+    SEGNO
+    DAL_SEGNO
+    DA_CAPO
+
+## <a name="ornament"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/ornament
+[OrnamentInter class] defines a chord ornament.
+### ornament.`shape`
+One of:
+
+    TR
+    TURN
+    TURN_INVERTED
+    TURN_UP
+    TURN_SLASH
+    MORDENT
+    MORDENT_INVERTED
+    GRACE_NOTE_SLASH
+    GRACE_NOTE
+
 ## <a name="pedal"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/pedal
 [PedalInter class] defines a pedal (start) or pedal up (stop) event.
 
@@ -1833,11 +1843,6 @@ Either 'p', 'm', 'i' or 'a'.
 ### repeat-dot.`pitch`
 -1.0 for the upper dot and +1.0 for the lower dot.
 Note that the two repeat dots in a pair support each other.
-
-## <a name="segno"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/segno
-[SegnoInter class] represents a segno (sign) interpretation.
-### segno.`shape`
-`SEGNO`
 
 ## <a name="sentence"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/sentence
 [SentenceInter class] is a horizontal sequence of words.
@@ -2021,6 +2026,7 @@ children:
 [bar-group](#bar-group),
 [beam-head](#beam-head),
 [beam-stem](#beam-stem),
+[chord-arpeggiato](#chord-arpeggiato),
 [chord-articulation](#chord-articulation),
 [chord-dynamics](#chord-dynamics),
 [chord-name](#chord-name-rel),
@@ -2030,7 +2036,6 @@ children:
 [chord-tuplet](#chord-tuplet),
 [chord-wedge](#chord-wedge),
 [clef-key](#clef-key),
-[coda-bar](#coda-bar),
 [dot-fermata](#dot-fermata),
 [double-dot](#double-dot),
 [ending-bar](#ending-bar),
@@ -2043,10 +2048,10 @@ children:
 [head-head](#head-head),
 [head-stem](#head-stem),
 [key-alters](#key-alters),
+[marker-bar](#marker-bar),
 [no-exclusion](#no-exclusion),
 [repeat-dot-bar](#repeat-dot-bar),
 [repeat-dot-pair](#repeat-dot-pair),
-[segno-bar](#segno-bar),
 [slur-head](#slur-head),
 [stem-alignment](#stem-alignment),
 [time-top-bottom](#time-top-bottom)
@@ -2086,6 +2091,9 @@ Abscissa (as a double) of extension point
 ### extension-point.`y`
 Ordinate (as a double) of extension point
 
+## <a name="chord-arpeggiato"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/chord-arpeggiato
+Support [ChordArpeggiatoRelation class] between a (head) chord and an arpeggiato element.
+
 ## <a name="chord-articulation"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/chord-articulation
 Support [ChordArticulationRelation class] between a chord and an articulation element.
 
@@ -2093,7 +2101,10 @@ Support [ChordArticulationRelation class] between a chord and an articulation el
 Support [ChordDynamicsRelation class] between a chord and a dynamics element.
 
 ## <a name="chord-name-rel"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/chord-name
-Support [ChordNameRelation class] between a chord and a chord name (such as "Am").
+Support [ChordNameRelation class] between a chord and an ornament.
+
+## <a name="chord-ornament"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/chord-ornament
+Support [ChordOrnamentRelation class] between a chord and a pedal item (either start or stop).
 
 ## <a name="chord-pedal"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/chord-pedal
 Support [ChordPedalRelation class] between a chord and a pedal item (either start or stop).
@@ -2115,9 +2126,6 @@ Tells which side of the wedge is considered: `LEFT` or `RIGHT`.
 ## <a name="clef-key"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/clef-key
 In a staff header, a `Clef` followed by a compatible `Key` signature support each other via an
 instance of [ClefKeyRelation class].
-
-## <a name="coda-bar"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/coda-bar
-Support [CodaBarRelation class] between a coda and a barline.
 
 ## <a name="dot-fermata"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/dot-fermata
 Support [DotFermataRelation class] between a fermata dot and a fermata arc.
@@ -2181,6 +2189,9 @@ Ordinate (as a double) of extension point
 ## <a name="key-alters"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/key-alters
 All alter signs within a `Key` signature support each other via [KeyAltersRelation class].
 
+## <a name="marker-bar"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/marker-bar
+A [MarkerBarRelation class] represents a relation between a [marker](#marker) and a [bar](#bar).
+
 ## <a name="no-exclusion"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/no-exclusion
 Dummy support [NoExclusion class] to indicate that the source and target interpretations do not 
 exclude one another.
@@ -2190,9 +2201,6 @@ Support [RepeatDotBarRelation class] between a repeat dot and the related bar li
 
 ## <a name="repeat-dot-pair"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/repeat-dot-pair
 Support [RepeatDotPairRelation class] between two repeat dots in a vertical pair.
-
-## <a name="segno-bar"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/segno-bar
-Support [SegnoBarRelation class] between a segno and a barline.
 
 ## <a name="slur-head"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/slur-head
 Support [SlurHeadRelation class] between a slur and one of the two embraced note heads.
@@ -2310,6 +2318,7 @@ ___
 
 <!-- External references to javadoc items within Audiveris classes-->
 
+<!-- Non-inter entities -->
 [BeamGroup class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/beam/BeamGroup.java
 [BeamScale class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/Scale.java#BeamScale
 [Glyph class]:                      ../blob/master/src/main/org/audiveris/omr/glyph/Glyph.java
@@ -2337,8 +2346,10 @@ ___
 [SystemInfo class]:                 ../blob/master/src/main/org/audiveris/omr/sheet/SystemInfo.java
 [Voice class]:                      ../blob/master/src/main/org/audiveris/omr/sheet/rhythm/Voice.java
 
+<!-- Inter entities -->
 [AbstractBeamInter class]:          ../blob/master/src/main/org/audiveris/omr/sig/inter/AbstractBeamInter.java
 [AlterInter class]:                 ../blob/master/src/main/org/audiveris/omr/sig/inter/AlterInter.java
+[ArpeggiatoInter class]:            ../blob/master/src/main/org/audiveris/omr/sig/inter/ArpeggiatoInter.java
 [ArticulationInter class]:          ../blob/master/src/main/org/audiveris/omr/sig/inter/ArticulationInter.java
 [AugmentationDotInter class]:       ../blob/master/src/main/org/audiveris/omr/sig/inter/AugmentationDotInter.java
 [BarConnectorInter class]:          ../blob/master/src/main/org/audiveris/omr/sig/inter/BarConnectorInter.java
@@ -2350,7 +2361,6 @@ ___
 [BracketInter class]:               ../blob/master/src/main/org/audiveris/omr/sig/inter/BracketInter.java
 [ChordNameInter class]:             ../blob/master/src/main/org/audiveris/omr/sig/inter/ChordNameInter.java
 [ClefInter class]:                  ../blob/master/src/main/org/audiveris/omr/sig/inter/ClefInter.java
-[CodaInter class]:                  ../blob/master/src/main/org/audiveris/omr/sig/inter/CodaInter.java
 [DynamicsInter class]:              ../blob/master/src/main/org/audiveris/omr/sig/inter/DynamicsInter.java
 [EndingInter class]:                ../blob/master/src/main/org/audiveris/omr/sig/inter/EndingInter.java
 [FermataArcInter class]:            ../blob/master/src/main/org/audiveris/omr/sig/inter/FermataArcInter.java
@@ -2367,12 +2377,13 @@ ___
 [LedgerInter class]:                ../blob/master/src/main/org/audiveris/omr/sig/inter/LedgerInter.java
 [LyricItemInter class]:             ../blob/master/src/main/org/audiveris/omr/sig/inter/LyricItemInter.java
 [LyricLineInter class]:             ../blob/master/src/main/org/audiveris/omr/sig/inter/LyricLineInter.java
+[MarkerInter class]:                ../blob/master/src/main/org/audiveris/omr/sig/inter/MarkerInter.java
+[OrnamentInter class]:              ../blob/master/src/main/org/audiveris/omr/sig/inter/OrnamentInter.java
 [PedalInter class]:                 ../blob/master/src/main/org/audiveris/omr/sig/inter/PedalInter.java
 [PluckingInter class]:              ../blob/master/src/main/org/audiveris/omr/sig/inter/PluckingInter.java
 [RepeatDotInter class]:             ../blob/master/src/main/org/audiveris/omr/sig/inter/RepeatDotInter.java
 [RestChordInter class]:             ../blob/master/src/main/org/audiveris/omr/sig/inter/RestChordInter.java
 [RestInter class]:                  ../blob/master/src/main/org/audiveris/omr/sig/inter/RestInter.java
-[SegnoInter class]:                 ../blob/master/src/main/org/audiveris/omr/sig/inter/SegnoInter.java
 [SentenceInter class]:              ../blob/master/src/main/org/audiveris/omr/sig/inter/SentenceInter.java
 [SlurInter class]:                  ../blob/master/src/main/org/audiveris/omr/sig/inter/SlurInter.java
 [SmallBeamInter class]:             ../blob/master/src/main/org/audiveris/omr/sig/inter/SmallBeamInter.java
@@ -2386,6 +2397,7 @@ ___
 [WedgeInter class]:                 ../blob/master/src/main/org/audiveris/omr/sig/inter/WedgeInter.java
 [WordInter class]:                  ../blob/master/src/main/org/audiveris/omr/sig/inter/WordInter.java
 
+<!-- Relation entities -->
 [AlterHeadRelation class]:          ../blob/master/src/main/org/audiveris/omr/sig/relation/AlterHeadRelation.java
 [AugmentationRelation class]:       ../blob/master/src/main/org/audiveris/omr/sig/relation/AugmentationRelation.java
 [BarConnectionRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/BarConnectionRelation.java
@@ -2394,16 +2406,17 @@ ___
 [BeamHeadRelation class]:           ../blob/master/src/main/org/audiveris/omr/sig/relation/BeamHeadRelation.java
 [BeamPortion class]:                ../blob/master/src/main/org/audiveris/omr/sig/relation/BeamPortion.java
 [BeamStemRelation class]:           ../blob/master/src/main/org/audiveris/omr/sig/relation/BeamStemRelation.java
+[ChordArpeggiatoRelation class]:    ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordArpeggiatoRelation.java
 [ChordArticulationRelation class]:  ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordArticulationRelation.java
 [ChordDynamicsRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordDynamicsRelation.java
 [ChordNameRelation class]:          ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordNameRelation.java
+[ChordOrnamentRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordOrnamentRelation.java
 [ChordPedalRelation class]:         ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordPedalRelation.java
 [ChordSentenceRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordSentenceRelation.java
 [ChordSyllableRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordSyllableRelation.java
 [ChordTupletRelation class]:        ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordTupletRelation.java
 [ChordWedgeRelation class]:         ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordWedgeRelation.java
 [ClefKeyRelation class]:            ../blob/master/src/main/org/audiveris/omr/sig/relation/ClefKeyRelation.java
-[CodaBarRelation class]:            ../blob/master/src/main/org/audiveris/omr/sig/relation/CodaBarRelation.java
 [CrossExclusion class]:             ../blob/master/src/main/org/audiveris/omr/sig/relation/CrossExclusion.java
 [DotFermataRelation class]:         ../blob/master/src/main/org/audiveris/omr/sig/relation/DotFermataRelation.java
 [DoubleDotRelation class]:          ../blob/master/src/main/org/audiveris/omr/sig/relation/DoubleDotRelation.java
@@ -2417,11 +2430,11 @@ ___
 [HeadHeadRelation class]:           ../blob/master/src/main/org/audiveris/omr/sig/relation/HeadHeadRelation.java
 [HeadStemRelation class]:           ../blob/master/src/main/org/audiveris/omr/sig/relation/HeadStemRelation.java
 [KeyAltersRelation class]:          ../blob/master/src/main/org/audiveris/omr/sig/relation/KeyAltersRelation.java
+[MarkerBarRelation class]:          ../blob/master/src/main/org/audiveris/omr/sig/relation/MarkerBarRelation.java
 [NoExclusion class]:                ../blob/master/src/main/org/audiveris/omr/sig/relation/NoExclusion.java
 [Relation class]:                   ../blob/master/src/main/org/audiveris/omr/sig/relation/Relation.java
 [RepeatDotBarRelation class]:       ../blob/master/src/main/org/audiveris/omr/sig/relation/RepeatDotBarRelation.java
 [RepeatDotPairRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/RepeatDotPairRelation.java
-[SegnoBarRelation class]:           ../blob/master/src/main/org/audiveris/omr/sig/relation/SegnoBarRelation.java
 [SlurHeadRelation class]:           ../blob/master/src/main/org/audiveris/omr/sig/relation/SlurHeadRelation.java
 [StemAlignmentRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/StemAlignmentRelation.java
 [StemPortion class]:                ../blob/master/src/main/org/audiveris/omr/sig/relation/StemPortion.java
