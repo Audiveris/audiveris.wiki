@@ -42,13 +42,69 @@ Here is an example abstract (shortened at `system` level):
 </sheet>
 ```
 
-This reference documentation goes through the whole list of *elements* and *attributes* in the same
-order as they appear in the "sheet#N.xml" file of an Audiveris project.
+## Organization of this document
 
-The following alphabetical index provides a direct access by *element* name:
+This reference documentation goes through the whole list of *elements* and *attributes* that can be
+found in an "sheet#N.xml" file of an Audiveris project:
+
+* An *element* is introduced by a level-2 title,
+* An *attribute* by a level-3 title.
+
+All elements descriptions are presented naturally in the same order as these elements appear in a
+typical "sheet#N.xml" file.
+For a direct access to any element, you can use the [index](#elements-index).
+
+The vast majority of elements refer to the `Inter` interface and are in fact sub-classes of the 
+`AbstractInter` class. 
+For this reason, the common characteristics of all `Inter` elements are presented immediately below.
+
+## <a name="inter"></a>Inter
+
+An [Inter class] instance formalizes an interpretation of a glyph (or a location in the sheet)
+as some musical object.
+
+Note that `Inter` is just an interface and many classes implements `Inter`.
+All of them are described under the [system](#system) element hierarchy, and they appear under their
+own name.
+
+children:
+[bounds](#bounds)
+
+### inter.`id`
+This ID is the rank of this inter instance within the sheet inter index.
+### inter.`grade`
+This is the value, between 0.0 and 1.0, assigned to the *intrinsic* quality of this interpretation.
+### inter.`ctx-grade`
+This is the value, between 0.0 and 1.0, assigned to the *contextual* quality, which depends on the
+(intrinsic) grade, possibly augmented by the contribution of supporting elements nearby.
+### inter.`frozen`
+If present, this attribute signals that this interpretation can not be challenged any longer. 
+### inter.`staff`
+If present, this attribute if the ID of the containing staff.
+For some Inters, such as `beam` or `stem`, there is not always a unique containing staff.
+### inter.`glyph`
+If present, this attribute is the ID of the underlying glyph.
+Not all Inters have an underlying glyph clearly defined.
+
+## <a name="bounds"></a>[inter](#inter)/bounds
+All inters have a bounding box, specified in pixels with respect to the top-left corner of the sheet
+
+### bounds.`x`
+Integer abscissa of box left side
+### bounds.`y`
+Integer ordinate of box top side
+### bounds.`width`
+Integer box width
+### bounds.`height`
+Integer box height
+
+## <a name="elements-index"></a>Elements Index
+
+The following **alphabetical** index provides a direct access by *element* name:
 
 [alter](#alter),
 [alter-head](#alter-head),
+[articulation](#articulation),
 [augmentation](#augmentation),
 [augmentation-dot](#augmentation-dot),
 [bar](#bar),
@@ -69,12 +125,12 @@ The following alphabetical index provides a direct access by *element* name:
 [brace](#brace),
 [bracket](#bracket),
 [bracket-connector](#bracket-connector),
+[chord-articulation](#chord-articulation),
 [chord-dynamics](#chord-dynamics),
 [chord-name](#chord-name),
 [chord-name-relation](#chord-name-rel),
 [chord-pedal](#chord-pedal),
 [chord-sentence](#chord-sentence),
-[chord-staccato](#chord-staccato),
 [chord-syllable](#chord-syllable),
 [chord-tuplet](#chord-tuplet),
 [chord-wedge](#chord-wedge),
@@ -192,7 +248,6 @@ The following alphabetical index provides a direct access by *element* name:
 [small-chord](#small-chord),
 [small-flag](#small-flag),
 [small-interline](#small-interline),
-[staccato](#staccato),
 [stack](#stack),
 [staff](#staff),
 [staff-barline](#staff-barline),
@@ -319,7 +374,7 @@ Most frequent value
 ### small-interline.`max`
 Maximum value
 
-## a name="scale-beam"></a>[sheet](#sheet)/[scale](#scale)/beam
+## <a name="scale-beam"></a>[sheet](#sheet)/[scale](#scale)/beam
 Scaling of beams within the sheet, as a [BeamScale class] instance..
 ### beam.`main-thickness`
 Most frequent integer value of (vertical) thickness of beams.
@@ -631,8 +686,8 @@ sequence of a clef, perhaps followed by a key signature, perhaps followed by a t
 children:
 [clef](#clef),
 [key](#key-sig),
-[time-whole](time-whole),
-[time-pair](time-pair)
+[time-whole](#time-whole),
+[time-pair](#time-pair)
 
 ### header.`start`
 Integer abscissa at beginning of header area
@@ -656,7 +711,7 @@ Usual attributes: Glyph ID, intrinsic grade, contextual grade, related staff, in
 Optional element to describe a key signature ([KeyInter class]).
 
 children:
-[key-alter](key-alter)
+[key-alter](#key-alter)
 
 ### key.`fifths`
 A non-zero integer value, from -7 for 7 flats to 7 for 7 sharps.
@@ -1274,6 +1329,7 @@ hierarchy and that can also have instances here as direct children of `inter-def
 children #2: (alphabetical list of classes that can appear only here as direct children of `inter-defs`
 element)  
 [alter](#alter),
+[articulation](#articulation),
 [augmentation-dot](#augmentation-dot),
 [bar-connector](#bar-connector),
 [beam-hook](#beam-hook),
@@ -1299,7 +1355,6 @@ element)
 [sentence](#sentence),
 [small-beam](#small-beam),
 [small-flag](#small-flag),
-[staccato](#staccato),
 [stem](#stem),
 [tuplet](#tuplet),
 [wedge](#wedge),
@@ -1325,6 +1380,19 @@ One of:
     SHARP
     DOUBLE_SHARP
     DOUBLE_FLAT
+
+## <a name="articulation"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/articulation
+[ArticulationInter class] defines an articulation related to a chord).
+
+### articulation.`shape`
+One of:
+
+    ACCENT
+    MARCATO
+    STACCATISSIMO
+    STACCATO
+    TENUTO
+
 
 ## <a name="augmentation-dot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/augmentation-dot
 [AugmentationDotInter class] defines a dot interpreted as an augmentation symbol linked (via an 
@@ -1870,9 +1938,6 @@ Integer *baseline* ordinate of word
 ## <a name="small-flag"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-flag
 [SmallFlagInter class] is a  cue [flag](#flag).
 
-## <a name="staccato"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/staccato
-[StaccatoInter class] defines a dot interpretation as a staccato.
-
 ## <a name="stem"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/stem
 [StemInter class] defines a vertical segment as a stem.
 
@@ -1956,11 +2021,11 @@ children:
 [bar-group](#bar-group),
 [beam-head](#beam-head),
 [beam-stem](#beam-stem),
+[chord-articulation](#chord-articulation),
 [chord-dynamics](#chord-dynamics),
 [chord-name](#chord-name-rel),
 [chord-pedal](#chord-pedal),
 [chord-sentence](#chord-sentence),
-[chord-staccato](#chord-staccato),
 [chord-syllable](#chord-syllable),
 [chord-tuplet](#chord-tuplet),
 [chord-wedge](#chord-wedge),
@@ -2021,6 +2086,9 @@ Abscissa (as a double) of extension point
 ### extension-point.`y`
 Ordinate (as a double) of extension point
 
+## <a name="chord-articulation"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/chord-articulation
+Support [ChordArticulationRelation class] between a chord and an articulation element.
+
 ## <a name="chord-dynamics"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/chord-dynamics
 Support [ChordDynamicsRelation class] between a chord and a dynamics element.
 
@@ -2032,9 +2100,6 @@ Support [ChordPedalRelation class] between a chord and a pedal item (either star
 
 ## <a name="chord-sentence"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/chord-sentence
 Support [ChordSentenceRelation class] between a chord and a sentence (direction).
-
-## <a name="chord-staccato"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/chord-staccato
-Support [ChordStaccatoRelation class] between a head-based chord and a staccato dot.
 
 ## <a name="chord-syllable"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[relations](#relations)/[relation](#relation)/chord-syllable
 Support [ChordSyllableRelation class] between a chord and a lyric item (syllable).
@@ -2245,121 +2310,121 @@ ___
 
 <!-- External references to javadoc items within Audiveris classes-->
 
-[BeamGroup class]:              ../blob/master/src/main/org/audiveris/omr/sheet/beam/BeamGroup.java
-[BeamScale class]:              ../blob/master/src/main/org/audiveris/omr/sheet/Scale#BeamScale.java
-[Glyph class]:                  ../blob/master/src/main/org/audiveris/omr/glyph/Glyph.java
-[InterlineScale class]:         ../blob/master/src/main/org/audiveris/omr/sheet/Scale#InterlineScale.java
-[LineScale class]:              ../blob/master/src/main/org/audiveris/omr/sheet/Scale#LineScale.java
-[LogicalPart class]:            ../blob/master/src/main/org/audiveris/omr/score/LogicalPart.java
-[Measure class]:                ../blob/master/src/main/org/audiveris/omr/sheet/rhythm/Measure.java
-[MeasureStack class]:           ../blob/master/src/main/org/audiveris/omr/sheet/rhythm/MeasureStack.java
-[Page class]:                   ../blob/master/src/main/org/audiveris/omr/score/Page.java
-[Part class]:                   ../blob/master/src/main/org/audiveris/omr/sheet/Part.java
-[PartBarline class]:            ../blob/master/src/main/org/audiveris/omr/sheet/PartBarline.java
-[Picture class]:                ../blob/master/src/main/org/audiveris/omr/sheet/Picture.java
-[RunTable class]:               ../blob/master/src/main/org/audiveris/omr/run/RunTable.java
-[Scale class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/Scale.java
-[Sheet class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/Sheet.java
-[Skew class]:                   ../blob/master/src/main/org/audiveris/omr/sheet/Skew.java
-[SIGraph class]:                ../blob/master/src/main/org/audiveris/omr/sig/SIGraph.java
-[Slot class]:                   ../blob/master/src/main/org/audiveris/omr/sheet/rhythm/Slot.java
-[SlotVoice class]:              ../blob/master/src/main/org/audiveris/omr/sheet/rhythm/Voice#SlotVoice.java
-[Staff class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/Staff.java
-[StaffBarline class]:           ../blob/master/src/main/org/audiveris/omr/sheet/StaffBarline.java
-[StaffHeader class]:            ../blob/master/src/main/org/audiveris/omr/sheet/header/StaffHeader.java
-[StaffLine class]:              ../blob/master/src/main/org/audiveris/omr/sheet/StaffLine.java
-[StemScale class]:              ../blob/master/src/main/org/audiveris/omr/sheet/Scale#StemScale.java
-[SystemInfo class]:             ../blob/master/src/main/org/audiveris/omr/sheet/SystemInfo.java
-[Voice class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/rhythm/Voice.java
+[BeamGroup class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/beam/BeamGroup.java
+[BeamScale class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/Scale#BeamScale.java
+[Glyph class]:                      ../blob/master/src/main/org/audiveris/omr/glyph/Glyph.java
+[InterlineScale class]:             ../blob/master/src/main/org/audiveris/omr/sheet/Scale#InterlineScale.java
+[LineScale class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/Scale#LineScale.java
+[LogicalPart class]:                ../blob/master/src/main/org/audiveris/omr/score/LogicalPart.java
+[Measure class]:                    ../blob/master/src/main/org/audiveris/omr/sheet/rhythm/Measure.java
+[MeasureStack class]:               ../blob/master/src/main/org/audiveris/omr/sheet/rhythm/MeasureStack.java
+[Page class]:                       ../blob/master/src/main/org/audiveris/omr/score/Page.java
+[Part class]:                       ../blob/master/src/main/org/audiveris/omr/sheet/Part.java
+[PartBarline class]:                ../blob/master/src/main/org/audiveris/omr/sheet/PartBarline.java
+[Picture class]:                    ../blob/master/src/main/org/audiveris/omr/sheet/Picture.java
+[RunTable class]:                   ../blob/master/src/main/org/audiveris/omr/run/RunTable.java
+[Scale class]:                      ../blob/master/src/main/org/audiveris/omr/sheet/Scale.java
+[Sheet class]:                      ../blob/master/src/main/org/audiveris/omr/sheet/Sheet.java
+[Skew class]:                       ../blob/master/src/main/org/audiveris/omr/sheet/Skew.java
+[SIGraph class]:                    ../blob/master/src/main/org/audiveris/omr/sig/SIGraph.java
+[Slot class]:                       ../blob/master/src/main/org/audiveris/omr/sheet/rhythm/Slot.java
+[SlotVoice class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/rhythm/Voice#SlotVoice.java
+[Staff class]:                      ../blob/master/src/main/org/audiveris/omr/sheet/Staff.java
+[StaffBarline class]:               ../blob/master/src/main/org/audiveris/omr/sheet/StaffBarline.java
+[StaffHeader class]:                ../blob/master/src/main/org/audiveris/omr/sheet/header/StaffHeader.java
+[StaffLine class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/StaffLine.java
+[StemScale class]:                  ../blob/master/src/main/org/audiveris/omr/sheet/Scale#StemScale.java
+[SystemInfo class]:                 ../blob/master/src/main/org/audiveris/omr/sheet/SystemInfo.java
+[Voice class]:                      ../blob/master/src/main/org/audiveris/omr/sheet/rhythm/Voice.java
 
-[AbstractBeamInter class]:      ../blob/master/src/main/org/audiveris/omr/sig/inter/AbstractBeamInter.java
-[AlterInter class]:             ../blob/master/src/main/org/audiveris/omr/sig/inter/AlterInter.java
-[AugmentationDotInter class]:   ../blob/master/src/main/org/audiveris/omr/sig/inter/AugmentationDotInter.java
-[BarConnectorInter class]:      ../blob/master/src/main/org/audiveris/omr/sig/inter/BarConnectorInter.java
-[BarlineInter class]:           ../blob/master/src/main/org/audiveris/omr/sig/inter/BarlineInter.java
-[BeamHookInter class]:          ../blob/master/src/main/org/audiveris/omr/sig/inter/BeamHookInter.java
-[BeamInter class]:              ../blob/master/src/main/org/audiveris/omr/sig/inter/BeamInter.java
-[BraceInter class]:             ../blob/master/src/main/org/audiveris/omr/sig/inter/BraceInter.java
-[BracketConnectorInter class]:  ../blob/master/src/main/org/audiveris/omr/sig/inter/BracketConnectorInter.java
-[BracketInter class]:           ../blob/master/src/main/org/audiveris/omr/sig/inter/BracketInter.java
-[ChordNameInter class]:         ../blob/master/src/main/org/audiveris/omr/sig/inter/ChordNameInter.java
-[ClefInter class]:              ../blob/master/src/main/org/audiveris/omr/sig/inter/ClefInter.java
-[CodaInter class]:              ../blob/master/src/main/org/audiveris/omr/sig/inter/CodaInter.java
-[DynamicsInter class]:          ../blob/master/src/main/org/audiveris/omr/sig/inter/DynamicsInter.java
-[EndingInter class]:            ../blob/master/src/main/org/audiveris/omr/sig/inter/EndingInter.java
-[FermataArcInter class]:        ../blob/master/src/main/org/audiveris/omr/sig/inter/FermataArcInter.java
-[FermataDotInter class]:        ../blob/master/src/main/org/audiveris/omr/sig/inter/FermataDotInter.java
-[FermataInter class]:           ../blob/master/src/main/org/audiveris/omr/sig/inter/FermataInter.java
-[FingeringInter class]:         ../blob/master/src/main/org/audiveris/omr/sig/inter/FingeringInter.java
-[FlagInter class]:              ../blob/master/src/main/org/audiveris/omr/sig/inter/FlagInter.java
-[FretInter class]:              ../blob/master/src/main/org/audiveris/omr/sig/inter/FretInter.java
-[HeadChordInter class]:         ../blob/master/src/main/org/audiveris/omr/sig/inter/HeadChordInter.java
-[HeadInter class]:              ../blob/master/src/main/org/audiveris/omr/sig/inter/HeadInter.java
-[Inter class]:                  ../blob/master/src/main/org/audiveris/omr/sig/inter/Inter.java
-[KeyAlterInter class]:          ../blob/master/src/main/org/audiveris/omr/sig/inter/KeyAlterInter.java
-[KeyInter class]:               ../blob/master/src/main/org/audiveris/omr/sig/inter/KeyInter.java
-[LedgerInter class]:            ../blob/master/src/main/org/audiveris/omr/sig/inter/LedgerInter.java
-[LyricItemInter class]:         ../blob/master/src/main/org/audiveris/omr/sig/inter/LyricItemInter.java
-[LyricLineInter class]:         ../blob/master/src/main/org/audiveris/omr/sig/inter/LyricLineInter.java
-[PedalInter class]:             ../blob/master/src/main/org/audiveris/omr/sig/inter/PedalInter.java
-[PluckingInter class]:          ../blob/master/src/main/org/audiveris/omr/sig/inter/PluckingInter.java
-[RepeatDotInter class]:         ../blob/master/src/main/org/audiveris/omr/sig/inter/RepeatDotInter.java
-[RestChordInter class]:         ../blob/master/src/main/org/audiveris/omr/sig/inter/RestChordInter.java
-[RestInter class]:              ../blob/master/src/main/org/audiveris/omr/sig/inter/RestInter.java
-[SegnoInter class]:             ../blob/master/src/main/org/audiveris/omr/sig/inter/SegnoInter.java
-[SentenceInter class]:          ../blob/master/src/main/org/audiveris/omr/sig/inter/SentenceInter.java
-[SlurInter class]:              ../blob/master/src/main/org/audiveris/omr/sig/inter/SlurInter.java
-[SmallBeamInter class]:         ../blob/master/src/main/org/audiveris/omr/sig/inter/SmallBeamInter.java
-[SmallChordInter class]:        ../blob/master/src/main/org/audiveris/omr/sig/inter/SmallChordInter.java
-[SmallFlagInter class]:         ../blob/master/src/main/org/audiveris/omr/sig/inter/SmallFlagInter.java
-[StaccatoInter class]:          ../blob/master/src/main/org/audiveris/omr/sig/inter/StaccatoInter.java
-[StemInter class]:              ../blob/master/src/main/org/audiveris/omr/sig/inter/StemInter.java
-[TimeNumberInter class]:        ../blob/master/src/main/org/audiveris/omr/sig/inter/TimeNumberInter.java
-[TimePairInter class]:          ../blob/master/src/main/org/audiveris/omr/sig/inter/TimePairInter.java
-[TimeWholeInter class]:         ../blob/master/src/main/org/audiveris/omr/sig/inter/TimeWholeInter.java
-[TupletInter class]:            ../blob/master/src/main/org/audiveris/omr/sig/inter/TupletInter.java
-[WedgeInter class]:             ../blob/master/src/main/org/audiveris/omr/sig/inter/WedgeInter.java
-[WordInter class]:              ../blob/master/src/main/org/audiveris/omr/sig/inter/WordInter.java
+[AbstractBeamInter class]:          ../blob/master/src/main/org/audiveris/omr/sig/inter/AbstractBeamInter.java
+[AlterInter class]:                 ../blob/master/src/main/org/audiveris/omr/sig/inter/AlterInter.java
+[ArticulationInter class]:          ../blob/master/src/main/org/audiveris/omr/sig/inter/ArticulationInter.java
+[AugmentationDotInter class]:       ../blob/master/src/main/org/audiveris/omr/sig/inter/AugmentationDotInter.java
+[BarConnectorInter class]:          ../blob/master/src/main/org/audiveris/omr/sig/inter/BarConnectorInter.java
+[BarlineInter class]:               ../blob/master/src/main/org/audiveris/omr/sig/inter/BarlineInter.java
+[BeamHookInter class]:              ../blob/master/src/main/org/audiveris/omr/sig/inter/BeamHookInter.java
+[BeamInter class]:                  ../blob/master/src/main/org/audiveris/omr/sig/inter/BeamInter.java
+[BraceInter class]:                 ../blob/master/src/main/org/audiveris/omr/sig/inter/BraceInter.java
+[BracketConnectorInter class]:      ../blob/master/src/main/org/audiveris/omr/sig/inter/BracketConnectorInter.java
+[BracketInter class]:               ../blob/master/src/main/org/audiveris/omr/sig/inter/BracketInter.java
+[ChordNameInter class]:             ../blob/master/src/main/org/audiveris/omr/sig/inter/ChordNameInter.java
+[ClefInter class]:                  ../blob/master/src/main/org/audiveris/omr/sig/inter/ClefInter.java
+[CodaInter class]:                  ../blob/master/src/main/org/audiveris/omr/sig/inter/CodaInter.java
+[DynamicsInter class]:              ../blob/master/src/main/org/audiveris/omr/sig/inter/DynamicsInter.java
+[EndingInter class]:                ../blob/master/src/main/org/audiveris/omr/sig/inter/EndingInter.java
+[FermataArcInter class]:            ../blob/master/src/main/org/audiveris/omr/sig/inter/FermataArcInter.java
+[FermataDotInter class]:            ../blob/master/src/main/org/audiveris/omr/sig/inter/FermataDotInter.java
+[FermataInter class]:               ../blob/master/src/main/org/audiveris/omr/sig/inter/FermataInter.java
+[FingeringInter class]:             ../blob/master/src/main/org/audiveris/omr/sig/inter/FingeringInter.java
+[FlagInter class]:                  ../blob/master/src/main/org/audiveris/omr/sig/inter/FlagInter.java
+[FretInter class]:                  ../blob/master/src/main/org/audiveris/omr/sig/inter/FretInter.java
+[HeadChordInter class]:             ../blob/master/src/main/org/audiveris/omr/sig/inter/HeadChordInter.java
+[HeadInter class]:                  ../blob/master/src/main/org/audiveris/omr/sig/inter/HeadInter.java
+[Inter class]:                      ../blob/master/src/main/org/audiveris/omr/sig/inter/Inter.java
+[KeyAlterInter class]:              ../blob/master/src/main/org/audiveris/omr/sig/inter/KeyAlterInter.java
+[KeyInter class]:                   ../blob/master/src/main/org/audiveris/omr/sig/inter/KeyInter.java
+[LedgerInter class]:                ../blob/master/src/main/org/audiveris/omr/sig/inter/LedgerInter.java
+[LyricItemInter class]:             ../blob/master/src/main/org/audiveris/omr/sig/inter/LyricItemInter.java
+[LyricLineInter class]:             ../blob/master/src/main/org/audiveris/omr/sig/inter/LyricLineInter.java
+[PedalInter class]:                 ../blob/master/src/main/org/audiveris/omr/sig/inter/PedalInter.java
+[PluckingInter class]:              ../blob/master/src/main/org/audiveris/omr/sig/inter/PluckingInter.java
+[RepeatDotInter class]:             ../blob/master/src/main/org/audiveris/omr/sig/inter/RepeatDotInter.java
+[RestChordInter class]:             ../blob/master/src/main/org/audiveris/omr/sig/inter/RestChordInter.java
+[RestInter class]:                  ../blob/master/src/main/org/audiveris/omr/sig/inter/RestInter.java
+[SegnoInter class]:                 ../blob/master/src/main/org/audiveris/omr/sig/inter/SegnoInter.java
+[SentenceInter class]:              ../blob/master/src/main/org/audiveris/omr/sig/inter/SentenceInter.java
+[SlurInter class]:                  ../blob/master/src/main/org/audiveris/omr/sig/inter/SlurInter.java
+[SmallBeamInter class]:             ../blob/master/src/main/org/audiveris/omr/sig/inter/SmallBeamInter.java
+[SmallChordInter class]:            ../blob/master/src/main/org/audiveris/omr/sig/inter/SmallChordInter.java
+[SmallFlagInter class]:             ../blob/master/src/main/org/audiveris/omr/sig/inter/SmallFlagInter.java
+[StemInter class]:                  ../blob/master/src/main/org/audiveris/omr/sig/inter/StemInter.java
+[TimeNumberInter class]:            ../blob/master/src/main/org/audiveris/omr/sig/inter/TimeNumberInter.java
+[TimePairInter class]:              ../blob/master/src/main/org/audiveris/omr/sig/inter/TimePairInter.java
+[TimeWholeInter class]:             ../blob/master/src/main/org/audiveris/omr/sig/inter/TimeWholeInter.java
+[TupletInter class]:                ../blob/master/src/main/org/audiveris/omr/sig/inter/TupletInter.java
+[WedgeInter class]:                 ../blob/master/src/main/org/audiveris/omr/sig/inter/WedgeInter.java
+[WordInter class]:                  ../blob/master/src/main/org/audiveris/omr/sig/inter/WordInter.java
 
-[AlterHeadRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/AlterHeadRelation.java
-[AugmentationRelation class]:   ../blob/master/src/main/org/audiveris/omr/sig/relation/AugmentationRelation.java
-[BarConnectionRelation class]:  ../blob/master/src/main/org/audiveris/omr/sig/relation/BarConnectionRelation.java
-[BarGroupRelation class]:       ../blob/master/src/main/org/audiveris/omr/sig/relation/BarGroupRelation.java
-[BasicExclusion class]:         ../blob/master/src/main/org/audiveris/omr/sig/relation/BasicExclusion.java
-[BeamHeadRelation class]:       ../blob/master/src/main/org/audiveris/omr/sig/relation/BeamHeadRelation.java
-[BeamPortion class]:            ../blob/master/src/main/org/audiveris/omr/sig/relation/BeamPortion.java
-[BeamStemRelation class]:       ../blob/master/src/main/org/audiveris/omr/sig/relation/BeamStemRelation.java
-[ChordDynamicsRelation class]:  ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordDynamicsRelation.java
-[ChordNameRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordNameRelation.java
-[ChordPedalRelation class]:     ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordPedalRelation.java
-[ChordSentenceRelation class]:  ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordSentenceRelation.java
-[ChordStaccatoRelation class]:  ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordStaccatoRelation.java
-[ChordSyllableRelation class]:  ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordSyllableRelation.java
-[ChordTupletRelation class]:    ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordTupletRelation.java
-[ChordWedgeRelation class]:     ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordWedgeRelation.java
-[ClefKeyRelation class]:        ../blob/master/src/main/org/audiveris/omr/sig/relation/ClefKeyRelation.java
-[CodaBarRelation class]:        ../blob/master/src/main/org/audiveris/omr/sig/relation/CodaBarRelation.java
-[CrossExclusion class]:         ../blob/master/src/main/org/audiveris/omr/sig/relation/CrossExclusion.java
-[DotFermataRelation class]:     ../blob/master/src/main/org/audiveris/omr/sig/relation/DotFermataRelation.java
-[DoubleDotRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/DoubleDotRelation.java
-[EndingBarRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/EndingBarRelation.java
-[EndingSentenceRelation class]: ../blob/master/src/main/org/audiveris/omr/sig/relation/EndingSentenceRelation.java
-[Exclusion class]:              ../blob/master/src/main/org/audiveris/omr/sig/relation/Exclusion.java
-[FermataBarRelation class]:     ../blob/master/src/main/org/audiveris/omr/sig/relation/FermataBarRelation.java
-[FermataChordRelation class]:   ../blob/master/src/main/org/audiveris/omr/sig/relation/FermataChordRelation.java
-[FermataNoteRelation class]:    ../blob/master/src/main/org/audiveris/omr/sig/relation/FermataNoteRelation.java
-[FlagStemRelation class]:       ../blob/master/src/main/org/audiveris/omr/sig/relation/FlagStemRelation.java
-[HeadHeadRelation class]:       ../blob/master/src/main/org/audiveris/omr/sig/relation/HeadHeadRelation.java
-[HeadStemRelation class]:       ../blob/master/src/main/org/audiveris/omr/sig/relation/HeadStemRelation.java
-[KeyAltersRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/KeyAltersRelation.java
-[NoExclusion class]:            ../blob/master/src/main/org/audiveris/omr/sig/relation/NoExclusion.java
-[Relation class]:               ../blob/master/src/main/org/audiveris/omr/sig/relation/Relation.java
-[RepeatDotBarRelation class]:   ../blob/master/src/main/org/audiveris/omr/sig/relation/RepeatDotBarRelation.java
-[RepeatDotPairRelation class]:  ../blob/master/src/main/org/audiveris/omr/sig/relation/RepeatDotPairRelation.java
-[SegnoBarRelation class]:       ../blob/master/src/main/org/audiveris/omr/sig/relation/SegnoBarRelation.java
-[SlurHeadRelation class]:       ../blob/master/src/main/org/audiveris/omr/sig/relation/SlurHeadRelation.java
-[StemAlignmentRelation class]:  ../blob/master/src/main/org/audiveris/omr/sig/relation/StemAlignmentRelation.java
-[StemPortion class]:            ../blob/master/src/main/org/audiveris/omr/sig/relation/StemPortion.java
-[Support class]:                ../blob/master/src/main/org/audiveris/omr/sig/relation/Support.java
-[SupportImpacts class]:         ../blob/master/src/main/org/audiveris/omr/sig/relation/SupportImpacts.java
-[TimeTopBottomRelation class]:  ../blob/master/src/main/org/audiveris/omr/sig/relation/TimeTopBottomRelation.java
+[AlterHeadRelation class]:          ../blob/master/src/main/org/audiveris/omr/sig/relation/AlterHeadRelation.java
+[AugmentationRelation class]:       ../blob/master/src/main/org/audiveris/omr/sig/relation/AugmentationRelation.java
+[BarConnectionRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/BarConnectionRelation.java
+[BarGroupRelation class]:           ../blob/master/src/main/org/audiveris/omr/sig/relation/BarGroupRelation.java
+[BasicExclusion class]:             ../blob/master/src/main/org/audiveris/omr/sig/relation/BasicExclusion.java
+[BeamHeadRelation class]:           ../blob/master/src/main/org/audiveris/omr/sig/relation/BeamHeadRelation.java
+[BeamPortion class]:                ../blob/master/src/main/org/audiveris/omr/sig/relation/BeamPortion.java
+[BeamStemRelation class]:           ../blob/master/src/main/org/audiveris/omr/sig/relation/BeamStemRelation.java
+[ChordArticulationRelation class]:  ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordArticulationRelation.java
+[ChordDynamicsRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordDynamicsRelation.java
+[ChordNameRelation class]:          ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordNameRelation.java
+[ChordPedalRelation class]:         ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordPedalRelation.java
+[ChordSentenceRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordSentenceRelation.java
+[ChordSyllableRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordSyllableRelation.java
+[ChordTupletRelation class]:        ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordTupletRelation.java
+[ChordWedgeRelation class]:         ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordWedgeRelation.java
+[ClefKeyRelation class]:            ../blob/master/src/main/org/audiveris/omr/sig/relation/ClefKeyRelation.java
+[CodaBarRelation class]:            ../blob/master/src/main/org/audiveris/omr/sig/relation/CodaBarRelation.java
+[CrossExclusion class]:             ../blob/master/src/main/org/audiveris/omr/sig/relation/CrossExclusion.java
+[DotFermataRelation class]:         ../blob/master/src/main/org/audiveris/omr/sig/relation/DotFermataRelation.java
+[DoubleDotRelation class]:          ../blob/master/src/main/org/audiveris/omr/sig/relation/DoubleDotRelation.java
+[EndingBarRelation class]:          ../blob/master/src/main/org/audiveris/omr/sig/relation/EndingBarRelation.java
+[EndingSentenceRelation class]:     ../blob/master/src/main/org/audiveris/omr/sig/relation/EndingSentenceRelation.java
+[Exclusion class]:                  ../blob/master/src/main/org/audiveris/omr/sig/relation/Exclusion.java
+[FermataBarRelation class]:         ../blob/master/src/main/org/audiveris/omr/sig/relation/FermataBarRelation.java
+[FermataChordRelation class]:       ../blob/master/src/main/org/audiveris/omr/sig/relation/FermataChordRelation.java
+[FermataNoteRelation class]:        ../blob/master/src/main/org/audiveris/omr/sig/relation/FermataNoteRelation.java
+[FlagStemRelation class]:           ../blob/master/src/main/org/audiveris/omr/sig/relation/FlagStemRelation.java
+[HeadHeadRelation class]:           ../blob/master/src/main/org/audiveris/omr/sig/relation/HeadHeadRelation.java
+[HeadStemRelation class]:           ../blob/master/src/main/org/audiveris/omr/sig/relation/HeadStemRelation.java
+[KeyAltersRelation class]:          ../blob/master/src/main/org/audiveris/omr/sig/relation/KeyAltersRelation.java
+[NoExclusion class]:                ../blob/master/src/main/org/audiveris/omr/sig/relation/NoExclusion.java
+[Relation class]:                   ../blob/master/src/main/org/audiveris/omr/sig/relation/Relation.java
+[RepeatDotBarRelation class]:       ../blob/master/src/main/org/audiveris/omr/sig/relation/RepeatDotBarRelation.java
+[RepeatDotPairRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/RepeatDotPairRelation.java
+[SegnoBarRelation class]:           ../blob/master/src/main/org/audiveris/omr/sig/relation/SegnoBarRelation.java
+[SlurHeadRelation class]:           ../blob/master/src/main/org/audiveris/omr/sig/relation/SlurHeadRelation.java
+[StemAlignmentRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/StemAlignmentRelation.java
+[StemPortion class]:                ../blob/master/src/main/org/audiveris/omr/sig/relation/StemPortion.java
+[Support class]:                    ../blob/master/src/main/org/audiveris/omr/sig/relation/Support.java
+[SupportImpacts class]:             ../blob/master/src/main/org/audiveris/omr/sig/relation/SupportImpacts.java
+[TimeTopBottomRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/TimeTopBottomRelation.java
