@@ -1,7 +1,6 @@
 ***
 ## For Users
 
-* [[Introduction]]
 * [[Installation]]
 * [[Main Concepts]]
 * [[Running]]
