@@ -1,28 +1,29 @@
-**Intro**
+***
+## For Users
 
 * [[Introduction]]
+* [[Installation]]
 * [[Main Concepts]]
+* [[Running]]
+
+
+***
+## For Developers
+
+**Development**
+* [[Environment]]
+* [[Dependencies]]
 
 **Data Model**
-
 * [[Project Structure]]
 * [[book-xml]]
 * [[binary-xml]]
 * [[sheet#N-xml]]
 
-**Installation**
-
-* [[TBD]]
-
-**Development**
-
-* [[Environment]]
-* [[Dependencies]]
-
 **Architecture**
-
 * [[TBD]]
 
 **Internals**
-
 * [[TBD]]
+
+***
