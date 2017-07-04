@@ -58,6 +58,8 @@ Should you need to provide command line arguments to Audiveris, use a command li
 
     $> gradle run -PcmdLineArgs="your,arguments,here"
 
+## Optional Installation
+
 ### Install
 
 The above step is enough to run Audiveris from its development directory.
