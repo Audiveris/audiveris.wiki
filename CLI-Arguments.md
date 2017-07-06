@@ -1,6 +1,6 @@
 The general syntax is:
 
-[[Options]] -- [[Inputs]]
+[Options](#options) -- [Inputs](#inputs)
 
 ## Options
 We start this description with the `-help` option which introduces all the other ones.
