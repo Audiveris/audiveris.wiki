@@ -21,7 +21,7 @@ Then move to this sub-directory, via this command:
 
     $> cd audiveris
 
-From now on, we'll suppose you work from this audiveris development directory.
+From now on, we'll suppose you work from this audiveris *development* directory.
 
 ### Build
 Purpose is to compile the sources and assemble the final program.
@@ -29,7 +29,7 @@ Purpose is to compile the sources and assemble the final program.
 For this, you need the [gradle] build tool.
 
 You also need a suitable [Java SE Development Kit] for a **64-bit** environment 
-(a 32-bit environment would not work, because of )
+(a 32-bit environment would not work, because of the deep learning library)
 Note: a JRE is not enough, you need a **JDK** to get Java compilation tools.
 Select at least Java SE 7 (preferably **Java SE 8**).
 
@@ -67,11 +67,13 @@ The above step is enough to run Audiveris from its development directory.
 But, since you have built the software, you can notice in the "audiveris" development directory, 
 a sub-directory named "build" which in turn contains a "distributions" sub-directory.
 
-This "distributions" directory contains two archives: `Audiveris.tar` and `Audiveris.zip`.
+This "distributions" directory contains two similar archives: `Audiveris.tar` and `Audiveris.zip`.
+Note the content of these archives is adapted to **your** current environment, as detected by the
+gradle build procedure.
 
-You can extract either one of these archives into a target directory of your choice (it has no
-relation with the development directory).
-Let's call this target directory an "installation" directory.
+You can extract either one of these archives into a target directory of your choice.
+Let's call this target directory an *installation* directory (it has no relation at all with the 
+*development* directory).
 
 Here is an excerpt of the installation directory content:
 ```
@@ -98,9 +100,9 @@ Launch whichever command file you like, either from a terminal window or via a d
 
 **Caveat**: If you get an error message like *"The input line is too long"*, this is due to a too
 long string of concatenated library paths.
-Since the path to installation directory is replicated in every library path, and there are more 
-than 100 of them, an efficient workaround is to choose an installation directory with a short full
-path, like say:
+Since the path to installation directory is replicated in each and every library path, and there are
+more than 100 of them, an efficient workaround is to choose an installation directory with a short
+full path, like say:
     
     d:/Audiveris
 

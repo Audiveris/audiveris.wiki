@@ -3,7 +3,8 @@
 
 * [[Installation]]
 * [[Main Concepts]]
-* [[Running]]
+* [[Launching]]
+* [[CLI Arguments]]
 
 
 ***
