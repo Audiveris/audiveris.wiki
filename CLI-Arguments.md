@@ -144,10 +144,10 @@ Saves all recognized symbols of the book as training samples in the book folder.
 
 ### `-save`
 
-Saves the current OMR processing as a `".omr"` book (project) file in the book folder.
+Saves the current OMR processing as a `".omr"` book file in the book folder.
 
-This option is useful only in batch mode. In interactive mode, the user is prompted for saving the
-project if some work is still unsaved .
+This option is useful only in batch mode. In interactive mode, the user is prompted for saving a
+book if some work is still unsaved on this book.
 
 ### `-sheets`
 
@@ -155,7 +155,8 @@ Must be followed by one or several arguments, each argument being either a sheet
 of sheet numbers.
 
 This defines which precise sheets must be processed in the input file.
-If there is no `-sheets` argument, of if is followed by no number,  all (valid) sheets will be
+
+If there is no `-sheets` argument, of if it is followed by no number,  all (valid) sheets will be
 processed in each input file.
 
 Example:

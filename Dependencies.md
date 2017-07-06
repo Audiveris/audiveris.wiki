@@ -18,6 +18,13 @@ file.
 * License: [LGPL v2.1]
 * Features: A rather light framework for Java Swing-based applications (Graphical UI and lifecycle).
 
+# Commons-io
+* Group: `org.apache.directory.studio`
+* Artifact: `org.apache.commons.io`
+* Home: [https://commons.apache.org/proper/commons-io/](https://commons.apache.org/proper/commons-io/)
+* License: [Apache]
+* Features: A library of utilities to assist with developing IO functionality. 
+
 # DeepLearning4J
 * Group: `org.deeplearning4j`
 * Artifact: `deeplearning4j-core`
