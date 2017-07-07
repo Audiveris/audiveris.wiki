@@ -4,6 +4,7 @@
 * [[Installation]]
 * [[Launching]]
 * [[CLI Arguments]]
+* [[Folders]]
 * [[Main Concepts]]
 
 ***

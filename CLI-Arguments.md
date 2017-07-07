@@ -1,6 +1,12 @@
-The general syntax is:
+The command line interface consists in a sequence of arguments.
 
-[Options](#options) -- [Inputs](#inputs)
+Any argument starting with the '&#64;' character is interpreted as referring to a file,
+whose content is expanded in line. 
+Such file is expected to contain one argument per line.
+
+The general syntax of the arguments sequence is:
+
+[Options arguments](#options) -- [Inputs arguments](#inputs)
 
 ## Options
 We start this description with the `-help` option which introduces all the other ones.
