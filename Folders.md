@@ -88,7 +88,7 @@ This is the default output **base** folder.
 We call it a *base*, because all the outputs of a given input `myScore.pdf` are 
 stored in a dedicated `myScore/` sub-folder of this output base.  
 This default output base can be superseded by:
-    * the use of `-output` my-specific-target option on the command line,
+    * the use of `-output` my-specific-base option on the command line,
     * the customization of application constant `org.audiveris.omr.sheet.BookManager.baseFolder`
 
 * **`train/`** folder.
