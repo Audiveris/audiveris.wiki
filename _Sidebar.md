@@ -2,10 +2,9 @@
 ## For Users
 
 * [[Installation]]
-* [[Main Concepts]]
 * [[Launching]]
 * [[CLI Arguments]]
-
+* [[Main Concepts]]
 
 ***
 ## For Developers
