@@ -23,20 +23,23 @@ Launching Audiveris with a `-help` argument will just display something like:
     Syntax:
        audiveris [OPTIONS] [--] [INPUT_FILES]
 
+    @file:
+       Content to be extended in line
+
     Options:
-     -batch                                 : Runs with no graphic user interface
-     -export                                : Exports MusicXML
-     -force                                 : Force step re-processing 
-     -help                                  : Displays general help then stops
-     -option key=value                      : Defines an application constant
-     -output <output-folder>                : Defines base output folder
-     -print                                 : Prints out book
-     -run <qualified-class-name>            : Class to run on valid sheets
-     -sample                                : Samples book symbols
-     -save                                  : Saves book
-     -sheets int[]                          : Selects specific sheets numbers and
+     -batch                                 : Run with no graphic user interface
+     -export                                : Export MusicXML
+     -force                                 : Force step re-processing
+     -help                                  : Display general help then stops
+     -option key=value                      : Define an application constant
+     -output <output-folder>                : Define base output folder
+     -print                                 : Print out book
+     -run <qualified-class-name>            : Run provided class on valid sheets
+     -sample                                : Sample all book symbols
+     -save                                  : Save book
+     -sheets int[]                          : Select specific sheets numbers and
                                               ranges (like 2-5)
-     -step [LOAD | BINARY | SCALE | GRID |  : Defines a specific processing step
+     -step [LOAD | BINARY | SCALE | GRID |  : Define a specific processing step
      HEADERS | STEM_SEEDS | BEAMS |
      LEDGERS | HEADS | STEMS | REDUCTION |
      CUE_BEAMS | TEXTS | MEASURES | CHORDS
@@ -58,15 +61,15 @@ Launching Audiveris with a `-help` argument will just display something like:
        LEDGERS    : Retrieve ledgers
        HEADS      : Retrieve note heads & whole notes
        STEMS      : Build stems connected to heads & beams
-       REDUCTION  : Reduce structures of heads, stems & beams
+       REDUCTION  : Reduce conflicts in heads, stems & beams
        CUE_BEAMS  : Retrieve cue beams
        TEXTS      : Call OCR on textual items
        MEASURES   : Retrieve raw measures from groups of bar lines
        CHORDS     : Gather notes heads into chords
        CURVES     : Retrieve slurs, wedges & endings
-       SYMBOLS    : Retrieve fixed-shape symbols
+       SYMBOLS    : Retrieve and reduce fixed-shape symbols
+       LINKS      : Link and reduce symbols
        RHYTHMS    : Handle rhythms within measures
-       LINKS      : Link symbols
        PAGE       : Connect systems within page
 
 ### `-batch`

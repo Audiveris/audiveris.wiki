@@ -83,8 +83,8 @@ Audiveris OMR processes each sheet in a pipeline manner. As of this writing, the
     CHORDS     : Gather notes heads into chords
     CURVES     : Retrieve slurs, wedges & endings
     SYMBOLS    : Retrieve fixed-shape symbols
+    LINKS      : Link and reduce symbols
     RHYTHMS    : Handle rhythms within measures
-    LINKS      : Link symbols
     PAGE       : Connect systems within page
 
 Pages connection within score takes place at Book/Score level when the relevant valid sheets have 
