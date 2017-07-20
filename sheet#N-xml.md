@@ -260,7 +260,8 @@ The following **alphabetical** index provides a direct access by *element* name:
 [time-top-bottom](#time-top-bottom),
 [time-whole](#time-whole),
 [top](#stem-top),
-[tuplet](#tuplet),
+[tuplet@stack](#stack-tuplet),
+[tuplet@measure](#measure-tuplet),
 [value@slots](#slots-value),
 [value@tables](#tables-value),
 [voice](#voice),
@@ -495,20 +496,25 @@ by the `RHYTHMS` step.
 ```
 
 ```xml
-<stack id="1" left="745" right="1279" expected="1/2" duration="1/2">
-    <slot id="1" x-offset="33" time-offset="0"/>
-    <slot id="2" x-offset="102" time-offset="1/16"/>
-    <slot id="3" x-offset="163" time-offset="1/8"/>
-    <slot id="4" x-offset="227" time-offset="3/16"/>
-    <slot id="5" x-offset="297" time-offset="1/4"/>
-    <slot id="6" x-offset="359" time-offset="5/16"/>
-    <slot id="7" x-offset="421" time-offset="3/8"/>
-    <slot id="8" x-offset="483" time-offset="7/16"/>
+<stack id="8" left="874" right="1610" expected="1" duration="1">
+  <tuplet shape="TUPLET_THREE" glyph="5270" grade="0.786" ctx-grade="0.786" staff="6" id="5826">
+    <bounds x="1320" y="2287" w="19" h="24"></bounds>
+  </tuplet>
+  <slot id="1" x-offset="48" time-offset="0"></slot>
+  <slot id="2" x-offset="129" time-offset="1/8"></slot>
+  <slot id="3" x-offset="234" time-offset="1/4"></slot>
+  <slot id="4" x-offset="311" time-offset="3/8"></slot>
+  <slot id="5" x-offset="388" time-offset="1/2"></slot>
+  <slot id="6" x-offset="447" time-offset="7/12"></slot>
+  <slot id="7" x-offset="501" time-offset="2/3"></slot>
+  <slot id="8" x-offset="556" time-offset="3/4"></slot>
+  <slot id="9" x-offset="639" time-offset="7/8"></slot>
 </stack>
 ```
 
 children:
-[slot](#slot)
+[slot](#slot),
+[tuplet](#stack-tuplet)
 
 ### stack.`id`
 Integer part of measure (stack) ID within the containing `page`.
@@ -556,6 +562,12 @@ Integer abscissa offset since measure start
 Rational value of time offset since measure start
 ### slot.`suspicious`
 Boolean value that indicates that this time slot is suspicious
+
+## <a name="stack-tuplet"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[stack](#stack)/tuplet
+A `tuplet` element generally appears as a child of [measure](#measure).
+But it appears as a direct child of [stack](#stack) when it cannot be assigned to a precise measure.
+
+See description at [tuplet@measure](#measure-tuplet) 
 
 <!-- part -->
 
@@ -1047,8 +1059,10 @@ children:
 [right-barline](#measure-right-barline),
 [beam-group](#beam-group),
 [head-chord](#head-chord),
-[small-chord](#small-chord),
 [rest-chord](#rest-chord),
+[flag](#flag),
+[augmentation-dot](#augmentation-dot),
+[tuplet](#measure-tuplet),
 [voice](#voice)
 
 ### measure.`id`
@@ -1121,28 +1135,6 @@ List of references of heads in the chord.
 ## <a name="head-chord-beams"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[head-chord](#head-chord)/beams
 List of references of beams this chord is linked to.
 
-## <a name="small-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/small-chord
-This instance of [SmallChordInter class] defines a chord of one or several cue heads.
-
-children:
-[notes](#small-chord-notes),
-[beams](#small-chord-beams)
-
-### small-chord.`stem`
-Reference of chord stem, if any.
-### small-chord.`frozen`
-Indicates that this inter cannot be called into question anymore
-### small-chord.`grade`
-Grade computed for this inter
-### small-chord.`id`
-ID assigned to this inter
-
-## <a name="small-chord-notes"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[small-chord](#small-chord)/notes
-List of references of cue heads in the chord.
-
-## <a name="small-chord-beams"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[small-chord](#small-chord)/beams
-List of references of small beams this chord is linked to.
-
 ## <a name="rest-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/rest-chord
 This instance of [RestChordInter class] defines a chord of just one rest (to be consistent with other chords).
 
@@ -1164,6 +1156,51 @@ ID assigned to this inter
 
 ## <a name="rest-chord-notes"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/[rest-chord](#head-chord)/notes
 Reference of the chord (single) rest.
+
+## <a name="flag"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/flag
+[FlagInter class] defines a compound of one or several flags (since they are often tightly 
+intermixed). 
+```xml
+<flag shape="FLAG_2_UP" glyph="4371" grade="0.693" frozen="true" ctx-grade="0.86" staff="3" id="4557">
+    <bounds x="761" y="814" w="22" h="50"/>
+</flag>
+```
+### flag.`shape`
+One of:
+
+    FLAG_1      // Single flag down
+    FLAG_1_UP   // Single flag up
+    FLAG_2      // Double flag down
+    FLAG_2_UP   // Double flag up
+    FLAG_3      // Triple flag down
+    FLAG_3_UP   // Triple flag up
+    FLAG_4      // Quadruple flag down
+    FLAG_4_UP   // Quadruple flag up
+    FLAG_5      // Quintuple flag down
+    FLAG_5_UP   // Quintuple flag up
+
+## <a name="augmentation-dot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/augmentation-dot
+[AugmentationDotInter class] defines a dot interpreted as an augmentation symbol linked (via an 
+instance of [AugmentationRelation class]) to each potentially augmented entity: note (head or rest)
+or other augmentation dot.
+
+## <a name="measure-tuplet"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[part](#part)/[measure](#measure)/tuplet
+[TupletInter class] represents a tuplet sign (3 or 6).
+Embraced chords are linked via [ChordTupletRelation class] instances.
+
+A `tuplet` element generally appears as a child of [measure](#measure).
+But it appears as a direct child of [stack](#stack) when it cannot be assigned to a precise measure.
+
+```xml
+<tuplet shape="TUPLET_THREE" glyph="3728" grade="0.792" frozen="true" ctx-grade="0.906" staff="3" id="4341">
+    <bounds x="438" y="1188" w="22" h="33"/>
+</tuplet>
+```
+### tuplet.`shape`
+One of:
+
+    TUPLET_THREE    // 3
+    TUPLET_SIX      // 6
 
 <!-- voice -->
 
@@ -1338,12 +1375,7 @@ So this `inter-defs` element is a wrapper for many instances of subclasses of [I
 children #1: (alphabetical list of classes already defined as potentially contained in [part](#part)
 hierarchy and that can also have instances here as direct children of `inter-defs` element)  
 [clef](#clef),
-[head](#head),
-[head-chord](#head-chord),
 [key](#key-sig),
-[rest](#rest),
-[rest-chord](#rest-chord),
-[small-chord](#small-chord),
 [time-pair](time-pair),
 [time-whole](time-whole)
 
@@ -1352,7 +1384,6 @@ element)
 [alter](#alter),
 [arpeggiato](#arpeggiato),
 [articulation](#articulation),
-[augmentation-dot](#augmentation-dot),
 [bar-connector](#bar-connector),
 [beam-hook](#beam-hook),
 [beam](#beam),
@@ -1366,7 +1397,6 @@ element)
 [fermata-dot](#fermata-dot),
 [fermata](#fermata),
 [fingering](#fingering),
-[flag](#flag),
 [fret](#fret),
 [lyric-item](#lyric-item),
 [marker](#marker),
@@ -1376,9 +1406,9 @@ element)
 [repeat-dot](#repeat-dot),
 [sentence](#sentence),
 [small-beam](#small-beam),
+[small-chord](#small-chord),
 [small-flag](#small-flag),
 [stem](#stem),
-[tuplet](#tuplet),
 [wedge](#wedge),
 [word](#word)
 
@@ -1418,12 +1448,6 @@ One of:
     STACCATISSIMO
     STACCATO
     TENUTO
-
-
-## <a name="augmentation-dot"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/augmentation-dot
-[AugmentationDotInter class] defines a dot interpreted as an augmentation symbol linked (via an 
-instance of [AugmentationRelation class]) to each potentially augmented entity: note (head or rest)
-or other augmentation dot.
 
 ## <a name="bar-connector"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/bar-connector
 [BarConnectorInter class] defines a concrete connector between two physical [BarlineInter class] 
@@ -1771,28 +1795,6 @@ Either `FERMATA` or `FERMATA_BELOW`
 ## <a name="fingering"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/fingering
 [FingeringInter class] gives fingering indication, typically for guitar left-hand.
 
-## <a name="flag"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/flag
-[FlagInter class] defines a compound of one or several flags (since they are often tightly 
-intermixed). 
-```xml
-<flag shape="FLAG_2_UP" glyph="4371" grade="0.693" frozen="true" ctx-grade="0.86" staff="3" id="4557">
-    <bounds x="761" y="814" w="22" h="50"/>
-</flag>
-```
-### flag.`shape`
-One of:
-
-    FLAG_1      // Single flag down
-    FLAG_1_UP   // Single flag up
-    FLAG_2      // Double flag down
-    FLAG_2_UP   // Double flag up
-    FLAG_3      // Triple flag down
-    FLAG_3_UP   // Triple flag up
-    FLAG_4      // Quadruple flag down
-    FLAG_4_UP   // Quadruple flag up
-    FLAG_5      // Quintuple flag down
-    FLAG_5_UP   // Quintuple flag up
-
 ## <a name="fret"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/fret
 [FretInter class] gives fret number indication, typically for guitar left-hand.
 
@@ -2009,6 +2011,28 @@ Integer *baseline* ordinate of word
 ## <a name="small-beam"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-beam
 [SmallBeamInter class] is a cue beam. Same description as [beam](#beam) but with a `SMALL_BEAM` shape.
 
+## <a name="small-chord"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-chord
+This instance of [SmallChordInter class] defines a chord of one or several cue heads.
+
+children:
+[notes](#small-chord-notes),
+[beams](#small-chord-beams)
+
+### small-chord.`stem`
+Reference of chord stem, if any.
+### small-chord.`frozen`
+Indicates that this inter cannot be called into question anymore
+### small-chord.`grade`
+Grade computed for this inter
+### small-chord.`id`
+ID assigned to this inter
+
+## <a name="small-chord-notes"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[small-chord](#small-chord)/notes
+List of references of cue heads in the chord.
+
+## <a name="small-chord-beams"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/[small-chord](#small-chord)/beams
+List of references of small beams this chord is linked to.
+
 ## <a name="small-flag"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/small-flag
 [SmallFlagInter class] is a  cue [flag](#flag).
 
@@ -2037,20 +2061,6 @@ Bottom point ([Point2D class])
 Abscissa (double)
 ### bottom.`y`
 Ordinate (double)
-
-## <a name="tuplet"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/tuplet
-[TupletInter class] represents a tuplet sign (3 or 6).
-Embraced chords are linked via [ChordTupletRelation class] instances.
-```xml
-<tuplet shape="TUPLET_THREE" glyph="3728" grade="0.792" frozen="true" ctx-grade="0.906" staff="3" id="4341">
-    <bounds x="438" y="1188" w="22" h="33"/>
-</tuplet>
-```
-### tuplet.`shape`
-One of:
-
-    TUPLET_THREE    // 3
-    TUPLET_SIX      // 6
 
 ## <a name="wedge"></a>[sheet](#sheet)/[page](#page)/[system](#system)/[sig](#sig)/[inter-defs](#inter-defs)/wedge
 [WedgeInter class] defines a hairpin-shaped dynamic sign.
