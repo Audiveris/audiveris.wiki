@@ -1,4 +1,3 @@
-***
 ## For Users
 
 * [[Installation]]
@@ -7,7 +6,6 @@
 * [[Folders]]
 * [[Main Concepts]]
 
-***
 ## For Developers
 
 **Development**
