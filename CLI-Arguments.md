@@ -28,23 +28,28 @@ Launching Audiveris with a `-help` argument will just display something like:
 
     Options:
      -batch                                 : Run with no graphic user interface
-     -export                                : Export MusicXML
-     -force                                 : Force step re-processing
+                                              (default: false)
+     -export                                : Export MusicXML (default: false)
+     -force                                 : Force step/transcribe re-processing
+                                              (default: false)
      -help                                  : Display general help then stops
+                                              (default: true)
      -option key=value                      : Define an application constant
      -output <output-folder>                : Define base output folder
-     -print                                 : Print out book
+     -print                                 : Print out book (default: false)
      -run <qualified-class-name>            : Run provided class on valid sheets
-     -sample                                : Sample all book symbols
-     -save                                  : Save book
+     -sample                                : Sample all book symbols (default:
+                                              false)
+     -save                                  : Save book (default: false)
      -sheets int[]                          : Select specific sheets numbers and
                                               ranges (like 2-5)
      -step [LOAD | BINARY | SCALE | GRID |  : Define a specific processing step
-     HEADERS | STEM_SEEDS | BEAMS |
-     LEDGERS | HEADS | STEMS | REDUCTION |
-     CUE_BEAMS | TEXTS | MEASURES | CHORDS
-     | CURVES | SYMBOLS | RHYTHMS | LINKS
-     | PAGE]
+     HEADERS | STEM_SEEDS | BEAMS |            
+     LEDGERS | HEADS | STEMS | REDUCTION |     
+     CUE_BEAMS | TEXTS | MEASURES | CHORDS     
+     | CURVES | SYMBOLS | LINKS | RHYTHMS      
+     | PAGE]                                   
+     -transcribe                            : Transcribe whole book (default: false)
 
     Input file extensions:
        .omr        : book file
@@ -67,7 +72,7 @@ Launching Audiveris with a `-help` argument will just display something like:
        MEASURES   : Retrieve raw measures from groups of bar lines
        CHORDS     : Gather notes heads into chords
        CURVES     : Retrieve slurs, wedges & endings
-       SYMBOLS    : Retrieve and reduce fixed-shape symbols
+       SYMBOLS    : Retrieve fixed-shape symbols
        LINKS      : Link and reduce symbols
        RHYTHMS    : Handle rhythms within measures
        PAGE       : Connect systems within page
@@ -85,10 +90,12 @@ Exports the book using MusicXML 3.0 format into one or several `".mxl"` files in
 When a book contains several movements, each movement is considered as a separate "Score" 
 (in MusicXML parlance) and thus corresponds to a separate MusicXML file.
 
+Remark: `-export` option implies `-transcribe` option implicitly.
+
 ### `-force`
 
-Forces the OMR processing (until the step specified by the `-step` option), whatever the current
-step of the sheet at hand.
+Forces the OMR processing (until the step specified by the `-step` option or the `-transcribe`
+option), whatever the current step of the sheet at hand.
 
 This allows the OMR engine to re-process a sheet from its BINARY step.
 
@@ -180,6 +187,20 @@ Specifies which OMR step should be reached (for each of the selected sheets).
 
 If a sheet has already reached this desired step, then no OMR processing will be done on it, 
 unless the `-force` option is present.
+
+**NOTA**: The `-transcribe` option implies an implicit `PAGE` step, hence a `-step` option is not 
+compatible with the `-transcribe` option (unless it specifies the compatible but useless `PAGE` 
+value).
+
+### `-transcribe`
+
+Specifies to process all valid sheets of the book (or just the valid sheets specified explicitly)
+until the `PAGE` step and then reduce the book score(s).
+
+As for the `-step` option, if the `-force`option is present, the sheets will be re-processed from
+their BINARY state.
+
+**NOTA**: `-transcribe` is incompatible with any `-step` option (unless step value is `PAGE`).
 
 ### `--`
 
