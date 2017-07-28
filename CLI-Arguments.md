@@ -28,19 +28,15 @@ Launching Audiveris with a `-help` argument will just display something like:
 
     Options:
      -batch                                 : Run with no graphic user interface
-                                              (default: false)
-     -export                                : Export MusicXML (default: false)
+     -export                                : Export MusicXML
      -force                                 : Force step/transcribe re-processing
-                                              (default: false)
      -help                                  : Display general help then stops
-                                              (default: true)
      -option key=value                      : Define an application constant
      -output <output-folder>                : Define base output folder
-     -print                                 : Print out book (default: false)
+     -print                                 : Print out book
      -run <qualified-class-name>            : Run provided class on valid sheets
-     -sample                                : Sample all book symbols (default:
-                                              false)
-     -save                                  : Save book (default: false)
+     -sample                                : Sample all book symbols
+     -save                                  : Save book
      -sheets int[]                          : Select specific sheets numbers and
                                               ranges (like 2-5)
      -step [LOAD | BINARY | SCALE | GRID |  : Define a specific processing step
@@ -49,7 +45,7 @@ Launching Audiveris with a `-help` argument will just display something like:
      CUE_BEAMS | TEXTS | MEASURES | CHORDS     
      | CURVES | SYMBOLS | LINKS | RHYTHMS      
      | PAGE]                                   
-     -transcribe                            : Transcribe whole book (default: false)
+     -transcribe                            : Transcribe whole book
 
     Input file extensions:
        .omr        : book file
