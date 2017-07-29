@@ -185,8 +185,7 @@ If a sheet has already reached this desired step, then no OMR processing will be
 unless the `-force` option is present.
 
 **NOTA**: The `-transcribe` option implies an implicit `PAGE` step, hence a `-step` option is not 
-compatible with the `-transcribe` option (unless it specifies the compatible but useless `PAGE` 
-value).
+compatible with the `-transcribe` option (unless its value is `PAGE`).
 
 ### `-transcribe`
 
