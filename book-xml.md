@@ -74,7 +74,7 @@ Page ID: rank (counted from 1) of this page within the sheet.
 This optional boolean attribute indicates that the page is a movement start
 (this can be automatically detected when its first system is indented).
 
-###page.`delta-measure-id`
+### page.`delta-measure-id`
 Increase of measure IDs during this page.
 
 <!-- score -->
