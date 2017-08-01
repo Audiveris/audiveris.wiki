@@ -52,3 +52,7 @@ arguments. And no argument should have a heading or trailing space.
 Similarly, JVM arguments can also be provided via the `gradle` launch, using a 
 `-PjvmLineArgs=...` construction.
 
+For example, to use 3 gigabytes of memory:
+
+    $> gradle run -PjvmLineArgs=-Xmx3g
+
