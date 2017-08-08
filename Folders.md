@@ -8,6 +8,11 @@ purpose:
 * [User folders](#user-folders)
     * [Config folder](#config-folder)
     * [Data folder](#data-folder)
+    * [Log folder](#log-folder)
+* [User folders locations](#user-folders-locations)
+    * [Windows](#windows)
+    * [Linux](#linux)
+    * [Mac](#mac)
 
 ## Development folder
 
@@ -48,21 +53,14 @@ While a **developer** could modify or add material in the *development* folder, 
 point of view, both the *development* folder and the *installation* folder should be considered as
 **read-only** locations.
 
-Then, for any file that a user would have full control upon, the Audiveris application offers by 
-default two dedicated locations:
+Then, for any file that a user would have full control upon, the Audiveris application defines by 
+default three dedicated locations:
 
-* a *config* folder meant for user configuration information,
-* a *data* folder for any other kind of user data.
+* a *`config`* folder meant for user configuration information,
+* a *`data`* folder for any other kind of user data,
+* a *`log`* folder for Audiveris log files.
 
 ### Config folder
-
-OS-dependent location:
-
-* WINDOWS: **`%APPDATA%\Roaming\AudiverisLtd\Audiveris\config`**   
-  which translates as `C:\Users\your-name\AppData\Roaming\AudiverisLtd\Audiveris\config`
-* LINUX: **`~/.config/AudiverisLtd/Audiveris`**   
-  which translates as `/home/your-name/.config/AudiverisLtd/Audiveris` 
-* MAC_OS_X: ???
 
 Content:
 
@@ -73,28 +71,60 @@ Content:
 
 ### Data folder
 
-OS-dependent location:
-
-* WINDOWS: **`%APPDATA%\Roaming\AudiverisLtd\Audiveris\data`**  
-  which translates as `C:\Users\your-name\AppData\Roaming\AudiverisLtd\Audiveris\data`
-* LINUX: **`~/.local/share/AudiverisLtd/Audiveris`**   
-  which translates as `/home/your-name/.local/share/AudiverisLtd/Audiveris` 
-* MAC_OS_X: ???
-
 Content:
 
-* **`output/`** folder.
+* **`output`** folder.
 This is the default output **base** folder. 
 We call it a *base*, because all the outputs of a given input `myScore.pdf` are 
 stored in a dedicated `myScore/` sub-folder of this output base.  
 This default output base can be superseded by:
-    * the use of `-output` my-specific-base option on the command line,
+    * the use of `-output` "my-specific-base" option on the command line,
     * the customization of application constant `org.audiveris.omr.sheet.BookManager.baseFolder`
 
-* **`train/`** folder.
+* **`train`** folder.
 This is where user-initiated sampling and classifier training store their data.
 
 * etc...
+
+### Log folder
+
+Content:
+
+Just the log files written by runs of Audiveris application. 
+
+The name of a log file is based on current date and time, formatted as "yyyyMMdd'T'HHmm", resulting
+in file name such as `20170804T075002.log`
+
+## User folders locations
+
+### Windows
+
+Windows defines a user environment variable **APPDATA** which generally translates as
+`C:\Users\your-name\AppData`.
+
+* `config`: **`%APPDATA%\Roaming\AudiverisLtd\audiveris\config`**
+* `data`: **`%APPDATA%\Roaming\AudiverisLtd\audiveris\data`**
+* `log`: **`%APPDATA%\Roaming\AudiverisLtd\audiveris\log`**
+
+### Linux
+
+If your Linux environment supports the **XDG** specifications, user folders will preferably use the 
+proper XDG environment variables. Otherwise they will be defined with respect to your home folder.
+
+* `config`: **`${XDG_CONFIG_HOME}/AudiverisLtd/audiveris`**   
+    fall-back: **`~/.config/AudiverisLtd/audiveris`**
+* `data`: **`${XDG_DATA_HOME}/AudiverisLtd/audiveris`**   
+    fall-back: **`~/.local/share/AudiverisLtd/audiveris`**
+* `log`: **`${XDG_CACHE_HOME}/AudiverisLtd/audiveris/log`**   
+    fall-back: **`~/.cache/AudiverisLtd/audiveris/log`**
+
+### Mac
+
+On Mac, Audiveris user folders are defined with respect to your home environment.
+
+* `config`: **`${HOME}/Library/Application Support/AudiverisLtd/audiveris`**
+* `data`: **`${HOME}/Library/AudiverisLtd/audiveris/data`**
+* `log`: **`${HOME}/Library/AudiverisLtd/audiveris/log`**
 
 <!-- Links -->
 [Clone, Build & Run]:       Installation#clone-build--run
