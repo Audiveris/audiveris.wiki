@@ -10,6 +10,8 @@ We recommend to read this [Atlassian Tutorial], entitled "Comparing Workflows", 
 clearly 4 different Git workflows.
 
 For Audiveris, we have chosen to follow the one named [Gitflow Workflow].
+What follows is a summary for Audiveris users, please refer to [Gitflow Workflow] for the original
+detailed presentation.
 
 It is best depicted by the following diagram stolen from Atlassian web site
 (the minor difference is that we prefer "development" branch rather than "develop").
@@ -19,7 +21,8 @@ It is best depicted by the following diagram stolen from Atlassian web site
 
 This approach makes a heavy use of short-living branches (for features, releases, hotfixes) 
 off of two permanent branches: **master** and **development**.
-The main principles are as follows:
+
+* Permanent branches:    
 
 1. The **master** branch stores the official release history.
 No development is done there.
@@ -27,18 +30,24 @@ All commits in **master** are tagged with a version number.
 
 2. The **development** branch serves as an integration branch for features.
 
-3. Any new feature is developed is a separate ***feature*** branch, named as the feature, 
-created off of the **development** branch.
-Any ***feature*** branch will finally be merged into the **development** branch and then deleted.
+* Temporary branches:    
 
-4. At key points in development process, a ***release*** branch, named as the release, is created
+1. Any new feature is developed in a separate ***feature*** branch, named as the feature, 
+created off of the **development** branch.
+Any ***feature*** branch will eventually be merged into the **development** branch and then 
+deleted.
+
+2. At key points in development process, a ***release*** branch, named as the release, is created
 off of the **development** branch, to hold the release preparation work.
 When the release is ready, the ***release*** branch is merged into both **master** and 
-**development** branches, and then deleted.
+**development** branches.
+The **master** is tagged with the precise release number.
+The branch is then deleted.
 
-5. To quickly patch production releases, a ***hotfix*** branch can be created off of the **master**
-branch. When completed, it must be merged into both **master** and **development**, and the 
-**master** should be tagged with an updated version number.
+3. To quickly patch production releases, a ***hotfix*** branch properly named can be created off 
+of the **master** branch.
+When completed, it must be merged into both **master** and **development**, and the **master**
+should be tagged with an updated version number.
 The branch is then deleted.
 
 ## Main Git commands
@@ -104,9 +113,11 @@ The branch is then deleted.
 
     git checkout master
     git merge export-npe
+    git push
 
     git checkout development
     git merge export-npe
+    git push
 
     git branch -d export-npe
 
