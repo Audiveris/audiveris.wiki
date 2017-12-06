@@ -128,7 +128,13 @@ The branch is then deleted.
     git tag -a 5.0.1 -m "Small description for the hotfix" master
     git push --tags
 
-## Other Git commands found useful
+## Other Git commands we found useful
+
+#### To pull and merge with local commits
+
+In current branch, save local commits apart, pull remote commits if any, then merge with local ones
+
+    git pull --rebase
 
 #### To make git ignore chmod changes
 
