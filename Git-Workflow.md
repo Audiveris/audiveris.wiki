@@ -9,7 +9,7 @@ And for us as well, if can be used as a memory help! :smirk:
 We recommend to read this [Atlassian Tutorial], entitled "Comparing Workflows", which explains very
 clearly 4 different Git workflows.
 
-For Audiveris, we have chosen to follow the one named [Gitflow Workflow].
+For Audiveris, we have chosen these 4 Git workflows the one named [Gitflow Workflow].
 What follows is a summary for Audiveris users, please refer to [Gitflow Workflow] for the original
 detailed presentation.
 
