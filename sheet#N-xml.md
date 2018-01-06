@@ -95,8 +95,6 @@ The following **alphabetical** index provides a direct access by *element* name:
 [chord-syllable],
 [chord-tuplet],
 [chord-wedge],
-[chords@beam],
-[chords@hook],
 [clef],
 [clef@header],
 [clef-key],
@@ -242,15 +240,15 @@ exception of Inter elements and Relation elements which are ordered alphabetical
 `inters` and `relations` containers respectively.
 
 | Sheet structure
-| :-- |
-|   [picture]
-|   |   [tables]
-|   [scale]
-|   |   [line](#scale-line)
-|   |   [interline]
-|   |   [small-interline]
-|   |   [beam](#scale-beam)
-|   |   [stem](#scale-stem)
+| :-- | :-- | :-- | :-- | :-- | :-- |
+|   [picture] |
+|   |   [tables] |
+|   [scale] |
+|   |   [line](#scale-line) |
+|   |   [interline] |
+|   |   [small-interline] |
+|   |   [beam](#scale-beam) |
+|   |   [stem](#scale-stem) |
 |   [skew]
 |   [page]
 |   |   [logical-part]
@@ -367,58 +365,6 @@ exception of Inter elements and Relation elements which are ordered alphabetical
 |   [glyph-index]
 |   |   [glyph]
 
-
-## <a name="inter"></a>Inter
-
-Note: The vast majority of elements refer to the `Inter` interface and are in fact sub-classes of
-the `AbstractInter` class.
-This is the reason why we start the description of all elements by this one and present here the
-common characteristics of all `Inter` elements.
-
-An [Inter class] instance formalizes an interpretation of a glyph (or a location in the sheet)
-as some musical object. 
-`Inter` is just an interface and many classes implements `Inter`.
-
-**Important design remark**: All inter instances are defined under the [inters] element
-in the sheet/page/system/[sig] hierarchy, where they appear under their own name.
-There is **no inter definition outside the sig**, inter elements are only referenced via their
-ID, for example:
-
-* from a [relation] element to reference the source and the target inters
-* from a non-inter element such as a [staff]/[notes] list.
-
-children:
-[bounds]
-
-### inter.`id`
-This ID attribute is the rank of the inter instance within the sheet inter index.
-### inter.`grade`
-This is the value, between 0.0 and 1.0, assigned to the *intrinsic* quality of the interpretation.
-### inter.`ctx-grade`
-This is the value, between 0.0 and 1.0, assigned to the *contextual* quality, which depends on the
-(intrinsic) grade, possibly augmented by the contribution of supporting elements nearby.
-### inter.`frozen`
-If present, this attribute signals that the interpretation cannot be challenged any more. 
-### inter.`manual`
-If present, this attribute signals that the interpretation was created manually by the user. 
-### inter.`staff`
-If present, this attribute is the reference of the containing staff.
-For some Inters, such as `beam` or `stem`, there is not always a unique containing staff.
-### inter.`glyph`
-If present, this attribute is the reference of the underlying glyph.
-Not all Inters have an underlying glyph clearly defined.
-
-## <a name="bounds"></a>[inter]/bounds
-Every inter has a bounding box, specified in pixels with respect to the top-left corner of the sheet
-
-### bounds.`x`
-Integer abscissa of box left side
-### bounds.`y`
-Integer ordinate of box top side
-### bounds.`width`
-Integer box width
-### bounds.`height`
-Integer box height
 
 ## <a name="sheet"></a>sheet
 This is the global wrapping element for a [Sheet class].
@@ -1200,7 +1146,61 @@ children:
 [inters],
 [relations]
 
+## <a name="inter"></a>Inter
+
+Note: The vast majority of elements refer to the `Inter` interface and are in fact sub-classes of
+the `AbstractInter` class.
+This is the reason why we start the description of all elements by this one and present here the
+common characteristics of all `Inter` elements.
+
+An [Inter class] instance formalizes an interpretation of a glyph (or a location in the sheet)
+as some musical object. 
+`Inter` is just an interface and many classes implements `Inter`.
+
+children:
+[bounds]
+
+### inter.`id`
+This ID attribute is the rank of the inter instance within the sheet inter index.
+### inter.`grade`
+This is the value, between 0.0 and 1.0, assigned to the *intrinsic* quality of the interpretation.
+### inter.`ctx-grade`
+This is the value, between 0.0 and 1.0, assigned to the *contextual* quality, which depends on the
+(intrinsic) grade, possibly augmented by the contribution of supporting elements nearby.
+### inter.`frozen`
+If present, this attribute signals that the interpretation cannot be challenged any more. 
+### inter.`manual`
+If present, this attribute signals that the interpretation was created manually by the user. 
+### inter.`staff`
+If present, this attribute is the reference of the containing staff.
+For some Inters, such as `beam` or `stem`, there is not always a unique containing staff.
+### inter.`glyph`
+If present, this attribute is the reference of the underlying glyph.
+Not all Inters have an underlying glyph clearly defined.
+
+## <a name="bounds"></a>[inter]/bounds
+Every inter has a bounding box, specified in pixels with respect to the top-left corner of the sheet
+
+### bounds.`x`
+Integer abscissa of box left side
+### bounds.`y`
+Integer ordinate of box top side
+### bounds.`width`
+Integer box width
+### bounds.`height`
+Integer box height
+
 ## <a name="inters"></a>[sheet]/[page]/[system]/[sig]/inters
+This element is a wrapper for all inters defined in the sig.
+
+**Important design remark**: All inter instances are defined under this [inters] element
+in the sheet/page/system/[sig] hierarchy, where they appear under their own name.
+There is **no inter definition outside the sig**, inter elements are only referenced via their
+ID, for example:
+
+* from a [relation] element to reference the source and the target inters
+* from a non-inter element such as a [staff]/[notes] list.
+
 All inters provide the common [inter](#inter) attributes (`glyph`, `grade`, `ctx-grade`,
 `frozen`, `staff` and `id`) and `bounds` sub-element.
 There is thus no need to replicate these descriptions for each element, except where any special 
@@ -2498,8 +2498,6 @@ ___
 [chord-syllable]:       #chord-syllable
 [chord-tuplet]:         #chord-tuplet
 [chord-wedge]:          #chord-wedge
-[chords@beam]:          #beam-chords
-[chords@hook]:          #hook-chords
 [clef]:                 #clef
 [clefs]:                #clefs
 [clef@header]:          #header-clef
@@ -2641,8 +2639,8 @@ ___
 [time-top-bottom]:      #time-top-bottom
 [time-whole]:           #time-whole
 [top]:                  #stem-top
+[tuplet]:               #tuplet
 [tuplets]:              #tuplets
-[tuplet@measure]:       #measure-tuplet
 [value@slots]:          #slots-value
 [value@tables]:         #tables-value
 [voice]:                #voice
