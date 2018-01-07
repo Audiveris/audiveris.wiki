@@ -121,10 +121,10 @@ These definitions are presented separately in the [inter definitions](#inter-def
 |   |   |   [free-glyphs]
 |   |   |   [sig]
 |   |   |   |   [inters]
-|   |   |   |   | *([definitions](#inter-definitions))*
+|   |   |   |   | *([inter definitions](#inter-definitions))*
 |   |   |   |   [relations]
 |   |   |   |   |   [relation]
-|   |   |   |   |   | *([definitions](#relation-definitions))*
+|   |   |   |   |   | *([relation definitions](#relation-definitions))*
 |   [glyph-index]
 |   |   [glyph]
 
@@ -2068,6 +2068,9 @@ Support [ChordPedalRelation class] between a chord and a pedal item (either star
 ## <a name="chord-sentence"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-sentence
 Support [ChordSentenceRelation class] between a chord and a sentence (direction).
 
+## <a name="chord-stem"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-stem
+[ChordStemRelation class] relation between a (head) chord and a stem.
+
 ## <a name="chord-syllable"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-syllable
 Support [ChordSyllableRelation class] between a chord and a lyric item (syllable).
 
@@ -2211,6 +2214,7 @@ The following **alphabetical** index provides a direct access by *element* name:
 [chord-name-relation],
 [chord-pedal],
 [chord-sentence],
+[chord-stem],
 [chord-syllable],
 [chord-tuplet],
 [chord-wedge],
@@ -2616,6 +2620,7 @@ ___
 [ChordOrnamentRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordOrnamentRelation.java
 [ChordPedalRelation class]:         ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordPedalRelation.java
 [ChordSentenceRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordSentenceRelation.java
+[ChordStemRelation class]:          ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordStemRelation.java
 [ChordSyllableRelation class]:      ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordSyllableRelation.java
 [ChordTupletRelation class]:        ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordTupletRelation.java
 [ChordWedgeRelation class]:         ../blob/master/src/main/org/audiveris/omr/sig/relation/ChordWedgeRelation.java
