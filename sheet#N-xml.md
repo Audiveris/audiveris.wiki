@@ -239,8 +239,8 @@ The elements are presented here in the order they appear in the sheet xml docume
 exception of Inter elements and Relation elements which are ordered alphabetically within their
 `inters` and `relations` containers respectively.
 
-| Sheet structure
-| :-- | :-- | :-- | :-- | :-- | :-- |
+| Sheet |     |     |     |     |     |
+| :--   | :-- | :-- | :-- | :-- | :-- |
 |   [picture] |
 |   |   [tables] |
 |   [scale] |
@@ -288,7 +288,7 @@ exception of Inter elements and Relation elements which are ordered alphabetical
 |   |   |   [part-group]
 |   |   |   [free-glyphs]
 |   |   |   [sig]
-|   |   |   |   [inters] (presented alphabetically)
+|   |   |   |   [inters]
 |   |   |   |   |   [alter]
 |   |   |   |   |   [arpeggiato]
 |   |   |   |   |   [bar-connector]
@@ -325,7 +325,7 @@ exception of Inter elements and Relation elements which are ordered alphabetical
 |   |   |   |   |   [time-whole]
 |   |   |   |   |   [wedge]
 |   |   |   |   |   [word]
-|   |   |   |   [relations] (presented alphabetically)
+|   |   |   |   [relations]
 |   |   |   |   |   [relation]
 |   |   |   |   |   |   [alter-head]
 |   |   |   |   |   |   [augmentation]
