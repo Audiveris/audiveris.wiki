@@ -605,7 +605,6 @@ position with respect to the staff.
   <ledgers-entry index="-1">1472 1474</ledgers-entry>
   <ledgers-entry index="1">1486 1484</ledgers-entry>
 </ledgers>
-<ledgers>
 ```
 children:
 [ledgers-entry]
