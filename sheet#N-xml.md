@@ -921,6 +921,7 @@ Integer box height
 
 ## <a name="inters"></a>[sheet]/[page]/[system]/[sig]/inters
 This element is a wrapper for all inters defined in the sig.
+See [inter definitions].
 
 <!-- glyph-index -->
 
@@ -1034,19 +1035,21 @@ between the two inter instances for such ensemble/member configuration.
 
 Examples of ensemble/members are:
 
-* [HeadChordInter class] ensemble of [HeadInter class] members,
-* [RestChordInter class] ensemble of [RestInter class] member (only one),
-* [FermataInter class] ensemble of [FermataArcInter class] and [FermataDotInter class] members (a trick!),
-* [KeyInter class] ensemble of [KeyAlterInter class] members,
-* [SentenceInter class] ensemble of [WordInter class] members,
-* [LyricLineInter class] ensemble of [LyricItemInter class] members.
+* [head-chord] ensemble of [head] members,
+* [rest-chord] ensemble of [rest] member (only one),
+* [fermata] ensemble of [fermata-arc] and [fermata-dot] members (a trick!),
+* [key] ensemble of [key-alter] members,
+* [sentence] ensemble of [word] members,
+* [lyric-line] ensemble of [lyric-item] members,
+* [time-pair] ensemble of [time-number] members (numerator and denominator).
 
 All inters provide the common [inter] attributes (`glyph`, `grade`, `ctx-grade`,
 `frozen`, `staff` and `id`) and `bounds` child element.
 There is thus no need to replicate these descriptions for each element, except where any special 
 case is encountered.
 
-Index of Inter definitions: 
+Index of Inter definitions:
+
 [alter],
 [arpeggiato],
 [articulation],
@@ -1909,7 +1912,7 @@ The upper and lower lines ([Line2D class]) are defined by `l1` and `l2` child me
 Either `CRESCENDO` or `DIMINUENDO`
 
 ## <a name="word"></a>[sheet]/[page]/[system]/[sig]/[inters]/word
-[WordInter class] defines a word within a [sentence].
+[WordInter class] defines a word within a [sentence] linked via a [containment] relation.
 
 ```xml
 <word value="Voice" font="S-39" shape="TEXT" glyph="2678" grade="0.703" ctx-grade="0.703" staff="1" id="2703">
@@ -1918,7 +1921,6 @@ Either `CRESCENDO` or `DIMINUENDO`
 </word>
 <sentence font="S-39" role="PartName" shape="TEXT" grade="0.703" ctx-grade="0.703" staff="1" id="2704">
     <bounds x="235" y="605" w="92" h="29"/>
-    <words>2703</words>
 </sentence>
 ```
 See the description of more specific [lyric-item] within a [lyric-line].
@@ -1972,6 +1974,7 @@ Support relations add quality information (via a `grade` attribute, which is imp
 definitions below).
 
 Index of relation definitions:
+
 [alter-head],
 [augmentation],
 [bar-connection],
