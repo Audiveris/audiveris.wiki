@@ -613,7 +613,6 @@ children:
 ## <a name="ledgers-entry"></a>[sheet]/[page]/[system]/[part]/[staff]/[ledgers]/ledgers-entry
 There is one entry per vertical position with respect to staff, ordered by increasing index value.
 One entry is a list of references to [ledger] elements, ordered by abscissa.
-
 ### ledgers-entry.`index`
 Ledger staff-relative position: -1, -2, -3, etc above the staff and 1, 2, 3, etc below the staff
 
@@ -802,12 +801,12 @@ preceding and following measures.
 If a voice is assigned to a whole/multi rest, then this [rest-chord] is referenced by the voice, 
 and the slots table is left empty.
 
-## <a name="slots"></a>[sheet]/[page]/[system]/[part]/[measure]/[voice](#voice)/slots
+## <a name="slots"></a>[sheet]/[page]/[system]/[part]/[measure]/[voice]/slots
 Map that provides chord information for each time slot.
-## <a name="slots-entry"></a>[sheet]/[page]/[system]/[part]/[measure]/[voice](#voice)/[slots](#slots)/entry
-## <a name="slots-key"></a>[sheet]/[page]/[system]/[part]/[measure]/[voice](#voice)/[slots](#slots)/[entry](#slots-entry)/key
+## <a name="slots-entry"></a>[sheet]/[page]/[system]/[part]/[measure]/[voice](#voice)/[slots]/entry
+## <a name="slots-key"></a>[sheet]/[page]/[system]/[part]/[measure]/[voice]/[slots]/[entry](#slots-entry)/key
 Slot ID within measure stack
-## <a name="slots-value"></a>[sheet]/[page]/[system]/[part]/[measure]/[voice](#voice)/[slots](#slots)/[entry](#slots-entry)/value
+## <a name="slots-value"></a>[sheet]/[page]/[system]/[part]/[measure]/[voice]/[slots]/[entry](#slots-entry)/value
 this instance of [SlotVoice class] defines which chord represents the voice in given slot, and how.
 ### value.`chord`
 Reference of chord (head-chord or rest-chord).
@@ -1043,7 +1042,7 @@ Examples of ensemble/members are:
 * [SentenceInter class] ensemble of [WordInter class] members,
 * [LyricLineInter class] ensemble of [LyricItemInter class] members.
 
-All inters provide the common [inter](#inter) attributes (`glyph`, `grade`, `ctx-grade`,
+All inters provide the common [inter] attributes (`glyph`, `grade`, `ctx-grade`,
 `frozen`, `staff` and `id`) and `bounds` child element.
 There is thus no need to replicate these descriptions for each element, except where any special 
 case is encountered.
@@ -1148,7 +1147,7 @@ line of a staff.
 </barline>
 ```
 A barline contains a child element, named `median`, which defines the (rather vertical) median line
-of the beam, by means of the top and bottom points of this median line.
+of the barline, by means of the top and bottom points of this median line.
 
 ### bar.`staff-end`
 Optional attribute to indicate whether this barline is a staff end.
@@ -1160,7 +1159,7 @@ Measured value (as a double) of barline width
 
 ## <a name="bar-connector"></a>[sheet]/[page]/[system]/[sig]/[inters]/bar-connector
 [BarConnectorInter class] defines a concrete connector between two physical [BarlineInter class] 
-instances (see [bar](#bar).
+instances (see [barline].
 Remember that the [BarlineInter class] refers only to the vertical segment of a (potentially very long)
 vertical barline, as limited by staff height. A connector is simply the portion from one staff to
 the staff below.
@@ -1200,6 +1199,7 @@ There is no related `staff`, because a beam may be "shared" between two staves.
 
 Note there is no underlying `glyph` defined for a `beam` (or `beam-hook`), the area is handled as
 a parallelogram.
+
 A beam definition contains a `median` child element, which defines the (more or less horizontal)
 median line of the beam, via the left and right median points.
 ### beam.`height`
@@ -1219,7 +1219,7 @@ Always `BEAM`
     </median>
 </beam-hook>
 ```
-Same elements and attribute as [beam](#beam), except for `shape` attribute.
+Same elements and attribute as [beam], except for `shape` attribute.
 ### beam-hook.`shape`
 Always `BEAM_HOOK`
 
@@ -1265,20 +1265,20 @@ Always `BRACKET`
 [BracketConnectorInter class] defines a concrete vertical connector between two instances of 
 [BracketInter class] instances, just like a `BarConnector` between two `Barline` instances.
 
-Same elements and attributes as [bar-connector](#bar-connector), except `shape` attribute set to 
+Same elements and attributes as [bar-connector], except `shape` attribute set to 
 `BRACKET_CONNECTOR`.
 
 ## <a name="breath-mark"></a>[sheet]/[page]/[system]/[sig]/[inters]/breath-mark
-[BreathMarkInter class] defined a breath mark (similar to a comma above a staff).
+[BreathMarkInter class] defines a breath mark (shaped as a comma) above a staff.
 
 ## <a name="caesura"></a>[sheet]/[page]/[system]/[sig]/[inters]/caesura
-[CaesuraInter class] defined a caesura (shaped as //) above a staff.
+[CaesuraInter class] defines a caesura (shaped as //) above a staff.
 
 ## <a name="chord-name"></a>[sheet]/[page]/[system]/[sig]/[inters]/chord-name
 [ChordNameInter class] defines a chord name indication, such as "F#m7", generally located above a 
 staff and aligned with a head chord.
 
-This is a subclass of more general [word](#word), refer to it for word-level attributes and elements.
+This is a subclass of more general [word], refer to it for word-level attributes and elements.
 
 NOTA: Though fully defined here in this documentation, chord names are not yet detected by Audiveris
 OMR which today considers them as plain words.
@@ -1314,21 +1314,21 @@ One of:
     MAJOR_13_TH;
     MINOR_13_TH;
 
-## <a name="root"></a>[sheet]/[page]/[system]/[sig]/[inters]/[chord-name](#chord-name)/root
+## <a name="root"></a>[sheet]/[page]/[system]/[sig]/[inters]/[chord-name]/root
 Root note of the chord.
 ### root.`step`
 One of `A`, `B`, `C`, `D`, `E`, `F`, `G`
 ### root.`alter`
 Optional alteration value: 1 for sharp, -1 for flat
 
-## <a name="bass"></a>[sheet]/[page]/[system]/[sig]/[inters]/[chord-name](#chord-name)/bass
+## <a name="bass"></a>[sheet]/[page]/[system]/[sig]/[inters]/[chord-name]/bass
 Bass note of the chord, if any.
 ### bass.`step`
 One of `A`, `B`, `C`, `D`, `E`, `F`, `G`
 ### bass.`alter`
 Optional alteration value: 1 for sharp, -1 for flat
 
-## <a name="degree"></a>[sheet]/[page]/[system]/[sig]/[inters]/[chord-name](#chord-name)/degree
+## <a name="degree"></a>[sheet]/[page]/[system]/[sig]/[inters]/[chord-name]/degree
 Degree information if any (there may be several elements).
 ### degree.`value`
 nth value of the degree, with respect to the chord root.
@@ -1476,7 +1476,7 @@ An instance of [HeadInter class] (standard heads) found in staff.
 ```
 
 children:
-[pivot](#pivot)
+[pivot]
 
 ### head.`anchor`
 Defines the kind of anchor used for template, one of:
@@ -1523,8 +1523,7 @@ split.
 
 ## <a name="key"></a>[sheet]/[page]/[system]/[sig]/[inters]/key
 [KeyInter class] describes a key signature.
-The [key-alter](#key-alter) members of this ensemble are linked via a [containment](#containment)
-relation.
+The [key-alter] members of this ensemble are linked via a [containment] relation.
 ```xml
 <key fifths="3" grade="0.961" frozen="true" ctx-grade="0.992" staff="1" id="193">
   <bounds x="471" y="546" w="60" h="89"/>
@@ -1536,7 +1535,7 @@ A non-zero integer value, from -7 for 7 flats to 7 for 7 sharps.
 ## <a name="key-alter"></a>[sheet]/[page]/[system]/[sig]/[inters]/key-alter
 An alteration sign ([KeyAlterInter class]), either a flat or a sharp (natural sign is not yet handled 
 in a key signature).
-The containing [key](#key) ensemble is linked via a [containment](#containment) relation.
+The containing [key] ensemble is linked via a [containment] relation.
 ```xml
 <key-alter pitch="-4" shape="SHARP" glyph="173" grade="0.74" frozen="true" ctx-grade="0.96" staff="1" id="190">
   <bounds x="471" y="555" w="18" h="52"/>
@@ -1704,7 +1703,7 @@ other chords) and which is linked via a [containment] relation.
 ## <a name="sentence"></a>[sheet]/[page]/[system]/[sig]/[inters]/sentence
 [SentenceInter class] is a horizontal sequence of words, linked by [containment] relations.
 
-See more specific subclasses: [lyric-line](#lyric-line) and [chord-name](#chord-name).
+See more specific subclasses: [lyric-line] and [chord-name].
 
 ```xml
 <word value="DICHTERLIEBE," font="SC-58" shape="TEXT" glyph="2681" grade="0.628" ctx-grade="0.628" staff="1" id="2699">
@@ -1723,11 +1722,8 @@ See more specific subclasses: [lyric-line](#lyric-line) and [chord-name](#chord-
     <bounds x="973" y="163" w="601" h="52"/>
 </sentence>
 ```
-
-children:
-[words](#words)
 ### sentence.`font`
-The *averaged*  font among line words. See font description in [word](#word).
+The *averaged*  font among line words. See font description in [word].
 ### sentence.`role`
 Refines the sentence role as one of:
 
@@ -1774,13 +1770,13 @@ Note there is no `staff` attribute for a stem, because it may embrace two staves
 </stem>
 ```
 
-## <a name="stem-top"></a>[sheet]/[page]/[system]/[sig]/[inters]/[stem](#stem)/top
+## <a name="stem-top"></a>[sheet]/[page]/[system]/[sig]/[inters]/[stem]/top
 Top point ([Point2D class])
 ### top.`x`
 Abscissa (double)
 ### top.`y`
 Ordinate (double)
-## <a name="stem-bottom"></a>[sheet]/[page]/[system]/[sig]/[inters]/[stem](#stem)/bottom
+## <a name="stem-bottom"></a>[sheet]/[page]/[system]/[sig]/[inters]/[stem]/bottom
 Bottom point ([Point2D class])
 ### bottom.`x`
 Abscissa (double)
@@ -1817,7 +1813,7 @@ Reference of slur (in previous system of the same page) which extends this slur.
 ### slur.`right-extension`
 Reference of slur (in next system of the same page) which extends this slur.
 
-## <a name="curve"></a>[sheet]/[page]/[system]/[part]/[slur](#slur)/curve
+## <a name="curve"></a>[sheet]/[page]/[system]/[part]/[slur]/curve
 The underlying bézier curve for the slur.
 ### curve.`x1`
 Abscissa of starting point
@@ -1838,7 +1834,7 @@ Ordinate of ending point
 
 ## <a name="time-number"></a>[sheet]/[page]/[system]/[sig]/[inters]/time-number
 One element for each number ([TimeNumberInter class]) within a [time-pair] signature
-which is linked via a [containment](#containment) relation.
+which is linked via a [containment] relation.
 ```xml
 <number side="TOP" value="3" shape="TIME_FOUR" glyph="253" grade="0.797" frozen="true" ctx-grade="0.952" staff="1" id="254">
   <bounds x="444" y="796" w="25" h="32"/>
@@ -1914,7 +1910,7 @@ The upper and lower lines ([Line2D class]) are defined by `l1` and `l2` child me
 Either `CRESCENDO` or `DIMINUENDO`
 
 ## <a name="word"></a>[sheet]/[page]/[system]/[sig]/[inters]/word
-[WordInter class] defines a word within a [sentence](#sentence).
+[WordInter class] defines a word within a [sentence].
 
 ```xml
 <word value="Voice" font="S-39" shape="TEXT" glyph="2678" grade="0.703" ctx-grade="0.703" staff="1" id="2703">
@@ -1926,10 +1922,10 @@ Either `CRESCENDO` or `DIMINUENDO`
     <words>2703</words>
 </sentence>
 ```
-See the description of more specific [lyric-item](#lyric-item) within a [lyric-line](#lyric-line).
+See the description of more specific [lyric-item] within a [lyric-line].
 
 children:
-[location](#word-location)
+[location]
 
 ### word.`value`
 The UTF-8 string value of the word.
@@ -1953,7 +1949,7 @@ The field separator ("-") , between `attributes` and `size` fields, is present o
 ### word.`shape`
 Always `TEXT`
 
-## <a name="word-location"></a>[sheet]/[page]/[system]/[sig]/[inters]/[word](#word)/location
+## <a name="location"></a>[sheet]/[page]/[system]/[sig]/[inters]/[word]/location
 Location of word start within sheet.
 ### location.`x`
 Integer abscissa of word
@@ -2443,7 +2439,7 @@ ___
 [line@scale]:           #scale-line
 [line@lines]:           #lines-line
 [lines]:                #lines
-[location]:             #word-location
+[location]:             #location
 [logical-part]:         #logical-part
 [lyric-item]:           #lyric-item
 [lyric-line]:           #lyric-line
