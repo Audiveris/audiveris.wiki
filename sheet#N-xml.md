@@ -41,7 +41,7 @@ Here is an example abstract (truncated at `system` level):
 </sheet>
 ```
 
-## Structuring of this document
+## Content
 
 This reference documentation goes through the whole list of *elements* and *attributes* that can be
 found in an "sheet#N.xml" file of an Audiveris project:
@@ -51,193 +51,25 @@ found in an "sheet#N.xml" file of an Audiveris project:
 
 All elements descriptions are presented naturally in the same order as these elements appear in a
 typical "sheet#N.xml" file.
-For a direct access to any element, you can use:
+For a direct access, you can use:
 
-*   The [elements alphabetical index](#elements-alphabetical-index)
-*   The [elements location map](#elements-location-map)
-
-## <a name="elements-alphabetical-index"></a>Elements Alphabetical Index
-
-The following **alphabetical** index provides a direct access by *element* name:
-
-[alter],
-[alter-head],
-[arpeggiato],
-[articulation],
-[augmentation],
-[augmentation-dot],
-[barline],
-[barlines],
-[bar-connection],
-[bar-connector],
-[bar-group],
-[bass],
-[beam@scale],
-[beam],
-[beam-group],
-[beam-head],
-[beam-hook],
-[beams@head-chord],
-[beams@small-chord],
-[beams],
-[beam-stem],
-[bottom],
-[brace],
-[bracket],
-[bracket-connector],
-[chord-arpeggiato],
-[chord-articulation],
-[chord-dynamics],
-[chord-name],
-[chord-name-relation],
-[chord-pedal],
-[chord-sentence],
-[chord-syllable],
-[chord-tuplet],
-[chord-wedge],
-[clef],
-[clef@header],
-[clef-key],
-[curve],
-[degree],
-[dot-fermata],
-[double-dot],
-[dynamics],
-[ending],
-[ending-bar],
-[ending-sentence],
-[entry@slots],
-[entry@tables],
-[exclusion],
-[extension-point@beam],
-[extension-point@flag],
-[extension-point@head],
-[fermata],
-[fermata-arc],
-[fermata-bar],
-[fermata-chord],
-[fermata-dot],
-[fermata-note],
-[fingering],
-[flag],
-[flag-stem],
-[free-glyphs],
-[fret],
-[glyph],
-[glyph-index],
-[head],
-[head-chord],
-[head-head],
-[head-stem],
-[header],
-[inter],
-[inters],
-[interline],
-[key@slots],
-[key@tables],
-[key],
-[key@header],
-[key-alter],
-[key-alters],
-[l1],
-[l2],
-[ledger],
-[ledgers],
-[ledgers-entry],
-[left-barline@measure],
-[left-barline@part],
-[left-leg],
-[line@ending],
-[line@scale],
-[line@lines],
-[lines],
-[location],
-[logical-part],
-[lyric-item],
-[lyric-line],
-[lyric-lines],
-[marker],
-[measure],
-[median@bar],
-[median@connector],
-[median@beam],
-[mid-barline],
-[no-exclusion],
-[notes@head-chord],
-[notes@rest-chord],
-[notes@small-chord],
-[ornament],
-[p1@bar],
-[p1@connector],
-[p1@beam],
-[p1@ending-line],
-[p1@left-leg],
-[p2@bar],
-[p2@connector],
-[p2@beam],
-[p2@ending-line],
-[p2@left-leg],
-[page],
-[part],
-[part-group],
-[pedal],
-[picture],
-[pivot],
-[plucking],
-[point],
-[relation],
-[relations],
-[repeat-dot],
-[repeat-dot-bar],
-[repeat-dot-pair],
-[rest],
-[rest-chord],
-[right-barline],
-[right-leg],
-[root],
-[run-table],
-[scale],
-[sentence],
-[sheet],
-[sig],
-[skew],
-[slot],
-[slots],
-[slur],
-[slur-head],
-[slurs],
-[small-beam],
-[small-chord],
-[small-flag],
-[small-interline],
-[stack],
-[staff],
-[staff-barline],
-[stem@scale],
-[stem],
-[stem-alignment],
-[system],
-[tables],
-[time@header],
-[time-number],
-[time-pair],
-[time-top-bottom],
-[time-whole],
-[top],
-[tuplet],
-[value@slots],
-[value@tables],
-[voice],
-[wedge],
-[word],
-[words]
+1.  [Elements map](#elements-map)
+2.  [Sheet structure](#sheet-structure)
+3.  [Inter definitions](#inter-definitions)
+4.  [Relation definitions](#relation-definitions)
+5.  [Elements index](#elements-index)
 
 
-## <a name="elements-location-map"></a>Elements Location Map
+# Elements Map
 
-The elements are presented here in the order they appear in the sheet xml document, with the 
-exception of Inter elements and Relation elements which are ordered alphabetically within their
-`inters` and `relations` containers respectively.
+To ease user browsing, the main elements of any sheet xml document are presented in this map using
+the same order as in the xml stream.
+
+An important exception is the definitions of **Inter** elements and **Relation** elements,
+because they are numerous and are all direct child elements of sig/[inters] and sig/[relations]
+containers respectively.
+These definitions are presented separately in the [inter definitions](#inter-definitions) and
+[relation definitions](#relation-definitions) sections, using alphabetical order.
 
 | Sheet |     |     |     |     |     |
 | :--   | :-- | :-- | :-- | :-- | :-- |
@@ -289,85 +121,23 @@ exception of Inter elements and Relation elements which are ordered alphabetical
 |   |   |   [free-glyphs]
 |   |   |   [sig]
 |   |   |   |   [inters]
-|   |   |   |   |   [alter]
-|   |   |   |   |   [arpeggiato]
-|   |   |   |   |   [bar-connector]
-|   |   |   |   |   [beam]
-|   |   |   |   |   [beam-hook]
-|   |   |   |   |   [brace]
-|   |   |   |   |   [bracket]
-|   |   |   |   |   [bracket-connector]
-|   |   |   |   |   [breath-mark]
-|   |   |   |   |   [caesura]
-|   |   |   |   |   [chord-name]
-|   |   |   |   |   [clef]
-|   |   |   |   |   [dynamics]
-|   |   |   |   |   [ending]
-|   |   |   |   |   [fermata]
-|   |   |   |   |   [fingering]
-|   |   |   |   |   [fret]
-|   |   |   |   |   [key-alter]
-|   |   |   |   |   [key]
-|   |   |   |   |   [lyric-item]
-|   |   |   |   |   [lyric-line]
-|   |   |   |   |   [marker]
-|   |   |   |   |   [ornament]
-|   |   |   |   |   [pedal]
-|   |   |   |   |   [plucking]
-|   |   |   |   |   [repeat-dot]
-|   |   |   |   |   [sentence]
-|   |   |   |   |   [small-beam]
-|   |   |   |   |   [small-chord]
-|   |   |   |   |   [small-flag]
-|   |   |   |   |   [stem]
-|   |   |   |   |   [time-number]
-|   |   |   |   |   [time-pair]
-|   |   |   |   |   [time-whole]
-|   |   |   |   |   [wedge]
-|   |   |   |   |   [word]
+|   |   |   |   | *([definitions](#inter-definitions))*
 |   |   |   |   [relations]
 |   |   |   |   |   [relation]
-|   |   |   |   |   |   [alter-head]
-|   |   |   |   |   |   [augmentation]
-|   |   |   |   |   |   [bar-connection]
-|   |   |   |   |   |   [bar-group]
-|   |   |   |   |   |   [beam-head]
-|   |   |   |   |   |   [beam-stem]
-|   |   |   |   |   |   [chord-arpeggiato]
-|   |   |   |   |   |   [chord-articulation]
-|   |   |   |   |   |   [chord-dynamics]
-|   |   |   |   |   |   [chord-name](#chord-name-relation)
-|   |   |   |   |   |   [chord-ornament]
-|   |   |   |   |   |   [chord-pedal]
-|   |   |   |   |   |   [chord-sentence]
-|   |   |   |   |   |   [chord-stem]
-|   |   |   |   |   |   [chord-syllable]
-|   |   |   |   |   |   [chord-tuplet]
-|   |   |   |   |   |   [chord-wedge]
-|   |   |   |   |   |   [clef-key]
-|   |   |   |   |   |   [containment]
-|   |   |   |   |   |   [double-dot]
-|   |   |   |   |   |   [ending-bar]
-|   |   |   |   |   |   [ending-sentence]
-|   |   |   |   |   |   [exclusion]
-|   |   |   |   |   |   [fermata-bar]
-|   |   |   |   |   |   [flag-stem]
-|   |   |   |   |   |   [head-head]
-|   |   |   |   |   |   [head-stem]
-|   |   |   |   |   |   [key-alters]
-|   |   |   |   |   |   [marker-bar]
-|   |   |   |   |   |   [no-exclusion]
-|   |   |   |   |   |   [repeat-dot-bar]
-|   |   |   |   |   |   [repeat-dot-pair]
-|   |   |   |   |   |   [slur-head]
-|   |   |   |   |   |   [stem-alignment]
-|   |   |   |   |   |   [time-top-bottom]
+|   |   |   |   |   | *([definitions](#relation-definitions))*
 |   [glyph-index]
 |   |   [glyph]
 
+<!-- Sheet structure -->
 
-## <a name="sheet"></a>sheet
-This is the global wrapping element for a [Sheet class].
+# Sheet structure
+
+This section goes through all elements contained within the `sheet` root element of the XML file
+(with the exception of all inter and relation elements, which are listed in 
+[inter definitions](#inter-definitions) and [relation definitions](#relation-definitions) sections)
+
+## sheet
+This is the global root element for a [Sheet class].
 
 children:
 [picture],
@@ -741,7 +511,7 @@ Boolean value to indicate that this staff has a smaller height that others.
 This happens when two populations of staff heights have been detected by the SCALE step.
 
 ## <a name="lines"></a>[sheet]/[page]/[system]/[part]/[staff]/lines
-Element `lines` is a wrapper for the (generally 5) `line` sub-elements.
+Element `lines` is a wrapper for the (generally 5) `line` child elements.
 
 children:
 [line](#lines-line)
@@ -981,7 +751,8 @@ Optional list of references to all the [clef] inters contained in this measure, 
 Optional list of references to the [key] inters contained in this measure, at most one per staff.
 
 ## <a name="times"></a>[sheet]/[page]/[system]/[part]/[measure]/times
-Optional list of references to the [time] inters contained in this measure, one per staff.
+Optional list of references to the time inters ([time-whole] or [time-pair]) contained in this
+measure, one per staff.
 
 ## <a name="head-chords"></a>[sheet]/[page]/[system]/[part]/[measure]/head-chords
 List of references to the [head-chord] inters in this measure.
@@ -1064,46 +835,6 @@ See description of [sentence] attributes.
 The (1-based) number of this line within the part lyric lines, ordered vertically.
 ### lyric-line.`role`
 Always `Lyrics`
-
-## <a name="slur"></a>[sheet]/[page]/[system]/[part]/slur
-[SlurInter class] represents a slur (or a tie) interpretation.
-```xml
-<slur above="true" right-extension="3120" shape="SLUR" glyph="3021" grade="0.683" ctx-grade="0.901" id="3022">
-    <bounds x="2176" y="688" w="220" h="34"/>
-    <curve x1="2176" y1="721" ctrlx1="2241.6" ctrly1="677.3" ctrlx2="2329.7" ctrly2="676.7" x2="2395" y2="721"/>
-</slur>
-<slur above="false" tie="true" shape="SLUR" glyph="3026" grade="0.65" ctx-grade="0.924" id="3027">
-    <bounds x="784" y="1082" w="234" h="18"/>
-    <curve x1="784" y1="1082" ctrlx1="847" ctrly1="1104.4" ctrlx2="954.8" ctrly2="1104.9" x2="1017" y2="1082"/>
-</slur>
-```
-### slur.`above`
-Boolean telling whether the slur goes above or below the embraced heads.
-### slur.`tie`
-Boolean to indicate a tie, rather than a plain slur.
-### slur.`left-extension`
-Reference of slur (in previous system of the same page) which extends this slur.
-### slur.`right-extension`
-Reference of slur (in next system of the same page) which extends this slur.
-
-## <a name="curve"></a>[sheet]/[page]/[system]/[part]/[slur](#slur)/curve
-The underlying bézier curve for the slur.
-### curve.`x1`
-Abscissa of starting point
-### curve.`y1`
-Ordinate of starting point
-### curve.`ctrlx1`
-Abscissa of first control point
-### curve.`ctrly1`
-Ordinate of first control point
-### curve.`ctrlx2`
-Abscissa of second control point
-### curve.`ctrly2`
-Ordinate of second control point
-### curve.`x2`
-Abscissa of ending point
-### curve.`y2`
-Ordinate of ending point
 
 <!-- free-glyphs -->
 
@@ -1192,1173 +923,6 @@ Integer box height
 
 ## <a name="inters"></a>[sheet]/[page]/[system]/[sig]/inters
 This element is a wrapper for all inters defined in the sig.
-
-**Important design remark**: All inter instances are defined under this [inters] element
-in the sheet/page/system/[sig] hierarchy, where they appear under their own name.
-There is **no inter definition outside the sig**, inter elements are only referenced via their
-ID, for example:
-
-* from a [relation] element to reference the source and the target inters
-* from a non-inter element such as a [staff]/[notes] list.
-
-All inters provide the common [inter](#inter) attributes (`glyph`, `grade`, `ctx-grade`,
-`frozen`, `staff` and `id`) and `bounds` sub-element.
-There is thus no need to replicate these descriptions for each element, except where any special 
-case is encountered.
-
-## <a name="alter"></a>[sheet]/[page]/[system]/[sig]/[inters]/alter
-[AlterInter class] defines an isolated alteration sign (as opposed to a key alter).
-
-### alter.`pitch`
-Vertical pitch position on the staff.
-### alter.`shape`
-One of:
-
-    FLAT
-    NATURAL
-    SHARP
-    DOUBLE_SHARP
-    DOUBLE_FLAT
-
-## <a name="arpeggiato"></a>[sheet]/[page]/[system]/[sig]/[inters]/arpeggiato
-[ArpeggiatoInter class] defines the arpeggiato notation along the heads of a chord.
-### arpeggiato.`shape`
-Always `ARPEGGIATO`
-
-## <a name="articulation"></a>[sheet]/[page]/[system]/[sig]/[inters]/articulation
-[ArticulationInter class] defines an articulation related to a chord.
-
-### articulation.`shape`
-One of:
-
-    ACCENT
-    MARCATO
-    STACCATISSIMO
-    STACCATO
-    TENUTO
-
-## <a name="augmentation-dot"></a>[sheet]/[page]/[system]/[sig]/[inters]/augmentation-dot
-[AugmentationDotInter class] defines a dot interpreted as an augmentation symbol linked (via an 
-instance of [AugmentationRelation class]) to each potentially augmented entity: note (head or rest)
-or other augmentation dot.
-
-## <a name="barline"></a>[sheet]/[page]/[system]/[sig]/[inters]/barline
-This element represents the physical barline portion ([BarlineInter class]) between top line and bottom 
-line of a staff.
-
-```xml
-<barline staff-end="LEFT" width="4" shape="THIN_BARLINE" glyph="7" grade="0.8" ctx-grade="0.944" staff="1" id="8">
-    <bounds x="375" y="581" w="4" h="75"/>
-    <median>
-        <p1 x="376.5" y="581"/>
-        <p2 x="376.5" y="656"/>
-    </median>
-</barline>
-```
-children:
-[median](#bar-median)
-
-### bar.`staff-end`
-Optional attribute to indicate whether this barline is a staff end.
-Value is either `LEFT` or `RIGHT`.
-### bar.`width`
-Measured value (as a double) of barline width
-### bar.`shape`
-`THIN_BARLINE` or `THICK_BARLINE`
-
-## <a name="bar-median"></a>[sheet]/[page]/[system]/[sig]/[inters]/[barline]/median
-Definition of median segment ([Line2D class]) of the barline
-
-children:
-[p1](#bar-p1),
-[p2](#bar-p2)
-
-## <a name="bar-p1"></a>[sheet]/[page]/[system]/[sig]/[inters]/[barline]/[median](#bar-median)/p1
-Top middle point ([Point2D class])
-### p1.`x`
-Abscissa (double)
-### p1.`y`
-Ordinate (double)
-
-## <a name="bar-p2"></a>[sheet]/[page]/[system]/[sig]/[inters]/[barline]/[median](#bar-median)/p2
-Bottom middle point ([Point2D class])
-### p2.`x`
-Abscissa (double)
-### p2.`y`
-Ordinate (double)
-
-## <a name="bar-connector"></a>[sheet]/[page]/[system]/[sig]/[inters]/bar-connector
-[BarConnectorInter class] defines a concrete connector between two physical [BarlineInter class] 
-instances (see [bar](#bar).
-Remember that the [BarlineInter class] refers only to the vertical segment of a (potentially very long)
-vertical barline, as limited by staff height. A connector is simply the portion from one staff to
-the staff below.
-
-```xml
-<bar-connector width="4" shape="THIN_CONNECTOR" grade="0.8" ctx-grade="0.8" id="85">
-    <bounds x="375" y="656" w="4" h="150"/>
-    <median>
-        <p1 x="376.5" y="656"/>
-        <p2 x="376.5" y="806"/>
-    </median>
-</bar-connector>
-```
-children:
-[median](#connector-median)
-
-Note there is of course no related `staff`.
-There is no underlying `glyph` either but a rather vertical parallelogram is used instead. 
-
-### bar-connector.`width`
-Measured value (as a double) of connector width
-### bar-connector.`shape`
-`THIN_CONNECTOR` or `THICK_CONNECTOR`
-
-## <a name="connector-median"></a>[sheet]/[page]/[system]/[sig]/[inters]/[bar-connector](#bar-connector)/median
-Definition of rather vertical median segment ([Line2D class]) of the connector.
-
-children:
-[p1](#connector-p1),
-[p2](#connector-p2)
-
-## <a name="connector-p1"></a>[sheet]/[page]/[system]/[sig]/[inters]/[bar-connector](#bar-connector)/[median](#connector-median)/p1
-Top middle point ([Point2D class])
-### p1.`x`
-Abscissa (double)
-### p1.`y`
-Ordinate (double)
-
-## <a name="connector-p2"></a>[sheet]/[page]/[system]/[sig]/[inters]/[bar-connector](#bar-connector)/[median](#connector-median)/p2
-Bottom middle point ([Point2D class])
-### p2.`x`
-Abscissa (double)
-### p2.`y`
-Ordinate (double)
-
-## <a name="bracket"></a>[sheet]/[page]/[system]/[sig]/[inters]/bracket
-[BracketInter class] defines a *portion of* a bracket which is a vertical segment, 
-often rather thick, with serifs on each vertical end.
-
-NOTA: Today, Audiveris recognizes a `Bracket` as such only if it embraces more than one staff.
-
-```xml
-<bracket kind="TOP" width="5.0" shape="BRACKET" glyph="5" grade="0.800" staff="1" id="6">
-    <bounds x="392" y="318" w="5" h="51"/>
-    <median>
-        <p1 x="394.0" y="318.0"/>
-        <p2 x="394.0" y="369.0"/>
-    </median>
-</bracket>
-```
-Same elements and attributes of [bar](#bar) except for `shape` set as `BRACKET`.
-### bracket.`kind`
-Based on number of serif's (for the staff portion at hand only). It's one of:  
-
-        TOP     // Serif on top of bracket portion
-        BOTH    // Serif's on both ends of bracket portion
-        BOTTOM  // Serif on bottom of bracket portion
-        NONE    // No serif at all (for this portion)
-### bracket.`shape`
-Always `BRACKET`
-
-## <a name="bracket-connector"></a>[sheet]/[page]/[system]/[sig]/[inters]/bracket-connector
-[BracketConnectorInter class] defines a concrete vertical connector between two instances of 
-[BracketInter class] instances, just like a `BarConnector` between two `Barline` instances.
-
-Same elements and attributes as [bar-connector](#bar-connector), except `shape` attribute set to 
-`BRACKET_CONNECTOR`.
-
-## <a name="beam"></a>[sheet]/[page]/[system]/[sig]/[inters]/beam
-[BeamInter class] defines a beam linked to several stems (at least one on each horizontal side, plus
-perhaps others in the middle). See also [beam-hook].
-```xml
-<beam height="9.1" shape="BEAM" grade="0.664" ctx-grade="0.964" id="1072">
-    <bounds x="789" y="941" w="195" h="48"/>
-    <median>
-        <p1 x="789" y="983.4"/>
-        <p2 x="983" y="946.5"/>
-    </median>
-</beam>
-```
-Note there is no underlying `glyph` defined for a `beam` (or `beam-hook`), the area is handled as
-a parallelogram.
-There is no related `staff` either, because a beam may be "shared" between two staves.
-### beam.`height`
-Vertical thickness (as a double) of beam.
-### beam.`shape`
-Always `BEAM`
-
-## <a name="beam-median"></a>[sheet]/[page]/[system]/[sig]/[inters]/[beam](#beam)/median
-Definition of (rather horizontal) median segment ([Line2D class]) of the beam.
-
-children:
-[p1](#beam-p1),
-[p2](#beam-p2)
-
-## <a name="beam-p1"></a>[sheet]/[page]/[system]/[sig]/[inters]/[beam](#beam)/[median](#beam-median)/p1
-Left center point ([Point2D class])
-### p1.`x`
-Abscissa (double)
-### p1.`y`
-Ordinate (double)
-
-## <a name="beam-p2"></a>[sheet]/[page]/[system]/[sig]/[inters]/[beam](#beam)/[median](#beam-median)/p2
-Right center point ([Point2D class])
-### p2.`x`
-Abscissa (double)
-### p2.`y`
-Ordinate (double)
-
-## <a name="beam-hook"></a>[sheet]/[page]/[system]/[sig]/[inters]/beam-hook
-[BeamHookInter class] defines a (short) beam linked to a stem on only one side.
-
-```xml
-<beam-hook height="9.0" shape="BEAM_HOOK" grade="0.652" ctx-grade="0.885" id="972">
-    <bounds x="1812" y="787" w="17" h="11"/>
-    <median>
-        <p1 x="1812.0" y="792.0"/>
-        <p2 x="1828.0" y="792.0"/>
-    </median>
-    <chords>3274</chords>
-</beam-hook>
-```
-Same elements and attribute as [beam](#beam), except for `shape` attribute.
-Note that the `chords` element contains just the reference to a single chord.
-### beam-hook.`shape`
-Always `BEAM_HOOK`
-
-## <a name="brace"></a>[sheet]/[page]/[system]/[sig]/[inters]/brace
-[BraceInter class] defines a curly brace on the left side of staves, embracing 2 or more staves, to
-define either a part or a group.
-
-```xml
-<brace shape="BRACE" glyph="1" grade="0.8" ctx-grade="0.8" id="2">
-    <bounds x="347" y="806" w="18" h="301"/>
-</brace>
-```
-### brace.`shape`
-Always `BRACE`
-
-## <a name="chord-name"></a>[sheet]/[page]/[system]/[sig]/[inters]/chord-name
-[ChordNameInter class] defines a chord name indication, such as "F#m7", generally located above a 
-staff and aligned with a head chord.
-
-This is a subclass of more general [word](#word), refer to it for word-level attributes and elements.
-
-NOTA: Though fully defined here in this documentation, chord names are not yet detected by Audiveris
-OMR which today considers them as plain words.
-
-children:
-[root](#root),
-[bass](#bass),
-[degree](#degree)
-
-### chord-name.`kind`
-One of:  
-
-    MAJOR               // the default
-    MINOR                   
-    AUGMENTED               
-    DIMINISHED              
-    DOMINANT                
-    MAJOR_SEVENTH           
-    MINOR_SEVENTH           
-    DIMINISHED_SEVENTH      
-    AUGMENTED_SEVENTH       
-    HALF_DIMINISHED         
-    MAJOR_MINOR             
-    MAJOR_SIXTH             
-    MINOR_SIXTH             
-    DOMINANT_NINTH          
-    MAJOR_NINTH;
-    MINOR_NINTH;
-    DOMINANT_11_TH;
-    MAJOR_11_TH;
-    MINOR_11_TH;
-    DOMINANT_13_TH;
-    MAJOR_13_TH;
-    MINOR_13_TH;
-
-## <a name="root"></a>[sheet]/[page]/[system]/[sig]/[inters]/[chord-name](#chord-name)/root
-Root note of the chord.
-
-### root.`step`
-One of `A`, `B`, `C`, `D`, `E`, `F`, `G`
-
-### root.`alter`
-Optional alteration value: 1 for sharp, -1 for flat
-
-## <a name="bass"></a>[sheet]/[page]/[system]/[sig]/[inters]/[chord-name](#chord-name)/bass
-Bass note of the chord, if any.
-
-### bass.`step`
-One of `A`, `B`, `C`, `D`, `E`, `F`, `G`
-
-### bass.`alter`
-Optional alteration value: 1 for sharp, -1 for flat
-
-## <a name="degree"></a>[sheet]/[page]/[system]/[sig]/[inters]/[chord-name](#chord-name)/degree
-Degree information if any (there may be several elements).
-
-### degree.`value`
-nth value of the degree, with respect to the chord root.
-### degree.`alter`
-Optional alteration value: 1 for sharp, -1 for flat
-### degree.`type`
-Operation: `ADD`, `ALTER` or `SUBTRACT` 
-### degree.`text`
-Specific text display for degree operation, if any.
-
-## <a name="clef"></a></a>[sheet]/[page]/[system]/[sig]/[inters]/clef
-This element represents a Clef ([ClefInter class]) candidate.
-
-```xml
-  <clef kind="TREBLE" pitch="0.1" shape="G_CLEF" glyph="148" grade="0.796" frozen="true" ctx-grade="0.958" staff="1" id="149">
-    <bounds x="399" y="550" w="49" h="139"/>
-  </clef>
-```
-
-### clef.`kind`
-`TREBLE`, `BASS`, `ALTO`, `TENOR` or `PERCUSSION`
-### clef.`pitch`
-Vertical pitch position on the staff.
-In a 5-line staff, 0 is mid line, -4 top line, +4 bottom line
-### clef.`shape`
-Shape of the clef: `G_CLEF`, `G_CLEF_8VA`, `G_CLEF_8VB`, `C_CLEF`, `F_CLEF`, `F_CLEF_8VA`, 
-`F_CLEF_8VB` or `PERCUSSION_CLEF`
-
-
-## <a name="dynamics"></a>[sheet]/[page]/[system]/[sig]/[inters]/dynamics
-[DynamicsInter class] defines a dynamics indication (forte, piano, ...)
-
-```xml
-<dynamics shape="DYNAMICS_P" glyph="3670" grade="0.799" ctx-grade="0.799" staff="4" id="3832">
-    <bounds x="736" y="1395" w="38" h="33"/>
-</dynamics>
-```
-### dynamics.`shape`
-One of:
-
-    DYNAMICS_P
-    DYNAMICS_PP
-    DYNAMICS_MP
-    DYNAMICS_F
-    DYNAMICS_FF
-    DYNAMICS_MF
-    DYNAMICS_FP
-    DYNAMICS_SF
-    DYNAMICS_SFZ
-
-## <a name="ending"></a>[sheet]/[page]/[system]/[sig]/[inters]/ending
-[EndingInter class] defines an ending indication. It is made of a horizontal segment above a staff,
-with a vertical leg on the left, and an optional vertical leg on the right.
-
-```xml
-<ending shape="ENDING" grade="0.747" ctx-grade="0.747" id="3673">
-    <bounds x="1469" y="1564" w="411" h="2"/>
-    <left-leg>
-        <p1 x="1466.9" y="1563"/>
-        <p2 x="1466.8" y="1630"/>
-    </left-leg>
-    <line>
-        <p1 x="1469" y="1564"/>
-        <p2 x="1879" y="1565"/>
-    </line>
-    <right-leg>
-        <p1 x="1881.8" y="1563"/>
-        <p2 x="1882.1" y="1627"/>
-    </right-leg>
-</ending>
-```
-
-children:
-[left-leg](#left-leg),
-[line](#ending-line),
-[right-leg](#right-leg)
-
-### ending.`shape`
-Always `ENDING`
-
-## <a name="left-leg">   </a>[sheet]/[page]/[system]/[sig]/[inters]/[ending](#ending)/left-leg
-Defines the vertical leg, implemented by [Line2D class] on left side of ending line.
-
-children:
-[p1](#left-leg-p1),
-[p2](#left-leg-p2)
-
-## <a name="left-leg-p1"></a>[sheet]/[page]/[system]/[sig]/[inters]/[ending](#ending)/[left-leg](#left-leg)/p1
-Top point of leg ([Point2D class])
-### p1.`x`
-Abscissa (double)
-### p1.`y`
-Ordinate (double)
-
-## <a name="left-leg-p2"></a>[sheet]/[page]/[system]/[sig]/[inters]/[ending](#ending)/[left-leg](#left-leg)/p2
-Bottom point of leg ([Point2D class])
-### p2.`x`
-Abscissa (double)
-### p2.`y`
-Ordinate (double)
-
-## <a name="ending-line"></a>[sheet]/[page]/[system]/[sig]/[inters]/[ending](#ending)/line
-Defines the horizontal ending line, implemented by [Line2D class].
-
-children:
-[p1](#ending-line-p1),
-[p2](#ending-line-p2)
-
-## <a name="ending-line-p1"></a>[sheet]/[page]/[system]/[sig]/[inters]/[ending](#ending)/[line](#ending-line)/p1
-Left point of ending line ([Point2D class])
-### p1.`x`
-Abscissa (double)
-### p1.`y`
-Ordinate (double)
-
-## <a name="ending-line-p2"></a>[sheet]/[page]/[system]/[sig]/[inters]/[ending](#ending)/[line](#ending-line)/p2
-Right point of ending line ([Point2D class])
-### p2.`x`
-Abscissa (double)
-### p2.`y`
-Ordinate (double)
-
-## <a name="right-leg"></a>[sheet]/[page]/[system]/[sig]/[inters]/[ending](#ending)/right-leg
-Optional element for a vertical leg on right side of ending line, similar to [left-leg](#left-leg).
-
-## <a name="fermata-arc"></a>[sheet]/[page]/[system]/[sig]/[inters]/fermata-arc
-[FermataArcInter class] defines an arc considered as part of a fermata.
-
-## <a name="fermata-dot"></a>[sheet]/[page]/[system]/[sig]/[inters]/fermata-dot
-[FermataDotInter class] defines a dot considered as part of a fermata.
-
-## <a name="fermata"></a>[sheet]/[page]/[system]/[sig]/[inters]/fermata
-[FermataInter class] defines a `fermata` sign, above or below a staff, composed of an arc and a dot.
-```xml
-<fermata arc="4708" dot="4747" shape="FERMATA" grade="0.949" ctx-grade="0.988" staff="11" id="4751">
-    <bounds x="1973" y="2595" w="49" h="29"/>
-</fermata>
-```
-### fermata.`arc`
-ID of fermata arc.
-### fermata.`dot`
-ID of fermata dot.
-### fermata.`shape`
-Either `FERMATA` or `FERMATA_BELOW`
-
-## <a name="fingering"></a>[sheet]/[page]/[system]/[sig]/[inters]/fingering
-[FingeringInter class] gives fingering indication, typically for guitar left-hand.
-
-## <a name="flag"></a>[sheet]/[page]/[system]/[sig]/[inters]/flag
-[FlagInter class] defines a compound of one or several flags (since they are often tightly 
-intermixed). 
-```xml
-<flag shape="FLAG_2_UP" glyph="4371" grade="0.693" frozen="true" ctx-grade="0.86" staff="3" id="4557">
-    <bounds x="761" y="814" w="22" h="50"/>
-</flag>
-```
-### flag.`shape`
-One of:
-
-    FLAG_1      // Single flag down
-    FLAG_1_UP   // Single flag up
-    FLAG_2      // Double flag down
-    FLAG_2_UP   // Double flag up
-    FLAG_3      // Triple flag down
-    FLAG_3_UP   // Triple flag up
-    FLAG_4      // Quadruple flag down
-    FLAG_4_UP   // Quadruple flag up
-    FLAG_5      // Quintuple flag down
-    FLAG_5_UP   // Quintuple flag up
-
-## <a name="fret"></a>[sheet]/[page]/[system]/[sig]/[inters]/fret
-[FretInter class] gives fret number indication, typically for guitar left-hand.
-
-<!-- head -->
-
-## <a name="head"></a>[sheet]/[page]/[system]/[sig]/[inters]/head
-An instance of [HeadInter class] (standard heads) found in staff.
-
-```xml
-<head anchor="RIGHT_STEM" pitch="-5" shape="NOTEHEAD_BLACK" glyph="1470" grade="0.603" frozen="true" ctx-grade="0.833" staff="2" id="1471">
-    <bounds x="1154" y="787" w="23" h="20"/>
-    <pivot x="1176" y="797"/>
-</head>
-```
-
-children:
-[pivot](#pivot)
-
-### head.`anchor`
-Defines the kind of anchor used for template, one of:
-
-    CENTER            // area center
-    MIDDLE_LEFT       // X at symbol left abscissa, Y at middle
-    TOP_LEFT_STEM     // X at symbol left stem, Y at high stem ordinate
-    LEFT_STEM         // X at symbol left stem, Y at middle
-    BOTTOM_LEFT_STEM  // X at symbol left stem, Y at low stem ordinate
-    TOP_RIGHT_STEM    // X at symbol right stem, Y at high stem ordinate
-    RIGHT_STEM        // X at symbol right stem, Y at middle
-    BOTTOM_RIGHT_STEM // X at symbol right stem, Y at low stem ordinate
-
-### head.`mirror`
-Indicates that this head inter is mirrored with another head inter.
-(see [mirrored](https://github.com/Audiveris/audiveris-v5/wiki/Main-Concepts#mirrored))
-### head.`pitch`
-Vertical pitch position on the staff.
-In a 5-line staff, 0 is mid line, -4 top line, +4 bottom line
-### head.`shape`
-One of:
-
-    NOTEHEAD_BLACK
-    NOTEHEAD_VOID
-    WHOLE_NOTE
-    NOTEHEAD_BLACK_SMALL
-    NOTEHEAD_VOID_SMALL
-    WHOLE_NOTE_SMALL
-    BREVE               // not yet implemented
-
-## <a name="pivot"></a>[sheet]/[page]/[system]/[sig]/[inters]/[head]/pivot
-Pivot point ([Point class]) chosen for template.
-### pivot.`x`
-Integer abscissa of pivot
-### pivot.`y`
-Integer ordinate of pivot
-
-## <a name="key"></a>[sheet]/[page]/[system]/[sig]/[inters]/key
-[KeyInter class] describes a key signature.
-The [key-alter](#key-alter) members of this ensemble are linked via a [containment](#containment)
-relation.
-```xml
-<key fifths="3" grade="0.961" frozen="true" ctx-grade="0.992" staff="1" id="193">
-  <bounds x="471" y="546" w="60" h="89"/>
-</key>
-```
-### key.`fifths`
-A non-zero integer value, from -7 for 7 flats to 7 for 7 sharps.
-
-## <a name="head-chord"></a>[sheet]/[page]/[system]/[sig]/[inters]/head-chord
-This instance of [HeadChordInter class] defines a chord of one or several standard head(s) which
-are linked to this head-chord by a [containment] relation.
-The head-chord may also have a [stem], linked via a [chord-stem] relation.
-
-In a chord, all notes are assumed to have the same duration. Otherwise, the chord should be further
-split.
-
-## <a name="key-alter"></a>[sheet]/[page]/[system]/[sig]/[inters]/key-alter
-An alteration sign ([KeyAlterInter class]), either a flat or a sharp (natural sign is not yet handled 
-in a key signature).
-The containing [key](#key) ensemble is linked via a [containment](#containment) relation.
-```xml
-<key-alter pitch="-4" shape="SHARP" glyph="173" grade="0.74" frozen="true" ctx-grade="0.96" staff="1" id="190">
-  <bounds x="471" y="555" w="18" h="52"/>
-</key-alter>
-```
-### key-alter.`pitch`
-Vertical pitch position on the staff.
-### key-alter.`shape`
-`FLAT` or `SHARP`
-
-## <a name="ledger"></a>[sheet]/[page]/[system]/[sig]/[inters]/ledger
-One instance of ([LedgerInter class]) per ledger.
-```xml
-<ledger shape="LEDGER" glyph="1471" grade="0.774" ctx-grade="0.774" staff="6" id="1472">
-  <bounds x="501" y="1466" w="35" h="5"></bounds>
-</ledger>
-```
-### ledger.`shape`
-Always `LEDGER`
-
-## <a name="lyric-item"></a>[sheet]/[page]/[system]/[sig]/[inters]/lyric-item
-[LyricItemInter class] defines the smallest item within a lyric line.
-It is a subclass of [WordInter class].
-
-```xml
-<lyric-item kind="Syllable" syllabic="SINGLE" value="Im" font="S-42" shape="TEXT" glyph="2730" grade="0.733" ctx-grade="0.733" staff="4" id="2747">
-    <bounds x="747" y="1557" w="45" h="27"/>
-    <location x="747" y="1584"/>
-</lyric-item>
-<lyric-item kind="Syllable" syllabic="BEGIN" value="Wun" font="S-40" shape="TEXT" glyph="2734" grade="0.701" ctx-grade="0.701" staff="4" id="2748">
-    <bounds x="833" y="1557" w="78" h="28"/>
-    <location x="833" y="1584"/>
-</lyric-item>
-<lyric-item kind="Hyphen" value="-" font="41" shape="TEXT" glyph="2725" grade="0.796" ctx-grade="0.796" staff="4" id="2749">
-    <bounds x="978" y="1573" w="11" h="3"/>
-    <location x="978" y="1584"/>
-</lyric-item>
-<lyric-item kind="Syllable" syllabic="MIDDLE" value="der" font="S-42" shape="TEXT" glyph="2735" grade="0.699" ctx-grade="0.699" staff="4" id="2750">
-    <bounds x="1058" y="1555" w="52" h="30"/>
-    <location x="1058" y="1584"/>
-</lyric-item>
-<lyric-item kind="Hyphen" value="-" font="S-44" shape="TEXT" glyph="2726" grade="0.699" ctx-grade="0.699" staff="4" id="2751">
-    <bounds x="1111" y="1573" w="11" h="3"/>
-    <location x="1111" y="1584"/>
-</lyric-item>
-<lyric-item kind="Syllable" syllabic="END" value="schönen" font="S-41" shape="TEXT" glyph="2741" grade="0.699" ctx-grade="0.699" staff="4" id="2752">
-    <bounds x="1125" y="1555" w="132" h="30"/>
-    <location x="1125" y="1584"/>
-</lyric-item>
-```
-
-See other attributes in [word](#word).
-
-### lyric-item.`kind`
-Defines whether the item is a lyric word syllable or a special indication.
-
-One of:
-        
-        Elision
-        Extension        
-        Hyphen      // between syllables
-        Syllable
-
-### lyric-item.`syllabic`
-Only for a syllable item, this defines how the syllable fits within the containing lyric word.
-
-For example, "der" is a MIDDLE syllable in the lyric word (Wun - der - schönen).
-
-One of:
-
-        SINGLE  // Single-syllable word
-        BEGIN   // Syllable that begins a word
-        MIDDLE  // Syllable at the middle of a word
-        END     // Syllable that ends a word
-
-## <a name="marker"></a>[sheet]/[page]/[system]/[sig]/[inters]/marker
-[MarkerInter class] defines a score marker.
-### marker.`shape`
-One of:
-
-    CODA
-    SEGNO
-    DAL_SEGNO
-    DA_CAPO
-
-## <a name="ornament"></a>[sheet]/[page]/[system]/[sig]/[inters]/ornament
-[OrnamentInter class] defines a chord ornament.
-### ornament.`shape`
-One of:
-
-    TR
-    TURN
-    TURN_INVERTED
-    TURN_UP
-    TURN_SLASH
-    MORDENT
-    MORDENT_INVERTED
-    GRACE_NOTE_SLASH
-    GRACE_NOTE
-
-## <a name="pedal"></a>[sheet]/[page]/[system]/[sig]/[inters]/pedal
-[PedalInter class] defines a pedal (start) or pedal up (stop) event.
-
-```xml
-<pedal shape="PEDAL_MARK" glyph="3795" grade="0.787" ctx-grade="0.787" id="3796">
-    <bounds x="637" y="1125" w="60" h="38"/>
-</pedal>
-```
-### pedal.`shape`
-Either `PEDAL_MARK` or `PEDAL_UP_MARK`
-
-## <a name="plucking"></a>[sheet]/[page]/[system]/[sig]/[inters]/plucking
-[PluckingInter class] defines plucking indication typically for guitar right-hand.
-### plucking.`letter`
-Either 'p', 'm', 'i' or 'a'.
-
-## <a name="repeat-dot"></a>[sheet]/[page]/[system]/[sig]/[inters]/repeat-dot
-[RepeatDotInter class] defines a repeat dot (related to a barline).
-
-```xml
-<repeat-dot pitch="-1" shape="REPEAT_DOT" glyph="2318" grade="0.799" ctx-grade="0.969" staff="1" id="2434">
-    <bounds x="1274" y="356" w="11" h="10"/>
-</repeat-dot>
-<repeat-dot pitch="1" shape="REPEAT_DOT" glyph="2319" grade="0.8" ctx-grade="0.969" staff="1" id="2435">
-    <bounds x="1274" y="377" w="10" h="10"/>
-</repeat-dot>
-```
-### repeat-dot.`pitch`
--1.0 for the upper dot and +1.0 for the lower dot.
-Note that the two repeat dots in a pair support each other.
-
-<!-- rest -->
-
-## <a name="rest"></a>[sheet]/[page]/[system]/[sig]/[inters]/rest
-Defines a rest sign ([RestInter class]).
-```xml
-<rest pitch="0.5" shape="ONE_16TH_REST" glyph="3639" grade="0.8" frozen="true" ctx-grade="0.8" staff="1" id="3788">
-    <bounds x="655" y="603" w="24" h="55"/>
-</rest>
-```
-### rest.`pitch`
-Vertical pitch position on the staff.
-### rest.`shape`
-One of:
-
-    LONG_REST
-    BREVE_REST
-    WHOLE_REST
-    HALF_REST
-    QUARTER_REST
-    EIGHTH_REST
-    ONE_16TH_REST
-    ONE_32ND_REST
-    ONE_64TH_REST
-    ONE_128TH_REST
-
-## <a name="rest-chord"></a>[sheet]/[page]/[system]/[sig]/[inters]/rest-chord
-This instance of [RestChordInter class] defines a chord of just one [rest] (to be consistent with 
-other chords) and which is linked via a [containment] relation.
-
-## <a name="sentence"></a>[sheet]/[page]/[system]/[sig]/[inters]/sentence
-[SentenceInter class] is a horizontal sequence of words.
-
-See more specific subclasses: [lyric-line](#lyric-line) and [chord-name](#chord-name).
-
-```xml
-<word value="DICHTERLIEBE," font="SC-58" shape="TEXT" glyph="2681" grade="0.628" ctx-grade="0.628" staff="1" id="2699">
-    <bounds x="973" y="163" w="428" h="49"/>
-    <location x="973" y="202"/>
-</word>
-<word value="Op." font="S-59" shape="TEXT" glyph="2680" grade="0.728" ctx-grade="0.728" staff="1" id="2700">
-    <bounds x="1421" y="163" w="80" h="52"/>
-    <location x="1421" y="202"/>
-</word>
-<word value="48" font="S-58" shape="TEXT" glyph="2679" grade="0.675" ctx-grade="0.675" staff="1" id="2701">
-    <bounds x="1520" y="163" w="54" h="40"/>
-    <location x="1520" y="203"/>
-</word>
-<sentence font="SC-58" role="Number" shape="TEXT" grade="0.677" ctx-grade="0.677" staff="1" id="2702">
-    <bounds x="973" y="163" w="601" h="52"/>
-    <words>2699 2700 2701</words>
-</sentence>
-```
-
-children:
-[words](#words)
-### sentence.`font`
-The *averaged*  font among line words. See font description in [word](#word).
-### sentence.`role`
-Refines the sentence role as one of:
-
-    UnknownRole     // unknown
-    Title           // title of the opus
-    Direction       // playing instruction
-    Number          // number for this opus
-    PartName        // name for the part
-    Creator         // creator (with no precise type)
-    CreatorArranger // creator (arranger)
-    CreatorComposer // creator (composer)
-    CreatorLyricist // creator (lyricist)
-    Rights          // copyright notice
-
-Roles assigned in specific sentences subclasses:
-
-    Lyrics          // for lyric-line
-    ChordName       // for chord-name
-### sentence.`shape`
-Always `TEXT`
-
-## <a name="time-pair"></a>[sheet]/[page]/[system]/[sig]/[inters]/time-pair
-Element for a time signature defined as a pair ([TimePairInter class]) of numbers: numerator and denominator.
-```xml
-<time-pair time-rational="3/4" grade="0.798" frozen="true" ctx-grade="0.798" staff="1" id="277">
-  <bounds x="444" y="796" w="26" h="68"/>
-</time-pair>
-```
-### time-pair.`time-rational`
-Time rational value, such as *3/4* or *6/8*
-
-## <a name="time-number"></a>[sheet]/[page]/[system]/[sig]/[inters]/time-number
-One element for each number ([TimeNumberInter class]) within a [time-pair] signature
-which is linked via a [containment](#containment) relation.
-```xml
-<number side="TOP" value="3" shape="TIME_FOUR" glyph="253" grade="0.797" frozen="true" ctx-grade="0.952" staff="1" id="254">
-  <bounds x="444" y="796" w="25" h="32"/>
-</number>
-```
-```xml
-<number side="BOTTOM" value="4" shape="TIME_FOUR" glyph="249" grade="0.799" frozen="true" ctx-grade="0.952" staff="1" id="257">
-  <bounds x="445" y="832" w="25" h="32"/>
-</number>
-```
-### number.`side`
-`TOP` for numerator, `BOTTOM` for denominator.
-### number.`value`
-Integer value of the number sign.
-### number.`shape`
-One of:
-
-    TIME_ONE        //  1
-    TIME_TWO        //  2
-    TIME_THREE      //  3
-    TIME_FOUR       //  4
-    TIME_FIVE       //  5
-    TIME_SIX        //  6
-    TIME_SEVEN      //  7
-    TIME_EIGHT      //  8
-    TIME_NINE       //  9
-    TIME_TWELVE     // 12
-    TIME_SIXTEEN    // 16
-
-
-## <a name="time-whole"></a>[sheet]/[page]/[system]/[sig]/[inters]/time-whole
-Element for a whole time signature ([TimeWholeInter class])
-```xml
-<time-whole time-rational="2/4" shape="TIME_TWO_FOUR" glyph="240" grade="0.8" frozen="true" staff="1" id="241">
-  <bounds x="565" y="582" w="27" h="75"/>
-</time-whole>
-</header>
-```
-### time-whole.`time-rational`
-Time rational value, such as *3/4* or *6/8*
-### time-whole.`shape`
-Standard shape `COMMON_TIME` or `CUT_TIME`.
-Or one of predefined time combos: `TIME_FOUR_FOUR`, `TIME_TWO_TWO`, `TIME_TWO_FOUR`, 
-`TIME_THREE_FOUR`, `TIME_FIVE_FOUR`, `TIME_THREE_EIGHT` or `TIME_SIX_EIGHT`.
-
-## <a name="words">[sheet]/[page]/[system]/[sig]/[inters]/[sentence](#sentence)/words
-List of references to contained [WordInter class] instances.
-
-## <a name="word"></a>[sheet]/[page]/[system]/[sig]/[inters]/word
-[WordInter class] defines a word within a [sentence](#sentence).
-
-```xml
-<word value="Voice" font="S-39" shape="TEXT" glyph="2678" grade="0.703" ctx-grade="0.703" staff="1" id="2703">
-    <bounds x="235" y="605" w="92" h="29"/>
-    <location x="235" y="634"/>
-</word>
-<sentence font="S-39" role="PartName" shape="TEXT" grade="0.703" ctx-grade="0.703" staff="1" id="2704">
-    <bounds x="235" y="605" w="92" h="29"/>
-    <words>2703</words>
-</sentence>
-```
-See the description of more specific [lyric-item](#lyric-item) within a [lyric-line](#lyric-line).
-
-children:
-[location](#word-location)
-
-### word.`value`
-The UTF-8 string value of the word.
-### word.`font`
-Font information, formatted as: "\[`attributes`-\]`size`"
-
-`attributes` field can be any subset of:
-
-    B   (Bold)
-    I   (Italic)
-    U   (Underlined)
-    M   (Monospace)
-    S   (Serif)
-    C   (Smallcaps)
-
-`size` field is the font point size.
-
-The field separator ("-") , between `attributes` and `size` fields, is present only if the 
-`attributes` field is not empty.
-
-### word.`shape`
-Always `TEXT`
-
-## <a name="word-location"></a>[sheet]/[page]/[system]/[sig]/[inters]/[word](#word)/location
-Location of word start within sheet.
-### location.`x`
-Integer abscissa of word
-### location.`y`
-Integer *baseline* ordinate of word
-
-## <a name="small-beam"></a>[sheet]/[page]/[system]/[sig]/[inters]/small-beam
-[SmallBeamInter class] is a cue beam. Same description as [beam](#beam) but with a `SMALL_BEAM` shape.
-
-## <a name="small-chord"></a>[sheet]/[page]/[system]/[sig]/[inters]/small-chord
-This instance of [SmallChordInter class] defines a chord of one or several cue heads.
-
-children:
-[notes](#small-chord-notes),
-[beams](#small-chord-beams)
-
-### small-chord.`stem`
-Reference of chord stem, if any.
-
-## <a name="small-chord-notes"></a>[sheet]/[page]/[system]/[sig]/[inters]/[small-chord](#small-chord)/notes
-List of references of cue heads in the chord.
-
-## <a name="small-chord-beams"></a>[sheet]/[page]/[system]/[sig]/[inters]/[small-chord](#small-chord)/beams
-List of references of small beams this chord is linked to.
-
-## <a name="small-flag"></a>[sheet]/[page]/[system]/[sig]/[inters]/small-flag
-[SmallFlagInter class] is a  cue [flag](#flag).
-
-## <a name="stem"></a>[sheet]/[page]/[system]/[sig]/[inters]/stem
-[StemInter class] defines a vertical segment as a stem.
-
-Note there is no `staff` attribute for a stem, because it may embrace two staves.
-
-```xml
-<stem shape="STEM" glyph="469" grade="0.788" ctx-grade="0.934" id="2389">
-    <bounds x="677" y="766" w="2" h="70"/>
-    <top x="677.5" y="766"/>
-    <bottom x="677.5" y="835"/>
-</stem>
-```
-
-## <a name="stem-top"></a>[sheet]/[page]/[system]/[sig]/[inters]/[stem](#stem)/top
-Top point ([Point2D class])
-### top.`x`
-Abscissa (double)
-### top.`y`
-Ordinate (double)
-## <a name="stem-bottom"></a>[sheet]/[page]/[system]/[sig]/[inters]/[stem](#stem)/bottom
-Bottom point ([Point2D class])
-### bottom.`x`
-Abscissa (double)
-### bottom.`y`
-Ordinate (double)
-
-## <a name="tuplet"></a>[sheet]/[page]/[system]/[sig]/[inters]/tuplet
-[TupletInter class] represents a tuplet sign (3 or 6).
-Embraced chords are linked via [ChordTupletRelation class] instances.
-### tuplet.`shape`
-One of:
-
-    TUPLET_THREE    // 3
-    TUPLET_SIX      // 6
-
-## <a name="wedge"></a>[sheet]/[page]/[system]/[sig]/[inters]/wedge
-[WedgeInter class] defines a hairpin-shaped dynamic sign.
-```xml
-<wedge shape="CRESCENDO" grade="0.779" ctx-grade="0.779" id="3960">
-    <bounds x="981" y="2322" w="295" h="30"/>
-    <l1>
-        <p1 x="981.0" y="2337.0"/>
-        <p2 x="1275.0" y="2322.0"/>
-    </l1>
-    <l2>
-        <p1 x="981.0" y="2337.0"/>
-        <p2 x="1275.0" y="2350.0"/>
-    </l2>
-</wedge>
-```
-children:
-[l1](#l1),
-[l2](#l2)
-## wedge.`shape`
-Either `CRESCENDO` or `DIMINUENDO`
-
-## <a name="wedge-l1"></a>[sheet]/[page]/[system]/[sig]/[inters]/[wedge]/l1
-Definition of wedge upper line 
-## <a name="wedge-l2"></a>[sheet]/[page]/[system]/[sig]/[inters]/[wedge]/l2
-Definition of wedge lower line
-
-<!-- relations -->
-
-## <a name="relations"></a>[sheet]/[page]/[system]/[sig]/relations
-This is a wrapper for all relations in system SIG.
-
-## <a name="relation"></a>[sheet]/[page]/[system]/[sig]/[relations]/relation
-Defines a (directed) edge in SIG graph.
-
-Any `relation` contains an instance of a subclass of [Relation class] which further defines the 
-type of relation.
-
-Support relations add quality information (via a `grade` attribute, which is implicit in the 
-definitions below).
-
-children: 
-[alter-head],
-[augmentation],
-[bar-connection],
-[bar-group],
-[beam-head],
-[beam-stem],
-[chord-arpeggiato],
-[chord-articulation],
-[chord-dynamics],
-[chord-name](#chord-name-relation),
-[chord-pedal],
-[chord-sentence],
-[chord-syllable],
-[chord-tuplet],
-[chord-wedge],
-[clef-key],
-[dot-fermata],
-[double-dot],
-[ending-bar],
-[ending-sentence],
-[exclusion],
-[fermata-bar],
-[fermata-chord],
-[fermata-note],
-[flag-stem],
-[head-head],
-[head-stem],
-[key-alters],
-[marker-bar],
-[no-exclusion],
-[repeat-dot-bar],
-[repeat-dot-pair],
-[slur-head],
-[stem-alignment],
-[time-top-bottom]
-
-### relation.`source`
-Reference of source `Inter` instance.
-### relation.`target`
-Reference of target `Inter` instance.
-
-## <a name="alter-head"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/alter-head
-Support [AlterHeadRelation class] between an accidental alteration (sharp, flat, natural, 
-double-sharp, double-flat) and a note head.
-
-## <a name="augmentation"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/augmentation
-Support [AugmentationRelation class] between an augmentation dot and the related note (head or rest)
-instance
-
-## <a name="bar-connection"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/bar-connection
-Support [BarConnectionRelation class] between the source barline (in top staff) and the target 
-barline (in bottom staff) that indicates a connection (via a concrete connector).
-
-## <a name="bar-group"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/bar-group
-Link [BarGroupRelation class] between two consecutive barlines in a bar group.
-
-## <a name="beam-head"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/beam-head
-Support [BeamHeadRelation class] between beams and heads of similar sizes: standard beams with 
-standard heads and small beams with small heads.
-
-## <a name="beam-stem"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/beam-stem
-Support [BeamStemRelation class] based on connection between a `beam` inter and a `stem` inter.
-### beam-stem.`beam-portion`
-Tells whether the stem is on `LEFT`, `CENTER` or `RIGHT` portion of the beam.
-## <a name="beam-extension-point"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/[beam-stem]/extension-point
-Defines the beam point ([Point2D class]) with maximum extension along the logical stem.
-### extension-point.`x`
-Abscissa (as a double) of extension point
-### extension-point.`y`
-Ordinate (as a double) of extension point
-
-## <a name="chord-arpeggiato"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-arpeggiato
-Support [ChordArpeggiatoRelation class] between a (head) chord and an arpeggiato element.
-
-## <a name="chord-articulation"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-articulation
-Support [ChordArticulationRelation class] between a chord and an articulation element.
-
-## <a name="chord-dynamics"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-dynamics
-Support [ChordDynamicsRelation class] between a chord and a dynamics element.
-
-## <a name="chord-name-relation"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-name
-Support [ChordNameRelation class] between a chord and an ornament.
-
-## <a name="chord-ornament"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-ornament
-Support [ChordOrnamentRelation class] between a chord and a pedal item (either start or stop).
-
-## <a name="chord-pedal"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-pedal
-Support [ChordPedalRelation class] between a chord and a pedal item (either start or stop).
-
-## <a name="chord-sentence"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-sentence
-Support [ChordSentenceRelation class] between a chord and a sentence (direction).
-
-## <a name="chord-syllable"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-syllable
-Support [ChordSyllableRelation class] between a chord and a lyric item (syllable).
-
-## <a name="chord-tuplet"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-tuplet
-Support [ChordTupletRelation class] between a chord and a tuplet sign.
-
-## <a name="chord-wedge"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-wedge
-Support [ChordWedgeRelation class] between a chord and a wedge (crescendo or diminuendo).
-### chord-wedge.`side`
-Tells which side of the wedge is considered: `LEFT` or `RIGHT`.
-
-## <a name="clef-key"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/clef-key
-In a staff header, a `Clef` followed by a compatible `Key` signature support each other via an
-instance of [ClefKeyRelation class].
-
-## <a name="containment"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/containment
-An ensemble and its members are linked via an instance of [Containment class].
-
-## <a name="dot-fermata"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/dot-fermata
-Support [DotFermataRelation class] between a fermata dot and a fermata arc.
-
-## <a name="double-dot"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/double-dot
-Support [DoubleDotRelation class] between a second augmentation dot and a first augmentation dot 
-(case of double dot augmentation).
-
-## <a name="ending-bar"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/ending-bar
-Support [EndingBarRelation class] between an ending side and a barline.
-
-## <a name="ending-sentence"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/ending-sentence
-Support [EndingSentenceRelation class] between an ending and its related text (such as "1." or "1,2").
-
-## <a name="exclusion"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/exclusion
-[Exclusion class] is a negative relation that indicates exclusion between two possible interpretations.
-### exclusion.`cause`
-One of:
-
-    OVERLAP      // physical overlap
-    INCOMPATIBLE // some logical incompatibility
-
-## <a name="fermata-bar"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/fermata-bar
-Support [FermataBarRelation class] between a fermata and a barline.
-
-## <a name="fermata-chord"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/fermata-chord
-Support [FermataChordRelation class] between a fermata and a chord.
-
-## <a name="fermata-note"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/fermata-note
-Support [FermataNoteRelation class] between a fermata and a chord note member.
-
-## <a name="flag-stem"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/flag-stem
-Support [FlagStemRelation class] based on connection between a `flag` inter and a `stem` inter.
-
-## <a name="flag-extension-point"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/[flag-stem]/extension-point
-Defines the flag point ([Point2D class]) with maximum extension along the logical stem.
-Used to dynamically tell the kind of connection ([StemPortion class]):
-`STEM_TOP`, `STEM_MIDDLE` or `STEM_BOTTOM`.
-
-### extension-point.`x`
-Abscissa (as a double) of extension point
-### extension-point.`y`
-Ordinate (as a double) of extension point
-
-## <a name="head-head"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/head-head
-Support [HeadHeadRelation class] between two `head` inters of the same kind (black, void, small) 
-on a common `stem` inter.
-
-## <a name="head-stem"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/head-stem
-Support [HeadStemRelation class] based on connection between a note `head` inter and a `stem` inter.
-### head-stem.`head-side`
-Tells whether the stem is on `LEFT` or `RIGHT` side of the head.
-## <a name="head-extension-point"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/[head-stem]/extension-point
-Defines not the connection point but the point ([Point2D class]) with maximum extension along the 
-logical stem (this allows to determine the precise stem portion of the connection).
-### extension-point.`x`
-Abscissa (as a double) of extension point
-### extension-point.`y`
-Ordinate (as a double) of extension point
-
-## <a name="key-alters"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/key-alters
-All alter signs within a `Key` signature support each other via [KeyAltersRelation class].
-
-## <a name="marker-bar"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/marker-bar
-A [MarkerBarRelation class] represents a relation between a [marker] and a [bar].
-
-## <a name="no-exclusion"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/no-exclusion
-Dummy support [NoExclusion class] to indicate that the source and target interpretations do not 
-exclude one another.
-
-## <a name="repeat-dot-bar"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/repeat-dot-bar
-Support [RepeatDotBarRelation class] between a repeat dot and the related bar line.
-
-## <a name="repeat-dot-pair"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/repeat-dot-pair
-Support [RepeatDotPairRelation class] between two repeat dots in a vertical pair.
-
-## <a name="slur-head"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/slur-head
-Support [SlurHeadRelation class] between a slur and one of the two embraced note heads.
-### slur-head.`side`
-Tells which side of the slur is considered: `LEFT` or `RIGHT`.
-
-## <a name="stem-alignment"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/stem-alignment
-Support [StemAlignmentRelation class] telling that two stems are strongly aligned with each other 
-(because they both derive from a larger root stem) and that they share the same time slot.
-
-## <a name="time-top-bottom"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/time-top-bottom
-Support [TimeTopBottomRelation class] between a top number and a bottom number in a time signature.
-
 
 <!-- glyph-index -->
 
@@ -2452,6 +1016,1325 @@ For storage size reason, we use a vertical table if the glyph is more high than 
 horizontal table otherwise.
 
 See the general description of a run-table in [BINARY.xml](https://github.com/Audiveris/audiveris-v5/wiki/binary-xml).
+
+<!-- Inter Definitions -->
+
+# Inter Definitions
+
+**Important design remarks**: All inter instances are defined under the [inters] element
+in the sheet/page/system/[sig] hierarchy, where they appear under their own name.
+There is **no inter definition outside the sig**, inter elements are only referenced via their
+ID, for example:
+
+* from a [relation] element to reference the source and the target inters
+* from a non-inter element such as a staff/[notes] list.
+
+Except the case of the [inters] wrapper, **no inter element can appear as a child element**
+of a parent element (inter or non-inter).
+Rather than inter parent/child XML containment, we always use explicit [containment] relation
+between the two inter instances for such ensemble/member configuration.
+
+Examples of ensemble/members are:
+
+* [HeadChordInter class] ensemble of [HeadInter class] members,
+* [RestChordInter class] ensemble of [RestInter class] member (only one),
+* [FermataInter class] ensemble of [FermataArcInter class] and [FermataDotInter class] members (a trick!),
+* [KeyInter class] ensemble of [KeyAlterInter class] members,
+* [SentenceInter class] ensemble of [WordInter class] members,
+* [LyricLineInter class] ensemble of [LyricItemInter class] members.
+
+All inters provide the common [inter](#inter) attributes (`glyph`, `grade`, `ctx-grade`,
+`frozen`, `staff` and `id`) and `bounds` child element.
+There is thus no need to replicate these descriptions for each element, except where any special 
+case is encountered.
+
+Index of Inter definitions: 
+[alter],
+[arpeggiato],
+[articulation],
+[augmentation-dot],
+[barline],
+[bar-connector],
+[beam],
+[beam-hook],
+[brace],
+[bracket],
+[bracket-connector],
+[breath-mark],
+[caesura],
+[chord-name],
+[clef],
+[dynamics],
+[ending],
+[fermata],
+[fermata-arc],
+[fermata-dot],
+[fingering],
+[flag],
+[fret],
+[head],
+[head-chord],
+[key],
+[key-alter],
+[ledger],
+[lyric-item],
+[lyric-line],
+[marker],
+[ornament],
+[pedal],
+[plucking],
+[repeat-dot],
+[rest],
+[rest-chord],
+[sentence],
+[slur],
+[small-beam],
+[small-chord],
+[small-flag],
+[stem],
+[time-number],
+[time-pair],
+[time-whole],
+[wedge],
+[word]
+
+## <a name="alter"></a>[sheet]/[page]/[system]/[sig]/[inters]/alter
+[AlterInter class] defines an isolated alteration sign (as opposed to a key alter).
+
+### alter.`pitch`
+Vertical pitch position on the staff.
+### alter.`shape`
+One of:
+
+    FLAT
+    NATURAL
+    SHARP
+    DOUBLE_SHARP
+    DOUBLE_FLAT
+
+## <a name="arpeggiato"></a>[sheet]/[page]/[system]/[sig]/[inters]/arpeggiato
+[ArpeggiatoInter class] defines the arpeggiato notation along the heads of a chord.
+### arpeggiato.`shape`
+Always `ARPEGGIATO`
+
+## <a name="articulation"></a>[sheet]/[page]/[system]/[sig]/[inters]/articulation
+[ArticulationInter class] defines an articulation related to a chord.
+
+### articulation.`shape`
+One of:
+
+    ACCENT
+    MARCATO
+    STACCATISSIMO
+    STACCATO
+    TENUTO
+
+## <a name="augmentation-dot"></a>[sheet]/[page]/[system]/[sig]/[inters]/augmentation-dot
+[AugmentationDotInter class] defines a dot interpreted as an augmentation symbol linked (via an 
+instance of [AugmentationRelation class]) to each potentially augmented entity: note (head or rest)
+or other augmentation dot.
+
+## <a name="barline"></a>[sheet]/[page]/[system]/[sig]/[inters]/barline
+This element represents the physical barline portion ([BarlineInter class]) between top line and bottom 
+line of a staff.
+
+```xml
+<barline staff-end="LEFT" width="4" shape="THIN_BARLINE" glyph="7" grade="0.8" ctx-grade="0.944" staff="1" id="8">
+    <bounds x="375" y="581" w="4" h="75"/>
+    <median>
+        <p1 x="376.5" y="581"/>
+        <p2 x="376.5" y="656"/>
+    </median>
+</barline>
+```
+A barline contains a child element, named `median`, which defines the (rather vertical) median line
+of the beam, by means of the top and bottom points of this median line.
+
+### bar.`staff-end`
+Optional attribute to indicate whether this barline is a staff end.
+Value is either `LEFT` or `RIGHT`.
+### bar.`width`
+Measured value (as a double) of barline width
+### bar.`shape`
+`THIN_BARLINE` or `THICK_BARLINE`
+
+## <a name="bar-connector"></a>[sheet]/[page]/[system]/[sig]/[inters]/bar-connector
+[BarConnectorInter class] defines a concrete connector between two physical [BarlineInter class] 
+instances (see [bar](#bar).
+Remember that the [BarlineInter class] refers only to the vertical segment of a (potentially very long)
+vertical barline, as limited by staff height. A connector is simply the portion from one staff to
+the staff below.
+
+```xml
+<bar-connector width="4" shape="THIN_CONNECTOR" grade="0.8" ctx-grade="0.8" id="85">
+    <bounds x="375" y="656" w="4" h="150"/>
+    <median>
+        <p1 x="376.5" y="656"/>
+        <p2 x="376.5" y="806"/>
+    </median>
+</bar-connector>
+```
+Note there is of course no related `staff`.
+There is no underlying `glyph` either but a rather vertical parallelogram is used instead.
+
+Similarly to [barline] definition, a bar-connector uses a child element named `median`.
+
+### bar-connector.`width`
+Measured value (as a double) of connector width
+### bar-connector.`shape`
+`THIN_CONNECTOR` or `THICK_CONNECTOR`
+
+## <a name="beam"></a>[sheet]/[page]/[system]/[sig]/[inters]/beam
+[BeamInter class] defines a beam linked to several stems (at least one on each horizontal side, plus
+perhaps others in the middle). See also [beam-hook].
+```xml
+<beam height="9.1" shape="BEAM" grade="0.664" ctx-grade="0.964" id="1072">
+    <bounds x="789" y="941" w="195" h="48"/>
+    <median>
+        <p1 x="789" y="983.4"/>
+        <p2 x="983" y="946.5"/>
+    </median>
+</beam>
+```
+There is no related `staff`, because a beam may be "shared" between two staves.
+
+Note there is no underlying `glyph` defined for a `beam` (or `beam-hook`), the area is handled as
+a parallelogram.
+A beam definition contains a `median` child element, which defines the (more or less horizontal)
+median line of the beam, via the left and right median points.
+### beam.`height`
+Vertical thickness (as a double) of beam.
+### beam.`shape`
+Always `BEAM`
+
+## <a name="beam-hook"></a>[sheet]/[page]/[system]/[sig]/[inters]/beam-hook
+[BeamHookInter class] defines a (short) beam linked to a stem on only one side.
+
+```xml
+<beam-hook height="9.0" shape="BEAM_HOOK" grade="0.652" ctx-grade="0.885" id="972">
+    <bounds x="1812" y="787" w="17" h="11"/>
+    <median>
+        <p1 x="1812.0" y="792.0"/>
+        <p2 x="1828.0" y="792.0"/>
+    </median>
+</beam-hook>
+```
+Same elements and attribute as [beam](#beam), except for `shape` attribute.
+### beam-hook.`shape`
+Always `BEAM_HOOK`
+
+## <a name="brace"></a>[sheet]/[page]/[system]/[sig]/[inters]/brace
+[BraceInter class] defines a curly brace on the left side of staves, embracing 2 or more staves, to
+define either a part or a group.
+
+```xml
+<brace shape="BRACE" glyph="1" grade="0.8" ctx-grade="0.8" id="2">
+    <bounds x="347" y="806" w="18" h="301"/>
+</brace>
+```
+### brace.`shape`
+Always `BRACE`
+
+## <a name="bracket"></a>[sheet]/[page]/[system]/[sig]/[inters]/bracket
+[BracketInter class] defines a *portion of* a bracket which is a vertical segment, 
+often rather thick, with serifs on each vertical end.
+
+NOTA: Today, Audiveris recognizes a `Bracket` as such only if it embraces more than one staff.
+
+```xml
+<bracket kind="TOP" width="5.0" shape="BRACKET" glyph="5" grade="0.800" staff="1" id="6">
+    <bounds x="392" y="318" w="5" h="51"/>
+    <median>
+        <p1 x="394.0" y="318.0"/>
+        <p2 x="394.0" y="369.0"/>
+    </median>
+</bracket>
+```
+Same elements and attributes of [barline] except for `shape` and `kind`.
+### bracket.`kind`
+Based on number of serif's (for the staff portion at hand only). It's one of:  
+
+        TOP     // Serif on top of bracket portion
+        BOTH    // Serif's on both ends of bracket portion
+        BOTTOM  // Serif on bottom of bracket portion
+        NONE    // No serif at all (for this portion)
+### bracket.`shape`
+Always `BRACKET`
+
+## <a name="bracket-connector"></a>[sheet]/[page]/[system]/[sig]/[inters]/bracket-connector
+[BracketConnectorInter class] defines a concrete vertical connector between two instances of 
+[BracketInter class] instances, just like a `BarConnector` between two `Barline` instances.
+
+Same elements and attributes as [bar-connector](#bar-connector), except `shape` attribute set to 
+`BRACKET_CONNECTOR`.
+
+## <a name="breath-mark"></a>[sheet]/[page]/[system]/[sig]/[inters]/breath-mark
+[BreathMarkInter class] defined a breath mark (similar to a comma above a staff).
+
+## <a name="caesura"></a>[sheet]/[page]/[system]/[sig]/[inters]/caesura
+[CaesuraInter class] defined a caesura (shaped as //) above a staff.
+
+## <a name="chord-name"></a>[sheet]/[page]/[system]/[sig]/[inters]/chord-name
+[ChordNameInter class] defines a chord name indication, such as "F#m7", generally located above a 
+staff and aligned with a head chord.
+
+This is a subclass of more general [word](#word), refer to it for word-level attributes and elements.
+
+NOTA: Though fully defined here in this documentation, chord names are not yet detected by Audiveris
+OMR which today considers them as plain words.
+
+children:
+[root],
+[bass],
+[degree]
+
+### chord-name.`kind`
+One of:  
+
+    MAJOR               // the default
+    MINOR                   
+    AUGMENTED               
+    DIMINISHED              
+    DOMINANT                
+    MAJOR_SEVENTH           
+    MINOR_SEVENTH           
+    DIMINISHED_SEVENTH      
+    AUGMENTED_SEVENTH       
+    HALF_DIMINISHED         
+    MAJOR_MINOR             
+    MAJOR_SIXTH             
+    MINOR_SIXTH             
+    DOMINANT_NINTH          
+    MAJOR_NINTH;
+    MINOR_NINTH;
+    DOMINANT_11_TH;
+    MAJOR_11_TH;
+    MINOR_11_TH;
+    DOMINANT_13_TH;
+    MAJOR_13_TH;
+    MINOR_13_TH;
+
+## <a name="root"></a>[sheet]/[page]/[system]/[sig]/[inters]/[chord-name](#chord-name)/root
+Root note of the chord.
+### root.`step`
+One of `A`, `B`, `C`, `D`, `E`, `F`, `G`
+### root.`alter`
+Optional alteration value: 1 for sharp, -1 for flat
+
+## <a name="bass"></a>[sheet]/[page]/[system]/[sig]/[inters]/[chord-name](#chord-name)/bass
+Bass note of the chord, if any.
+### bass.`step`
+One of `A`, `B`, `C`, `D`, `E`, `F`, `G`
+### bass.`alter`
+Optional alteration value: 1 for sharp, -1 for flat
+
+## <a name="degree"></a>[sheet]/[page]/[system]/[sig]/[inters]/[chord-name](#chord-name)/degree
+Degree information if any (there may be several elements).
+### degree.`value`
+nth value of the degree, with respect to the chord root.
+### degree.`alter`
+Optional alteration value: 1 for sharp, -1 for flat
+### degree.`type`
+Operation: `ADD`, `ALTER` or `SUBTRACT` 
+### degree.`text`
+Specific text display for degree operation, if any.
+
+## <a name="clef"></a></a>[sheet]/[page]/[system]/[sig]/[inters]/clef
+This element represents a Clef ([ClefInter class]) candidate.
+```xml
+  <clef kind="TREBLE" pitch="0.1" shape="G_CLEF" glyph="148" grade="0.796" frozen="true" ctx-grade="0.958" staff="1" id="149">
+    <bounds x="399" y="550" w="49" h="139"/>
+  </clef>
+```
+### clef.`kind`
+`TREBLE`, `BASS`, `ALTO`, `TENOR` or `PERCUSSION`
+### clef.`pitch`
+Vertical pitch position on the staff.
+In a 5-line staff, 0 is mid line, -4 top line, +4 bottom line
+### clef.`shape`
+Shape of the clef: `G_CLEF`, `G_CLEF_8VA`, `G_CLEF_8VB`, `C_CLEF`, `F_CLEF`, `F_CLEF_8VA`, 
+`F_CLEF_8VB` or `PERCUSSION_CLEF`
+
+## <a name="dynamics"></a>[sheet]/[page]/[system]/[sig]/[inters]/dynamics
+[DynamicsInter class] defines a dynamics indication (forte, piano, ...)
+```xml
+<dynamics shape="DYNAMICS_P" glyph="3670" grade="0.799" ctx-grade="0.799" staff="4" id="3832">
+    <bounds x="736" y="1395" w="38" h="33"/>
+</dynamics>
+```
+### dynamics.`shape`
+One of:
+
+    DYNAMICS_P
+    DYNAMICS_PP
+    DYNAMICS_MP
+    DYNAMICS_F
+    DYNAMICS_FF
+    DYNAMICS_MF
+    DYNAMICS_FP
+    DYNAMICS_SF
+    DYNAMICS_SFZ
+
+## <a name="ending"></a>[sheet]/[page]/[system]/[sig]/[inters]/ending
+[EndingInter class] defines an ending indication. It is made of a horizontal segment above a staff,
+with a vertical leg on the left, and an optional vertical leg on the right.
+```xml
+<ending shape="ENDING" grade="0.747" ctx-grade="0.747" id="3673">
+    <bounds x="1469" y="1564" w="411" h="2"/>
+    <left-leg>
+        <p1 x="1466.9" y="1563"/>
+        <p2 x="1466.8" y="1630"/>
+    </left-leg>
+    <line>
+        <p1 x="1469" y="1564"/>
+        <p2 x="1879" y="1565"/>
+    </line>
+    <right-leg>
+        <p1 x="1881.8" y="1563"/>
+        <p2 x="1882.1" y="1627"/>
+    </right-leg>
+</ending>
+```
+
+children:
+[left-leg],
+[line](#ending-line),
+[right-leg]
+
+### ending.`shape`
+Always `ENDING`
+
+## <a name="left-leg">   </a>[sheet]/[page]/[system]/[sig]/[inters]/[ending]/left-leg
+Defines the vertical leg, implemented by [Line2D class] on left side of ending line, via the top
+and bottom points.
+
+## <a name="ending-line"></a>[sheet]/[page]/[system]/[sig]/[inters]/[ending]/line
+Defines the horizontal ending line, implemented by [Line2D class], via the left and right points.
+
+## <a name="right-leg"></a>[sheet]/[page]/[system]/[sig]/[inters]/[ending]/right-leg
+Optional element for a vertical leg on right side of ending line, similar to [left-leg].
+
+
+## <a name="fermata-arc"></a>[sheet]/[page]/[system]/[sig]/[inters]/fermata-arc
+[FermataArcInter class] defines an arc considered as part of a fermata.
+
+## <a name="fermata-dot"></a>[sheet]/[page]/[system]/[sig]/[inters]/fermata-dot
+[FermataDotInter class] defines a dot considered as part of a fermata.
+
+## <a name="fermata"></a>[sheet]/[page]/[system]/[sig]/[inters]/fermata
+[FermataInter class] defines a `fermata` sign, above or below a staff, composed of an arc and a dot.
+```xml
+<fermata arc="4708" dot="4747" shape="FERMATA" grade="0.949" ctx-grade="0.988" staff="11" id="4751">
+    <bounds x="1973" y="2595" w="49" h="29"/>
+</fermata>
+```
+### fermata.`arc`
+ID of fermata arc.
+### fermata.`dot`
+ID of fermata dot.
+### fermata.`shape`
+Either `FERMATA` or `FERMATA_BELOW`
+
+## <a name="fingering"></a>[sheet]/[page]/[system]/[sig]/[inters]/fingering
+[FingeringInter class] gives fingering indication, typically for guitar left-hand.
+
+## <a name="flag"></a>[sheet]/[page]/[system]/[sig]/[inters]/flag
+[FlagInter class] defines a compound of one or several flags (since they are often tightly 
+intermixed). 
+```xml
+<flag shape="FLAG_2_UP" glyph="4371" grade="0.693" frozen="true" ctx-grade="0.86" staff="3" id="4557">
+    <bounds x="761" y="814" w="22" h="50"/>
+</flag>
+```
+### flag.`shape`
+One of:
+
+    FLAG_1      // Single flag down
+    FLAG_1_UP   // Single flag up
+    FLAG_2      // Double flag down
+    FLAG_2_UP   // Double flag up
+    FLAG_3      // Triple flag down
+    FLAG_3_UP   // Triple flag up
+    FLAG_4      // Quadruple flag down
+    FLAG_4_UP   // Quadruple flag up
+    FLAG_5      // Quintuple flag down
+    FLAG_5_UP   // Quintuple flag up
+
+## <a name="fret"></a>[sheet]/[page]/[system]/[sig]/[inters]/fret
+[FretInter class] gives fret number indication, typically for guitar left-hand.
+
+<!-- head -->
+
+## <a name="head"></a>[sheet]/[page]/[system]/[sig]/[inters]/head
+An instance of [HeadInter class] (standard heads) found in staff.
+
+```xml
+<head anchor="RIGHT_STEM" pitch="-5" shape="NOTEHEAD_BLACK" glyph="1470" grade="0.603" frozen="true" ctx-grade="0.833" staff="2" id="1471">
+    <bounds x="1154" y="787" w="23" h="20"/>
+    <pivot x="1176" y="797"/>
+</head>
+```
+
+children:
+[pivot](#pivot)
+
+### head.`anchor`
+Defines the kind of anchor used for template, one of:
+
+    CENTER            // area center
+    MIDDLE_LEFT       // X at symbol left abscissa, Y at middle
+    TOP_LEFT_STEM     // X at symbol left stem, Y at high stem ordinate
+    LEFT_STEM         // X at symbol left stem, Y at middle
+    BOTTOM_LEFT_STEM  // X at symbol left stem, Y at low stem ordinate
+    TOP_RIGHT_STEM    // X at symbol right stem, Y at high stem ordinate
+    RIGHT_STEM        // X at symbol right stem, Y at middle
+    BOTTOM_RIGHT_STEM // X at symbol right stem, Y at low stem ordinate
+### head.`mirror`
+Indicates that this head inter is mirrored with another head inter.
+(see [mirrored](https://github.com/Audiveris/audiveris-v5/wiki/Main-Concepts#mirrored))
+### head.`pitch`
+Vertical pitch position on the staff.
+In a 5-line staff, 0 is mid line, -4 top line, +4 bottom line
+### head.`shape`
+One of:
+
+    NOTEHEAD_BLACK
+    NOTEHEAD_VOID
+    WHOLE_NOTE
+    NOTEHEAD_BLACK_SMALL
+    NOTEHEAD_VOID_SMALL
+    WHOLE_NOTE_SMALL
+    BREVE               // not yet implemented
+
+## <a name="pivot"></a>[sheet]/[page]/[system]/[sig]/[inters]/[head]/pivot
+Pivot point ([Point class]) chosen for template.
+### pivot.`x`
+Integer abscissa of pivot
+### pivot.`y`
+Integer ordinate of pivot
+
+## <a name="head-chord"></a>[sheet]/[page]/[system]/[sig]/[inters]/head-chord
+This instance of [HeadChordInter class] defines a chord of one or several standard head(s) which
+are linked to this head-chord by a [containment] relation.
+The head-chord may also have a [stem], linked via a [chord-stem] relation.
+
+In a chord, all notes are assumed to have the same duration. Otherwise, the chord should be further
+split.
+
+## <a name="key"></a>[sheet]/[page]/[system]/[sig]/[inters]/key
+[KeyInter class] describes a key signature.
+The [key-alter](#key-alter) members of this ensemble are linked via a [containment](#containment)
+relation.
+```xml
+<key fifths="3" grade="0.961" frozen="true" ctx-grade="0.992" staff="1" id="193">
+  <bounds x="471" y="546" w="60" h="89"/>
+</key>
+```
+### key.`fifths`
+A non-zero integer value, from -7 for 7 flats to 7 for 7 sharps.
+
+## <a name="key-alter"></a>[sheet]/[page]/[system]/[sig]/[inters]/key-alter
+An alteration sign ([KeyAlterInter class]), either a flat or a sharp (natural sign is not yet handled 
+in a key signature).
+The containing [key](#key) ensemble is linked via a [containment](#containment) relation.
+```xml
+<key-alter pitch="-4" shape="SHARP" glyph="173" grade="0.74" frozen="true" ctx-grade="0.96" staff="1" id="190">
+  <bounds x="471" y="555" w="18" h="52"/>
+</key-alter>
+```
+### key-alter.`pitch`
+Vertical pitch position on the staff.
+### key-alter.`shape`
+`FLAT` or `SHARP`
+
+## <a name="ledger"></a>[sheet]/[page]/[system]/[sig]/[inters]/ledger
+One instance of ([LedgerInter class]) per ledger.
+```xml
+<ledger shape="LEDGER" glyph="1471" grade="0.774" ctx-grade="0.774" staff="6" id="1472">
+  <bounds x="501" y="1466" w="35" h="5"></bounds>
+</ledger>
+```
+### ledger.`shape`
+Always `LEDGER`
+
+## <a name="lyric-item"></a>[sheet]/[page]/[system]/[sig]/[inters]/lyric-item
+[LyricItemInter class] defines the smallest item within a lyric line.
+It is a subclass of [WordInter class].
+
+```xml
+<lyric-item kind="Syllable" syllabic="SINGLE" value="Im" font="S-42" shape="TEXT" glyph="2730" grade="0.733" ctx-grade="0.733" staff="4" id="2747">
+    <bounds x="747" y="1557" w="45" h="27"/>
+    <location x="747" y="1584"/>
+</lyric-item>
+<lyric-item kind="Syllable" syllabic="BEGIN" value="Wun" font="S-40" shape="TEXT" glyph="2734" grade="0.701" ctx-grade="0.701" staff="4" id="2748">
+    <bounds x="833" y="1557" w="78" h="28"/>
+    <location x="833" y="1584"/>
+</lyric-item>
+<lyric-item kind="Hyphen" value="-" font="41" shape="TEXT" glyph="2725" grade="0.796" ctx-grade="0.796" staff="4" id="2749">
+    <bounds x="978" y="1573" w="11" h="3"/>
+    <location x="978" y="1584"/>
+</lyric-item>
+<lyric-item kind="Syllable" syllabic="MIDDLE" value="der" font="S-42" shape="TEXT" glyph="2735" grade="0.699" ctx-grade="0.699" staff="4" id="2750">
+    <bounds x="1058" y="1555" w="52" h="30"/>
+    <location x="1058" y="1584"/>
+</lyric-item>
+<lyric-item kind="Hyphen" value="-" font="S-44" shape="TEXT" glyph="2726" grade="0.699" ctx-grade="0.699" staff="4" id="2751">
+    <bounds x="1111" y="1573" w="11" h="3"/>
+    <location x="1111" y="1584"/>
+</lyric-item>
+<lyric-item kind="Syllable" syllabic="END" value="schönen" font="S-41" shape="TEXT" glyph="2741" grade="0.699" ctx-grade="0.699" staff="4" id="2752">
+    <bounds x="1125" y="1555" w="132" h="30"/>
+    <location x="1125" y="1584"/>
+</lyric-item>
+```
+
+See other attributes in [word].
+
+### lyric-item.`kind`
+Defines whether the item is a lyric word syllable or a special indication.
+
+One of:
+        
+        Elision
+        Extension        
+        Hyphen      // between syllables
+        Syllable
+
+### lyric-item.`syllabic`
+Only for a syllable item, this defines how the syllable fits within the containing lyric word.
+
+For example, "der" is a MIDDLE syllable in the lyric word (Wun - der - schönen).
+
+One of:
+
+        SINGLE  // Single-syllable word
+        BEGIN   // Syllable that begins a word
+        MIDDLE  // Syllable at the middle of a word
+        END     // Syllable that ends a word
+
+## <a name="lyric-line"></a>[sheet]/[page]/[system]/[sig]/[inters]/lyric-line
+A [LyricLineInter class] is a specific sentence composed of [lyric-item] members, linked via 
+[containment] relations.
+
+## <a name="marker"></a>[sheet]/[page]/[system]/[sig]/[inters]/marker
+[MarkerInter class] defines a score marker.
+### marker.`shape`
+One of:
+
+    CODA
+    SEGNO
+    DAL_SEGNO
+    DA_CAPO
+
+## <a name="ornament"></a>[sheet]/[page]/[system]/[sig]/[inters]/ornament
+[OrnamentInter class] defines a chord ornament.
+### ornament.`shape`
+One of:
+
+    TR
+    TURN
+    TURN_INVERTED
+    TURN_UP
+    TURN_SLASH
+    MORDENT
+    MORDENT_INVERTED
+    GRACE_NOTE_SLASH
+    GRACE_NOTE
+
+## <a name="pedal"></a>[sheet]/[page]/[system]/[sig]/[inters]/pedal
+[PedalInter class] defines a pedal (start) or pedal up (stop) event.
+
+```xml
+<pedal shape="PEDAL_MARK" glyph="3795" grade="0.787" ctx-grade="0.787" id="3796">
+    <bounds x="637" y="1125" w="60" h="38"/>
+</pedal>
+```
+### pedal.`shape`
+Either `PEDAL_MARK` or `PEDAL_UP_MARK`
+
+## <a name="plucking"></a>[sheet]/[page]/[system]/[sig]/[inters]/plucking
+[PluckingInter class] defines plucking indication typically for guitar right-hand.
+### plucking.`letter`
+Either 'p', 'm', 'i' or 'a'.
+
+## <a name="repeat-dot"></a>[sheet]/[page]/[system]/[sig]/[inters]/repeat-dot
+[RepeatDotInter class] defines a repeat dot (related to a barline).
+
+```xml
+<repeat-dot pitch="-1" shape="REPEAT_DOT" glyph="2318" grade="0.799" ctx-grade="0.969" staff="1" id="2434">
+    <bounds x="1274" y="356" w="11" h="10"/>
+</repeat-dot>
+<repeat-dot pitch="1" shape="REPEAT_DOT" glyph="2319" grade="0.8" ctx-grade="0.969" staff="1" id="2435">
+    <bounds x="1274" y="377" w="10" h="10"/>
+</repeat-dot>
+```
+### repeat-dot.`pitch`
+-1.0 for the upper dot and +1.0 for the lower dot.
+Note that the two repeat dots in a pair support each other.
+
+<!-- rest -->
+
+## <a name="rest"></a>[sheet]/[page]/[system]/[sig]/[inters]/rest
+Defines a rest sign ([RestInter class]).
+```xml
+<rest pitch="0.5" shape="ONE_16TH_REST" glyph="3639" grade="0.8" frozen="true" ctx-grade="0.8" staff="1" id="3788">
+    <bounds x="655" y="603" w="24" h="55"/>
+</rest>
+```
+### rest.`pitch`
+Vertical pitch position on the staff.
+### rest.`shape`
+One of:
+
+    LONG_REST
+    BREVE_REST
+    WHOLE_REST
+    HALF_REST
+    QUARTER_REST
+    EIGHTH_REST
+    ONE_16TH_REST
+    ONE_32ND_REST
+    ONE_64TH_REST
+    ONE_128TH_REST
+
+## <a name="rest-chord"></a>[sheet]/[page]/[system]/[sig]/[inters]/rest-chord
+This instance of [RestChordInter class] defines a chord of just one [rest] (to be consistent with 
+other chords) and which is linked via a [containment] relation.
+
+## <a name="sentence"></a>[sheet]/[page]/[system]/[sig]/[inters]/sentence
+[SentenceInter class] is a horizontal sequence of words, linked by [containment] relations.
+
+See more specific subclasses: [lyric-line](#lyric-line) and [chord-name](#chord-name).
+
+```xml
+<word value="DICHTERLIEBE," font="SC-58" shape="TEXT" glyph="2681" grade="0.628" ctx-grade="0.628" staff="1" id="2699">
+    <bounds x="973" y="163" w="428" h="49"/>
+    <location x="973" y="202"/>
+</word>
+<word value="Op." font="S-59" shape="TEXT" glyph="2680" grade="0.728" ctx-grade="0.728" staff="1" id="2700">
+    <bounds x="1421" y="163" w="80" h="52"/>
+    <location x="1421" y="202"/>
+</word>
+<word value="48" font="S-58" shape="TEXT" glyph="2679" grade="0.675" ctx-grade="0.675" staff="1" id="2701">
+    <bounds x="1520" y="163" w="54" h="40"/>
+    <location x="1520" y="203"/>
+</word>
+<sentence font="SC-58" role="Number" shape="TEXT" grade="0.677" ctx-grade="0.677" staff="1" id="2702">
+    <bounds x="973" y="163" w="601" h="52"/>
+</sentence>
+```
+
+children:
+[words](#words)
+### sentence.`font`
+The *averaged*  font among line words. See font description in [word](#word).
+### sentence.`role`
+Refines the sentence role as one of:
+
+    UnknownRole     // unknown
+    Title           // title of the opus
+    Direction       // playing instruction
+    Number          // number for this opus
+    PartName        // name for the part
+    Creator         // creator (with no precise type)
+    CreatorArranger // creator (arranger)
+    CreatorComposer // creator (composer)
+    CreatorLyricist // creator (lyricist)
+    Rights          // copyright notice
+
+Roles assigned in specific sentences subclasses:
+
+    Lyrics          // for lyric-line
+    ChordName       // for chord-name
+### sentence.`shape`
+Always `TEXT`
+
+## <a name="small-beam"></a>[sheet]/[page]/[system]/[sig]/[inters]/small-beam
+[SmallBeamInter class] is a cue beam. Same description as [beam] but with a `SMALL_BEAM` shape.
+
+## <a name="small-chord"></a>[sheet]/[page]/[system]/[sig]/[inters]/small-chord
+This instance of [SmallChordInter class] defines a chord of one or several cue heads, which are 
+linked via [containment] relations.
+### small-chord.`stem`
+Reference of chord stem, if any.
+
+## <a name="small-flag"></a>[sheet]/[page]/[system]/[sig]/[inters]/small-flag
+[SmallFlagInter class] is a  cue [flag].
+
+## <a name="stem"></a>[sheet]/[page]/[system]/[sig]/[inters]/stem
+[StemInter class] defines a vertical segment as a stem.
+
+Note there is no `staff` attribute for a stem, because it may embrace two staves.
+
+```xml
+<stem shape="STEM" glyph="469" grade="0.788" ctx-grade="0.934" id="2389">
+    <bounds x="677" y="766" w="2" h="70"/>
+    <top x="677.5" y="766"/>
+    <bottom x="677.5" y="835"/>
+</stem>
+```
+
+## <a name="stem-top"></a>[sheet]/[page]/[system]/[sig]/[inters]/[stem](#stem)/top
+Top point ([Point2D class])
+### top.`x`
+Abscissa (double)
+### top.`y`
+Ordinate (double)
+## <a name="stem-bottom"></a>[sheet]/[page]/[system]/[sig]/[inters]/[stem](#stem)/bottom
+Bottom point ([Point2D class])
+### bottom.`x`
+Abscissa (double)
+### bottom.`y`
+Ordinate (double)
+
+## <a name="tuplet"></a>[sheet]/[page]/[system]/[sig]/[inters]/tuplet
+[TupletInter class] represents a tuplet sign (3 or 6).
+Embraced chords are linked via [ChordTupletRelation class] instances.
+### tuplet.`shape`
+One of:
+
+    TUPLET_THREE    // 3
+    TUPLET_SIX      // 6
+
+## <a name="slur"></a>[sheet]/[page]/[system]/[part]/slur
+[SlurInter class] represents a slur (or a tie) interpretation.
+```xml
+<slur above="true" right-extension="3120" shape="SLUR" glyph="3021" grade="0.683" ctx-grade="0.901" id="3022">
+    <bounds x="2176" y="688" w="220" h="34"/>
+    <curve x1="2176" y1="721" ctrlx1="2241.6" ctrly1="677.3" ctrlx2="2329.7" ctrly2="676.7" x2="2395" y2="721"/>
+</slur>
+<slur above="false" tie="true" shape="SLUR" glyph="3026" grade="0.65" ctx-grade="0.924" id="3027">
+    <bounds x="784" y="1082" w="234" h="18"/>
+    <curve x1="784" y1="1082" ctrlx1="847" ctrly1="1104.4" ctrlx2="954.8" ctrly2="1104.9" x2="1017" y2="1082"/>
+</slur>
+```
+### slur.`above`
+Boolean telling whether the slur goes above or below the embraced heads.
+### slur.`tie`
+Boolean to indicate a tie, rather than a plain slur.
+### slur.`left-extension`
+Reference of slur (in previous system of the same page) which extends this slur.
+### slur.`right-extension`
+Reference of slur (in next system of the same page) which extends this slur.
+
+## <a name="curve"></a>[sheet]/[page]/[system]/[part]/[slur](#slur)/curve
+The underlying bézier curve for the slur.
+### curve.`x1`
+Abscissa of starting point
+### curve.`y1`
+Ordinate of starting point
+### curve.`ctrlx1`
+Abscissa of first control point
+### curve.`ctrly1`
+Ordinate of first control point
+### curve.`ctrlx2`
+Abscissa of second control point
+### curve.`ctrly2`
+Ordinate of second control point
+### curve.`x2`
+Abscissa of ending point
+### curve.`y2`
+Ordinate of ending point
+
+## <a name="time-number"></a>[sheet]/[page]/[system]/[sig]/[inters]/time-number
+One element for each number ([TimeNumberInter class]) within a [time-pair] signature
+which is linked via a [containment](#containment) relation.
+```xml
+<number side="TOP" value="3" shape="TIME_FOUR" glyph="253" grade="0.797" frozen="true" ctx-grade="0.952" staff="1" id="254">
+  <bounds x="444" y="796" w="25" h="32"/>
+</number>
+```
+```xml
+<number side="BOTTOM" value="4" shape="TIME_FOUR" glyph="249" grade="0.799" frozen="true" ctx-grade="0.952" staff="1" id="257">
+  <bounds x="445" y="832" w="25" h="32"/>
+</number>
+```
+### number.`side`
+`TOP` for numerator, `BOTTOM` for denominator.
+### number.`value`
+Integer value of the number sign.
+### number.`shape`
+One of:
+
+    TIME_ONE        //  1
+    TIME_TWO        //  2
+    TIME_THREE      //  3
+    TIME_FOUR       //  4
+    TIME_FIVE       //  5
+    TIME_SIX        //  6
+    TIME_SEVEN      //  7
+    TIME_EIGHT      //  8
+    TIME_NINE       //  9
+    TIME_TWELVE     // 12
+    TIME_SIXTEEN    // 16
+
+
+## <a name="time-pair"></a>[sheet]/[page]/[system]/[sig]/[inters]/time-pair
+Element for a time signature defined as a pair ([TimePairInter class]) of numbers: numerator and denominator.
+```xml
+<time-pair time-rational="3/4" grade="0.798" frozen="true" ctx-grade="0.798" staff="1" id="277">
+  <bounds x="444" y="796" w="26" h="68"/>
+</time-pair>
+```
+### time-pair.`time-rational`
+Time rational value, such as *3/4* or *6/8*
+
+## <a name="time-whole"></a>[sheet]/[page]/[system]/[sig]/[inters]/time-whole
+Element for a whole time signature ([TimeWholeInter class])
+```xml
+<time-whole time-rational="2/4" shape="TIME_TWO_FOUR" glyph="240" grade="0.8" frozen="true" staff="1" id="241">
+  <bounds x="565" y="582" w="27" h="75"/>
+</time-whole>
+</header>
+```
+### time-whole.`time-rational`
+Time rational value, such as *3/4* or *6/8*
+### time-whole.`shape`
+Standard shape `COMMON_TIME` or `CUT_TIME`.
+Or one of predefined time combos: `TIME_FOUR_FOUR`, `TIME_TWO_TWO`, `TIME_TWO_FOUR`, 
+`TIME_THREE_FOUR`, `TIME_FIVE_FOUR`, `TIME_THREE_EIGHT` or `TIME_SIX_EIGHT`.
+
+## <a name="wedge"></a>[sheet]/[page]/[system]/[sig]/[inters]/wedge
+[WedgeInter class] defines a hairpin-shaped dynamic sign.
+```xml
+<wedge shape="CRESCENDO" grade="0.779" ctx-grade="0.779" id="3960">
+    <bounds x="981" y="2322" w="295" h="30"/>
+    <l1>
+        <p1 x="981.0" y="2337.0"/>
+        <p2 x="1275.0" y="2322.0"/>
+    </l1>
+    <l2>
+        <p1 x="981.0" y="2337.0"/>
+        <p2 x="1275.0" y="2350.0"/>
+    </l2>
+</wedge>
+```
+The upper and lower lines ([Line2D class]) are defined by `l1` and `l2` child members.
+## wedge.`shape`
+Either `CRESCENDO` or `DIMINUENDO`
+
+## <a name="word"></a>[sheet]/[page]/[system]/[sig]/[inters]/word
+[WordInter class] defines a word within a [sentence](#sentence).
+
+```xml
+<word value="Voice" font="S-39" shape="TEXT" glyph="2678" grade="0.703" ctx-grade="0.703" staff="1" id="2703">
+    <bounds x="235" y="605" w="92" h="29"/>
+    <location x="235" y="634"/>
+</word>
+<sentence font="S-39" role="PartName" shape="TEXT" grade="0.703" ctx-grade="0.703" staff="1" id="2704">
+    <bounds x="235" y="605" w="92" h="29"/>
+    <words>2703</words>
+</sentence>
+```
+See the description of more specific [lyric-item](#lyric-item) within a [lyric-line](#lyric-line).
+
+children:
+[location](#word-location)
+
+### word.`value`
+The UTF-8 string value of the word.
+### word.`font`
+Font information, formatted as: "\[`attributes`-\]`size`"
+
+`attributes` field can be any subset of:
+
+    B   (Bold)
+    I   (Italic)
+    U   (Underlined)
+    M   (Monospace)
+    S   (Serif)
+    C   (Smallcaps)
+
+`size` field is the font point size.
+
+The field separator ("-") , between `attributes` and `size` fields, is present only if the 
+`attributes` field is not empty.
+
+### word.`shape`
+Always `TEXT`
+
+## <a name="word-location"></a>[sheet]/[page]/[system]/[sig]/[inters]/[word](#word)/location
+Location of word start within sheet.
+### location.`x`
+Integer abscissa of word
+### location.`y`
+Integer *baseline* ordinate of word
+
+<!-- Relation Definitions -->
+
+# Relation Definitions
+
+## <a name="relations"></a>[sheet]/[page]/[system]/[sig]/relations
+This is a wrapper for all relations in system SIG.
+
+## <a name="relation"></a>[sheet]/[page]/[system]/[sig]/[relations]/relation
+Defines a edge in SIG graph, between a source inter vertex and a target inter vertex.
+
+Any `relation` contains an instance of a subclass of [Relation class] which further defines the 
+type of relation.
+
+Support relations add quality information (via a `grade` attribute, which is implicit in the 
+definitions below).
+
+Index of relation definitions:
+[alter-head],
+[augmentation],
+[bar-connection],
+[bar-group],
+[beam-head],
+[beam-stem],
+[chord-arpeggiato],
+[chord-articulation],
+[chord-dynamics],
+[chord-name](#chord-name-relation),
+[chord-ornament],
+[chord-pedal],
+[chord-sentence],
+[chord-stem],
+[chord-syllable],
+[chord-tuplet],
+[chord-wedge],
+[clef-key],
+[containment],
+[double-dot],
+[ending-bar],
+[ending-sentence],
+[exclusion],
+[fermata-bar],
+[flag-stem],
+[head-head],
+[head-stem],
+[key-alters],
+[marker-bar],
+[no-exclusion],
+[repeat-dot-bar],
+[repeat-dot-pair],
+[slur-head],
+[stem-alignment],
+[time-top-bottom]
+
+
+### relation.`source`
+Reference of source `Inter` instance.
+### relation.`target`
+Reference of target `Inter` instance.
+
+## <a name="alter-head"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/alter-head
+Support [AlterHeadRelation class] between an accidental alteration (sharp, flat, natural, 
+double-sharp, double-flat) and a note head.
+
+## <a name="augmentation"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/augmentation
+Support [AugmentationRelation class] between an augmentation dot and the related note (head or rest)
+instance
+
+## <a name="bar-connection"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/bar-connection
+Support [BarConnectionRelation class] between the source barline (in top staff) and the target 
+barline (in bottom staff) that indicates a connection (via a concrete connector).
+
+## <a name="bar-group"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/bar-group
+Link [BarGroupRelation class] between two consecutive barlines in a bar group.
+
+## <a name="beam-head"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/beam-head
+Support [BeamHeadRelation class] between beams and heads of similar sizes: standard beams with 
+standard heads and small beams with small heads.
+
+## <a name="beam-stem"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/beam-stem
+Support [BeamStemRelation class] based on connection between a `beam` inter and a `stem` inter.
+### beam-stem.`beam-portion`
+Tells whether the stem is on `LEFT`, `CENTER` or `RIGHT` portion of the beam.
+## <a name="beam-extension-point"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/[beam-stem]/extension-point
+Defines the beam point ([Point2D class]) with maximum extension along the logical stem.
+### extension-point.`x`
+Abscissa (as a double) of extension point
+### extension-point.`y`
+Ordinate (as a double) of extension point
+
+## <a name="chord-arpeggiato"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-arpeggiato
+Support [ChordArpeggiatoRelation class] between a (head) chord and an arpeggiato element.
+
+## <a name="chord-articulation"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-articulation
+Support [ChordArticulationRelation class] between a chord and an articulation element.
+
+## <a name="chord-dynamics"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-dynamics
+Support [ChordDynamicsRelation class] between a chord and a dynamics element.
+
+## <a name="chord-name-relation"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-name
+Support [ChordNameRelation class] between a chord (set of heads) and its chord name (such as `F#m7`).
+
+## <a name="chord-ornament"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-ornament
+Support [ChordOrnamentRelation class] between a chord and an ornament.
+
+## <a name="chord-pedal"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-pedal
+Support [ChordPedalRelation class] between a chord and a pedal item (either start or stop).
+
+## <a name="chord-sentence"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-sentence
+Support [ChordSentenceRelation class] between a chord and a sentence (direction).
+
+## <a name="chord-syllable"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-syllable
+Support [ChordSyllableRelation class] between a chord and a lyric item (syllable).
+
+## <a name="chord-tuplet"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-tuplet
+Support [ChordTupletRelation class] between a chord and a tuplet sign.
+
+## <a name="chord-wedge"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/chord-wedge
+Support [ChordWedgeRelation class] between a chord and a wedge (crescendo or diminuendo).
+### chord-wedge.`side`
+Tells which side of the wedge is considered: `LEFT` or `RIGHT`.
+
+## <a name="clef-key"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/clef-key
+In a staff header, a `Clef` followed by a compatible `Key` signature support each other via an
+instance of [ClefKeyRelation class].
+
+## <a name="containment"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/containment
+An ensemble and its members are linked via instances of [Containment class] relations.
+
+## <a name="dot-fermata"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/dot-fermata
+Support [DotFermataRelation class] between a fermata dot and a fermata arc.
+
+## <a name="double-dot"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/double-dot
+Support [DoubleDotRelation class] between a second augmentation dot and a first augmentation dot 
+(case of double dot augmentation).
+
+## <a name="ending-bar"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/ending-bar
+Support [EndingBarRelation class] between an ending side and a barline.
+
+## <a name="ending-sentence"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/ending-sentence
+Support [EndingSentenceRelation class] between an ending and its related text (such as "1." or "1,2").
+
+## <a name="exclusion"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/exclusion
+[Exclusion class] is a negative relation that indicates exclusion between two possible interpretations.
+### exclusion.`cause`
+One of:
+
+    OVERLAP      // physical overlap
+    INCOMPATIBLE // some logical incompatibility
+
+## <a name="fermata-bar"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/fermata-bar
+Support [FermataBarRelation class] between a fermata and a barline.
+
+## <a name="fermata-chord"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/fermata-chord
+Support [FermataChordRelation class] between a fermata and a chord.
+
+## <a name="fermata-note"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/fermata-note
+Support [FermataNoteRelation class] between a fermata and a chord note member.
+
+## <a name="flag-stem"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/flag-stem
+Support [FlagStemRelation class] based on connection between a `flag` inter and a `stem` inter.
+
+## <a name="flag-extension-point"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/[flag-stem]/extension-point
+Defines the flag point ([Point2D class]) with maximum extension along the logical stem.
+Used to dynamically tell the kind of connection ([StemPortion class]):
+`STEM_TOP`, `STEM_MIDDLE` or `STEM_BOTTOM`.
+
+### extension-point.`x`
+Abscissa (as a double) of extension point
+### extension-point.`y`
+Ordinate (as a double) of extension point
+
+## <a name="head-head"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/head-head
+Support [HeadHeadRelation class] between two `head` inters of the same kind (black, void, small) 
+on a common `stem` inter.
+
+## <a name="head-stem"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/head-stem
+Support [HeadStemRelation class] based on connection between a note `head` inter and a `stem` inter.
+### head-stem.`head-side`
+Tells whether the stem is on `LEFT` or `RIGHT` side of the head.
+## <a name="head-extension-point"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/[head-stem]/extension-point
+Defines not the connection point but the point ([Point2D class]) with maximum extension along the 
+logical stem (this allows to determine the precise stem portion of the connection).
+### extension-point.`x`
+Abscissa (as a double) of extension point
+### extension-point.`y`
+Ordinate (as a double) of extension point
+
+## <a name="key-alters"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/key-alters
+All alter signs within a `Key` signature support each other via [KeyAltersRelation class].
+
+## <a name="marker-bar"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/marker-bar
+A [MarkerBarRelation class] represents a relation between a [marker] and a [bar].
+
+## <a name="no-exclusion"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/no-exclusion
+Dummy support [NoExclusion class] to indicate that the source and target interpretations do not 
+exclude one another.
+
+## <a name="repeat-dot-bar"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/repeat-dot-bar
+Support [RepeatDotBarRelation class] between a repeat dot and the related bar line.
+
+## <a name="repeat-dot-pair"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/repeat-dot-pair
+Support [RepeatDotPairRelation class] between two repeat dots in a vertical pair.
+
+## <a name="slur-head"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/slur-head
+Support [SlurHeadRelation class] between a slur and one of the two embraced note heads.
+### slur-head.`side`
+Tells which side of the slur is considered: `LEFT` or `RIGHT`.
+
+## <a name="stem-alignment"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/stem-alignment
+Support [StemAlignmentRelation class] telling that two stems are strongly aligned with each other 
+(because they both derive from a larger root stem) and that they share the same time slot.
+
+## <a name="time-top-bottom"></a>[sheet]/[page]/[system]/[sig]/[relations]/[relation]/time-top-bottom
+Support [TimeTopBottomRelation class] between a top number and a bottom number in a time signature.
+
+<!-- Elements Index -->
+
+# Elements Index
+
+The following **alphabetical** index provides a direct access by *element* name:
+
+[alter],
+[alter-head],
+[arpeggiato],
+[articulation],
+[augmentation],
+[augmentation-dot],
+[barline],
+[barlines],
+[bar-connection],
+[bar-connector],
+[bar-group],
+[bass],
+[beam@scale],
+[beam],
+[beam-group],
+[beam-head],
+[beam-hook],
+[beams],
+[beam-stem],
+[bottom],
+[brace],
+[bracket],
+[bracket-connector],
+[breath-mark],
+[caesura],
+[chord-arpeggiato],
+[chord-articulation],
+[chord-dynamics],
+[chord-name],
+[chord-name-relation],
+[chord-pedal],
+[chord-sentence],
+[chord-syllable],
+[chord-tuplet],
+[chord-wedge],
+[clef],
+[clef@header],
+[clef-key],
+[containment],
+[curve],
+[degree],
+[dot-fermata],
+[double-dot],
+[dynamics],
+[ending],
+[ending-bar],
+[ending-sentence],
+[entry@slots],
+[entry@tables],
+[exclusion],
+[extension-point@beam],
+[extension-point@flag],
+[extension-point@head],
+[fermata],
+[fermata-arc],
+[fermata-bar],
+[fermata-chord],
+[fermata-dot],
+[fermata-note],
+[fingering],
+[flag],
+[flag-stem],
+[free-glyphs],
+[fret],
+[glyph],
+[glyph-index],
+[head],
+[head-chord],
+[head-head],
+[head-stem],
+[header],
+[inter],
+[inters],
+[interline],
+[key@slots],
+[key@tables],
+[key],
+[key@header],
+[key-alter],
+[key-alters],
+[ledger],
+[ledgers],
+[ledgers-entry],
+[left-barline@measure],
+[left-barline@part],
+[left-leg],
+[line@ending],
+[line@scale],
+[line@lines],
+[lines],
+[location],
+[logical-part],
+[lyric-item],
+[lyric-line],
+[lyric-lines],
+[marker],
+[measure],
+[mid-barline],
+[no-exclusion],
+[ornament],
+[page],
+[part],
+[part-group],
+[pedal],
+[picture],
+[pivot],
+[plucking],
+[point],
+[relation],
+[relations],
+[repeat-dot],
+[repeat-dot-bar],
+[repeat-dot-pair],
+[rest],
+[rest-chord],
+[right-barline],
+[right-leg],
+[root],
+[run-table],
+[scale],
+[sentence],
+[sheet],
+[sig],
+[skew],
+[slot],
+[slots],
+[slur],
+[slur-head],
+[slurs],
+[small-beam],
+[small-chord],
+[small-flag],
+[small-interline],
+[stack],
+[staff],
+[staff-barline],
+[stem@scale],
+[stem],
+[stem-alignment],
+[system],
+[tables],
+[times],
+[time@header],
+[time-number],
+[time-pair],
+[time-top-bottom],
+[time-whole],
+[top],
+[tuplet],
+[value@slots],
+[value@tables],
+[voice],
+[wedge],
+[word]
 
 ___
 
@@ -2550,8 +2433,6 @@ ___
 [key@header]:           #header-key
 [key-alter]:            #key-alter
 [key-alters]:           #key-alters
-[l1]:                   #wedge-l1
-[l2]:                   #wedge-l2
 [ledger]:               #ledger
 [ledgers]:              #ledgers
 [ledgers-entry]:        #ledgers-entry
@@ -2570,26 +2451,10 @@ ___
 [marker]:               #marker
 [marker-bar]:           #marker-bar
 [measure]:              #measure
-[median@bar]:           #bar-median
-[median@connector]:     #connector-median
-[median@beam]:          #beam-median
 [mid-barline]:          #measure-mid-barline
 [no-exclusion]:         #no-exclusion
 [notes]:                #notes
-[notes@head-chord]:     #head-chord-notes
-[notes@rest-chord]:     #rest-chord-notes
-[notes@small-chord]:    #small-chord-notes
 [ornament]:             #ornament
-[p1@bar]:               #bar-p1
-[p1@connector]:         #connector-p1
-[p1@beam]:              #beam-p1
-[p1@ending-line]:       #ending-line-p1
-[p1@left-leg]:          #left-leg-p1
-[p2@bar]:               #bar-p2
-[p2@connector]:         #connector-p2
-[p2@beam]:              #beam-p2
-[p2@ending-line]:       #ending-line-p2
-[p2@left-leg]:          #left-leg-p2
 [page]:                 #page
 [part]:                 #part
 [part-group]:           #part-group
@@ -2646,15 +2511,14 @@ ___
 [voice]:                #voice
 [wedge]:                #wedge
 [word]:                 #word
-[words]:                #words
 
 
 <!-- External references to javadoc items within Java classes -->
-
+<!--
 [Line2D class]:           [JDK/java/awt/geom/Line2D.java
 [Point class]:            [JDK/java/awt/Point.java
 [Point2D class]:          [JDK/java/awt/geom/Point2D.java
-
+-->
 <!-- External references to javadoc items within Audiveris classes-->
 
 <!-- Non-inter entities -->
@@ -2698,6 +2562,8 @@ ___
 [BraceInter class]:                 ../blob/master/src/main/org/audiveris/omr/sig/inter/BraceInter.java
 [BracketConnectorInter class]:      ../blob/master/src/main/org/audiveris/omr/sig/inter/BracketConnectorInter.java
 [BracketInter class]:               ../blob/master/src/main/org/audiveris/omr/sig/inter/BracketInter.java
+[BreathMarkInter class]:            ../blob/master/src/main/org/audiveris/omr/sig/inter/BreathMarkInter.java
+[CaesuraInter class]:               ../blob/master/src/main/org/audiveris/omr/sig/inter/CaesuraInter.java
 [ChordNameInter class]:             ../blob/master/src/main/org/audiveris/omr/sig/inter/ChordNameInter.java
 [ClefInter class]:                  ../blob/master/src/main/org/audiveris/omr/sig/inter/ClefInter.java
 [DynamicsInter class]:              ../blob/master/src/main/org/audiveris/omr/sig/inter/DynamicsInter.java
