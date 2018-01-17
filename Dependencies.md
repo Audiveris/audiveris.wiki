@@ -122,7 +122,7 @@ To be replaced by [ND4J](#nd4j), because this is the package needed by [DeepLear
 # JPodRenderer
 * Group: `de.intarsys.opensource`
 * Artifact: `jPodRenderer`
-* Home: [http://www.intarsys.de](http://www.intarsys.de)
+* Home: [Intarsys Consulting GmbH](https://wiki.intarsys.de/display/Opensource)
 * License: [GPL v3]
 * Features: Rendering of PDF documents. Used for converting input PDFs to grayscale images.
 
