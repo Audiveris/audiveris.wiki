@@ -875,50 +875,6 @@ children:
 [inters],
 [relations]
 
-## <a name="inter"></a>Inter
-
-Note: The vast majority of elements refer to the `Inter` interface and are in fact sub-classes of
-the `AbstractInter` class.
-This is the reason why we start the description of all elements by this one and present here the
-common characteristics of all `Inter` elements.
-
-An [Inter class] instance formalizes an interpretation of a glyph (or a location in the sheet)
-as some musical object. 
-`Inter` is just an interface and many classes implements `Inter`.
-
-children:
-[bounds]
-
-### inter.`id`
-This ID attribute is the rank of the inter instance within the sheet inter index.
-### inter.`grade`
-This is the value, between 0.0 and 1.0, assigned to the *intrinsic* quality of the interpretation.
-### inter.`ctx-grade`
-This is the value, between 0.0 and 1.0, assigned to the *contextual* quality, which depends on the
-(intrinsic) grade, possibly augmented by the contribution of supporting elements nearby.
-### inter.`frozen`
-If present, this attribute signals that the interpretation cannot be challenged any more. 
-### inter.`manual`
-If present, this attribute signals that the interpretation was created manually by the user. 
-### inter.`staff`
-If present, this attribute is the reference of the containing staff.
-For some Inters, such as `beam` or `stem`, there is not always a unique containing staff.
-### inter.`glyph`
-If present, this attribute is the reference of the underlying glyph.
-Not all Inters have an underlying glyph clearly defined.
-
-## <a name="bounds"></a>[inter]/bounds
-Every inter has a bounding box, specified in pixels with respect to the top-left corner of the sheet
-
-### bounds.`x`
-Integer abscissa of box left side
-### bounds.`y`
-Integer ordinate of box top side
-### bounds.`width`
-Integer box width
-### bounds.`height`
-Integer box height
-
 ## <a name="inters"></a>[sheet]/[page]/[system]/[sig]/inters
 This element is a wrapper for all inters defined in the sig.
 See [inter definitions].
@@ -1043,13 +999,51 @@ Examples of ensemble/members are:
 * [lyric-line] ensemble of [lyric-item] members,
 * [time-pair] ensemble of [time-number] members (numerator and denominator).
 
-All inters provide the common [inter] attributes (`glyph`, `grade`, `ctx-grade`,
-`frozen`, `staff` and `id`) and `bounds` child element.
-There is thus no need to replicate these descriptions for each element, except where any special 
-case is encountered.
+## Inter
+
+Note: The vast majority of elements refer to the `Inter` interface and are in fact sub-classes of
+the `AbstractInter` class.
+This is the reason why we start the description of all elements by this one and present here the
+common characteristics of all `Inter` elements.
+
+An [Inter class] instance formalizes an interpretation of a glyph (or a location in the sheet)
+as some musical object. 
+`Inter` is just an interface and many classes implements `Inter`.
+
+children:
+[bounds]
+
+### inter.`id`
+This ID attribute is the rank of the inter instance within the sheet inter index.
+### inter.`grade`
+This is the value, between 0.0 and 1.0, assigned to the *intrinsic* quality of the interpretation.
+### inter.`ctx-grade`
+This is the value, between 0.0 and 1.0, assigned to the *contextual* quality, which depends on the
+(intrinsic) grade, possibly augmented by the contribution of supporting elements nearby.
+### inter.`frozen`
+If present, this attribute signals that the interpretation cannot be challenged any more. 
+### inter.`manual`
+If present, this attribute signals that the interpretation was created manually by the user. 
+### inter.`staff`
+If present, this attribute is the reference of the containing staff.
+For some Inters, such as `beam` or `stem`, there is not always a unique containing staff.
+### inter.`glyph`
+If present, this attribute is the reference of the underlying glyph.
+Not all Inters have an underlying glyph clearly defined.
+
+## <a name="bounds"></a>[inter]/bounds
+Every inter has a bounding box, specified in pixels with respect to the top-left corner of the sheet
+
+### bounds.`x`
+Integer abscissa of box left side
+### bounds.`y`
+Integer ordinate of box top side
+### bounds.`width`
+Integer box width
+### bounds.`height`
+Integer box height
 
 Index of Inter definitions:
-
 [alter],
 [arpeggiato],
 [articulation],
@@ -1098,6 +1092,11 @@ Index of Inter definitions:
 [time-whole],
 [wedge],
 [word]
+
+All inters provide the common [inter] attributes (`glyph`, `grade`, `ctx-grade`,
+`frozen`, `staff` and `id`) and `bounds` child element.
+There is thus no need to replicate these descriptions for each element, except where any special 
+case is encountered.
 
 ## <a name="alter"></a>[sheet]/[page]/[system]/[sig]/[inters]/alter
 [AlterInter class] defines an isolated alteration sign (as opposed to a key alter).

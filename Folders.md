@@ -1,4 +1,4 @@
-This section summarizes the various folders used by Audiveris 5.0 version.
+This section summarizes the various folders used by Audiveris 5.1 version.
 
 Precise location sometimes depends on the operating system but more importantly on the folder 
 purpose:
@@ -67,7 +67,7 @@ Content:
 * `run.properties` where user-modified values of application constants are automatically persisted.
 * `logback.xml` to customize the general logging mechanism.
 * `user-actions.xml` to include additional actions in UI top menus.
-* `plugins/` folder for JavaScript plugins.
+* `plugins.xml` to define how to launch external music editors on user machine.
 
 ### Data folder
 

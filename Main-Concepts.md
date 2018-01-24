@@ -10,8 +10,8 @@ cached duplications or other informations that are not worth to persist beyond c
 step.
 
 
-As much as possible the topics are presented in a progressive and rather logical way, and linked
-with the most relevant Java classes in Audiveris code.
+As much as possible the topics of this documentation are presented in a progressive and rather 
+logical way, and linked with the most relevant Java classes in Audiveris code.
 
 To jump directly to any specific topic, the reader can use the following index,
 sorted in alphabetical order:
@@ -54,11 +54,16 @@ just above in current sheet or at the end of the previous sheet).
 In Audiveris, this logical containment is modeled as one instance of [Score class] per movement 
 (since "Score" is the word used by MusicXML), the score containing a sequence of one or several
 [Page class] instances.
-Generally, there is exactly one page per sheet, except when an indented system occurs in the middle
+Generally, there is exactly one page per sheet, except when an indented system appears in the middle
 of the sheet, thus beginning a new page within the same sheet.
 
 Several `Score` instances could be gathered into one instance of **Opus**.
 
+A sheet image may contain no music, this happens for example for a title or illustration or simply 
+a blank sheet.
+In that case, the sheet is marked as "invalid" (from the OMR point of view) and is considered as a 
+score break: It ends the current score and the next "valid" sheet (containing music) encountered if
+any will begin another score.
 
 
 ## <a name="steps"></a>Sheet processing steps
@@ -103,18 +108,18 @@ If so desired, current sheet data can be saved on disk at successful end of step
 
 Remarks:
 
-* As of this writing, there is no easy way to move OMR one step backward, i.e. cancel step S and get
-back to step S-1. 
-This would be possible at the cost of implementing some kind of "transactional" approach.  
-    * Today we can restart from either the initial image (read from input file) or from the binary 
-    table (read from project file) and then run sheet until step S-1.  
-    * We can also save data at end of step S-1, and reload from the saved project file.
-
+* As of this writing, there is no direct way to move OMR one step backward, i.e. stepping back from
+source step S to S-1 but we can always move to any target step T. 
+    * If the source (current) step S is lower than T, the processing will run on the missing steps
+    from S (excluded) to T (included).
+    * If the source step S is already at T or a later step, the processing will restart from the 
+    binary table (read from project file) and run until step T.  
+* We can always save data at end of any step, and reload later from the saved project file.
 
 * From OMR engine point of view, the smallest processing increment is to run a given step on a given 
 sheet. But there are also convenient ways to process, for example:
     * all steps for a given sheet,
-    * a given step for all book sheets, 
+    * a given step for all book sheets (in batch mode only), 
     * all steps for all book sheets.  
 
 * Depending on which resources are most critical between elapsed time, CPU and memory, several 
@@ -128,19 +133,20 @@ status (read: no step is in progress).
     location in original image for easy online tracking. 
     * Another example is to export a given movement (score) of a book into a MusicXML file or 
     on-the-fly as a data stream to a sequencer.
+    Passing the MusicXML file to various external programs is the purpose of plugins.
 
 
 ## <a name="glyph"></a>Glyph
 
 A glyph ([Glyph class]) is nothing more than an un-mutable set of foreground (black) pixels, 
-precisely located in a sheet image.
+precisely located in a sheet binary image.
 
 It carries no shape.
 
 It is not related to a staff.
 It does not even belong to a system. 
-The reason is there is no safe way to assign a glyph located in the "gutter" between two systems or
-two staves: does it belong to the upper or the lower system/staff?
+The reason is there is no reliable way to assign a glyph located in the "gutter" between two systems
+or two staves: does it belong to the upper or the lower system/staff?
 
 These restrictions on glyphs don't apply to glyph *interpretations* (see [Inter](#inter)).
 
@@ -159,7 +165,7 @@ final value may get converted to a (fixed) glyph which can then be stored.
 
 A sample ([Sample class]) is a `Glyph` augmented by `shape` and scale informations. 
 It is meant only to store concrete training samples to be used later for training the glyph
-classifier (implemented as a neural network).
+classifier.
 
 ## <a name="inter"></a>Inter
 
@@ -208,9 +214,7 @@ There are 3 kinds of relation:
     For some other reason than overlap, two interpretations may not be compatible.  
     Keeping the same example of staff header, a clef interpretation may not be compatible with a
     certain key-signature interpretation located right after the clef and thus linked by an 
-    `INCOMPATIBLE` exclusion.  
-    Another example is the case of a note head interpretation located on the "wrong" side of a stem
-    interpretation.
+    `INCOMPATIBLE` exclusion.
 
 * **Neutral** relation
 

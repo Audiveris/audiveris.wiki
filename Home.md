@@ -4,7 +4,7 @@
 **Audiveris OMR** is an *Optical Music Recognition* engine for the Common Western Music Notation
 working on printed music sheets to convert them into a machine readable form.
 
-This is the home of Audiveris OMR wiki.
+This is the home of Audiveris OMR wiki, updated for 5.1 release.
 
 In the sidebar on the right, topics are gathered according to the intended use of this software:
 

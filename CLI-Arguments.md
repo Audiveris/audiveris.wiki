@@ -18,13 +18,13 @@ We then review the other options using alphabetical order.
 Launching Audiveris with a `-help` argument will just display something like:
 
     Audiveris Version:
-       5.0.0
+       5.1.0
 
     Syntax:
-       audiveris [OPTIONS] [--] [INPUT_FILES]
+        audiveris [OPTIONS] [--] [INPUT_FILES]
 
     @file:
-       Content to be extended in line
+        Content of file to be extended in line
 
     Options:
      -batch                                 : Run with no graphic user interface
@@ -48,30 +48,30 @@ Launching Audiveris with a `-help` argument will just display something like:
      -transcribe                            : Transcribe whole book
 
     Input file extensions:
-       .omr        : book file
-       [any other] : image file
+        .omr        : book file  (input/output)
+        [any other] : image file (input)
 
     Sheet steps are in order:
-       LOAD       : Load the sheet (gray) picture
-       BINARY     : Binarize the sheet picture
-       SCALE      : Compute sheet line thickness, interline, beam thickness
-       GRID       : Retrieve staff lines, barlines, systems & parts
-       HEADERS    : Retrieve Clef-Key-Time systems headers
-       STEM_SEEDS : Retrieve stem thickness & seeds for stems
-       BEAMS      : Retrieve beams
-       LEDGERS    : Retrieve ledgers
-       HEADS      : Retrieve note heads & whole notes
-       STEMS      : Build stems connected to heads & beams
-       REDUCTION  : Reduce conflicts in heads, stems & beams
-       CUE_BEAMS  : Retrieve cue beams
-       TEXTS      : Call OCR on textual items
-       MEASURES   : Retrieve raw measures from groups of bar lines
-       CHORDS     : Gather notes heads into chords
-       CURVES     : Retrieve slurs, wedges & endings
-       SYMBOLS    : Retrieve fixed-shape symbols
-       LINKS      : Link and reduce symbols
-       RHYTHMS    : Handle rhythms within measures
-       PAGE       : Connect systems within page
+        LOAD       : Load the sheet (gray) picture
+        BINARY     : Binarize the sheet picture
+        SCALE      : Compute sheet line thickness, interline, beam thickness
+        GRID       : Retrieve staff lines, barlines, systems & parts
+        HEADERS    : Retrieve Clef-Key-Time systems headers
+        STEM_SEEDS : Retrieve stem thickness & seeds for stems
+        BEAMS      : Retrieve beams
+        LEDGERS    : Retrieve ledgers
+        HEADS      : Retrieve note heads & whole notes
+        STEMS      : Build stems connected to heads & beams
+        REDUCTION  : Reduce conflicts in heads, stems & beams
+        CUE_BEAMS  : Retrieve cue beams
+        TEXTS      : Call OCR on textual items
+        MEASURES   : Retrieve raw measures from groups of bar lines
+        CHORDS     : Gather notes heads into chords
+        CURVES     : Retrieve slurs, wedges & endings
+        SYMBOLS    : Retrieve fixed-shape symbols
+        LINKS      : Link and reduce symbols
+        RHYTHMS    : Handle rhythms within measures
+        PAGE       : Connect systems within page
 
 ### `-batch`
 
@@ -153,6 +153,8 @@ This option is meant for advanced users only.
 ### `-sample`
 
 Saves all recognized symbols of the book as training samples in the book folder.
+
+These are meant to train the current (5.x) classifiers.
 
 ### `-save`
 
