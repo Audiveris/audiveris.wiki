@@ -1,5 +1,7 @@
 Being updated for 5.1 release
 
+* [[Perspective]]
+
 ## For Users
 
 * [[Installation]]
@@ -7,6 +9,7 @@ Being updated for 5.1 release
 * [[CLI Arguments]]
 * [[Folders]]
 * [[Main Concepts]]
+* [[User Interface]]
 
 ## For Developers
 

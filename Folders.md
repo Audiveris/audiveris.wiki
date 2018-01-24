@@ -118,9 +118,9 @@ proper XDG environment variables. Otherwise they will be defined with respect to
 * `log`: **`${XDG_CACHE_HOME}/AudiverisLtd/audiveris/log`**   
     fall-back: **`~/.cache/AudiverisLtd/audiveris/log`**
 
-### Mac
+### MacOS
 
-On Mac, Audiveris user folders are defined with respect to your home environment.
+On MacOS, Audiveris user folders are defined with respect to your home environment.
 
 * `config`: **`${HOME}/Library/Application Support/AudiverisLtd/audiveris`**
 * `data`: **`${HOME}/Library/AudiverisLtd/audiveris/data`**
