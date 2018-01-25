@@ -10,12 +10,12 @@ We initially thought that Audiveris could address only the engine features and t
 resulting data to any kind of tools like music editors, which are programs specifically designed
 for end-user interactions. Clear and simple!
 
-Reality, as usual, is more nuanced:
+Reality is more nuanced:
 
 * <b>OMR export</b>:
     Audiveris stores its internal data in `.omr` project files, which are zip archives of
     structured XML files, using a specific format for OMR data.
-    This format is public and documented (see [this description] (https://github.com/Audiveris/audiveris/wiki/Project-Structure).
+    This format is public and documented (see [this description](https://github.com/Audiveris/audiveris/wiki/Project-Structure).
     Any external program could access the OMR information, but there is yet no standard for
     OMR information.
 
