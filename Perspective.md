@@ -14,43 +14,43 @@ Reality is more nuanced:
 
 * <b>OMR export</b>:
     Audiveris stores its internal data in `.omr` project files, which are zip archives of
-    structured XML files, using a specific format for OMR data.
-    This format is public and documented (see [this description](https://github.com/Audiveris/audiveris/wiki/Project-Structure).
+    structured XML files, using a specific format for OMR data, both public and
+    [documented](https://github.com/Audiveris/audiveris/wiki/Project-Structure).
     Any external program could access the OMR information, but there is yet no standard for
     OMR information.
 
 * <b>MusicXML export</b>:
     Audiveris can export data in `.mxl` files, which are zip archives of structured XML files,
-    using `MusicXML` format (Audiveris 5.1 supports MusicXML 3.0).
-    MusicXML is a de facto standard, meant for symbolic data exchange between music applications.
-    It is fine for a music sequencer, which can be used to play back the music.
+    using [MusicXML](http://usermanuals.musicxml.com/MusicXML/MusicXML.htm) format version 3.0.
+    MusicXML is a de facto standard, meant for symbolic data exchange between music applications
+    which can usually edit and play back the music.
     It lacks many physical information that OMR deals with, for example a note head can be located
     with respect to its staff, but the staff lines themselves are not defined.
     
-    Many score printouts are of poor quality, OMR is still a research area  and so, despite 
-    artificial intelligence miracles, there are and will always be remaining errors.
-    Just to be able to export valuable MusicXML, Audiveris needs to reach pretty good OMR results.
+    Many score printouts are of poor quality and OMR is still a research area, so there will always
+    be remaining errors.
+    And just to be able to export valuable MusicXML, Audiveris needs to reach pretty good OMR results.
 
 * <b>Error correction</b>:
     To validate a score or to correct the remaining errors, the user needs tools that are designed
     for this task.
     While most music editors focus on score creation, here we need score validation, comparison
-    with original image, error detection, error correction.
+    with original image, error detection and error correction.
 
     To this end, physical information is key, beginning with the precise location of each element
     in the original image, to allow visual checking of differences.
-    This requires strict fidelity in music layout, something that most music editors don't provide.
-    And if the staff lines are rather wavy in the original image, the MusicXML-based display will
+    This requires strict fidelity in **music layout**, something that most music editors don't provide.
+    And if the original image exhibits **wavy staff lines**, the MusicXML-based rendering will
     never allow a clean overlay.
 
 * <b>OMR Dataset</b>:
-    In order to train the coming classifiers based on deep learning techniques (both patch 
-    classifier and full-system classifier), we will need large amounts of training symbolic data.
+    In order to train the coming classifiers based on deep learning techniques (we name them **patch**
+    classifier and **full-system** classifier), we will need large amounts of training symbolic data.
     This data must originate from validated scores, both synthetic scores and manually validated
     OMR'ed printed scores. The first for pre-training, the second for fine training.
 
     Just to produce validated/corrected OMR'ed scores, we need a user interface that today can work
     only on Audiveris OMR format.
-    For this simple reason, we have to provided a user interface which at least allows the user to
-    correct the key training items: all the symbols with fixed shape and size.
+    For this simple reason, we set UI priority on the key training items: 
+    **the symbols with fixed shape and size**.
 
