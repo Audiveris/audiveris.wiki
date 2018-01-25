@@ -1,4 +1,3 @@
-# Perspective
 
 The 5.0 release was focused on the OMR engine and could run in batch and in interactive mode, but
 the 5.1 is the first release with true user interface features within the 5.x series.
