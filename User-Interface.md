@@ -12,15 +12,15 @@ will help you master the entities that this UI deals with (glyphs, inters, relat
 
 The rest of this document is organized as follows:
 
-1.	Which <b>entities</b> are handled,
-2.	Which <b>actions</b> are possible on these entities,
-3.	Which user <b>gestures</b> can trigger these actions.
+1.	Which [entities](#Entities) are handled,
+2.	Which [actions](#Actions) are possible on these entities,
+3.	Which user [gestures](#gestures) can trigger these actions.
 
 ## Entities
 
 We can think of Audiveris OMR as a process that takes an image as input and produces
 as output a structured collection of music symbols.   
-The OMR engine is one actor, which moves from step to step, impacting a bunch of entities.
+The OMR engine is one actor, which moves forward from step to step, impacting a bunch of entities.
 The OMR user is another actor, which can interactively modify some entities, and decide how to move
 the engine.
 
@@ -67,8 +67,9 @@ So which symbols are "static" objects and which are "volatile" inters?:
     *   slur
     *   sentence
     *   word
-    *   and so on and so forth. Hint: in the Java source code, their class name ends with "Inter",  
-        but you are not required to read the code...
+    *   and so on and so forth.  
+        Hint: in the Java source code, they are all located in the `org.audiveris.omr.sig.inter` package 
+        and their class name ends with "Inter", but you are not required to read the source code...
 
 \[TODO: Insert here the current set of Inter classes that are actually modifiable!\]
 
@@ -160,9 +161,9 @@ If no precise pixels can be selected, you can often directly drag a "ghost" Inte
 palette, and drop the "ghost" precisely at the desired location.   
 Pay attention to the precision of location, because the relation(s) with the nearby inter(s) if any,
 will be set automatically, but only if the geometrical relationships can apply.
-If not, you will have to set the relation manually afterwards.
-
-As of this writing, only fixed-shape inters can be added.
+If not, you will have to set the relation manually afterwards.  
+As of this writing, only fixed-shape inters can be added via drag n' drop, since there is yet
+no support for inter resizing.
 
 Adding an inter may trigger joint actions, when the inter starts a brand new ensemble:
 
@@ -198,7 +199,7 @@ Inters first and the dependent Inters second.
 
 Non-mandatory relations are never searched for automatically.
 An example of non-mandatory relation is the case of a direction sentence which don't always have
-a chord precisely above or below0
+a chord precisely above or below.
 For such non-mandatory relations, the user has to decide to set them manually.
 
 A manual unlink simply removes the relation, which may or not have an impact on the 
@@ -233,7 +234,7 @@ Glyphs and Inters can be selected in the same manners:
     adds this entity to the current selection, whether the selection was done via point or lasso.
 
 *   **Naming an entity**: Entering the integer ID of a glyph in the Glyph-Board spinner or the Id
-    of an Inter in the Inter-Board spinner select this entity.
+    of an Inter in the Inter-Board spinner selects this entity.
 
 *   **Pointing outside of any entity**: This clears both glyphs and inters selections
 
@@ -265,8 +266,8 @@ Glyphs and Inters can be selected in the same manners:
         Both will launch the OCR on the selected glyph, to generate one or several sentences of
         words, the "lyrics" button guiding specifically towards lyric lines and items.
 
-*   You can work the other way round, by first picking up a shape in one of the shape palette 
-    categories, drag the "ghost" inter to the desired location and drop it there.   
+*   You can work the other way round: You can first pick up a shape in one of the shape palette 
+    categories, then drag the "ghost" inter to the desired location and drop it there.   
     The best way to make sure you select the right staff is to hover the staff before dropping the
     ghost inter. If you don't do that, the drop will be discarded.   
 
@@ -304,6 +305,6 @@ Glyphs and Inters can be selected in the same manners:
 
 *   Click on the Redo button (right-pointing arrow, located on tool bar)
 
-*   Press CTRL-SHIFT-Z (for Windows. TODO: To be confirmed for the other OSes).
+*   Press SHIFT-CTRL-Z (for Windows. TODO: To be confirmed for the other OSes).
 
 ***
