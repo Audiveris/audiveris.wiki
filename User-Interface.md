@@ -6,9 +6,9 @@ Then, you should turn to the document at hand only for a thorough understanding 
 purpose.
 
 For a good understanding of the rationale and also the current limitations of this interface,
-we recommend to read the [perpective](Perspective.md) section.
-Also, reading the [main concepts](Main-Concepts.md) will help you master the entities that this
-UI deals with (glyphs, inters, relations, containers, etc).
+we recommend to read the [perpective](https://github.com/Audiveris/audiveris/wiki/Perspective) section.
+Also, reading the [main concepts](https://github.com/Audiveris/audiveris/wiki/Main-Concepts)
+will help you master the entities that this UI deals with (glyphs, inters, relations, containers, etc).
 
 The rest of this document is organized as follows:
 
