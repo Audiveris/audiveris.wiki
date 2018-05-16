@@ -44,7 +44,7 @@ Reality is more nuanced:
 
 * <b>OMR Dataset</b>:
     In order to train the coming classifiers based on deep learning techniques (we name them **patch**
-    classifier and **full-system** classifier), we will need large amounts of training symbolic data.
+    classifier and **full-page** classifier), we will need large amounts of training symbolic data.
     This data must originate from validated scores, both synthetic scores and manually validated
     OMR'ed printed scores. The first for pre-training, the second for fine training.
 
