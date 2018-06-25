@@ -67,6 +67,14 @@ The branch is then deleted.
     git merge basic-ui
     git push
 
+#### c/ To delete the branch (local)
+
+    git branch -d basic-ui
+
+#### d/ To delete the branch (remote)
+
+    git push origin --delete basic-ui
+
 ### Release
 
 #### a/ To start a release
