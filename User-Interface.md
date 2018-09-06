@@ -1,4 +1,5 @@
-This document describes the end-user interface which has just been added to Audiveris OMR in its 5.1 release.
+This document describes the end-user interface which has just been added to Audiveris OMR in its
+5.1 release.
 
 We are considering the possibility of recording short sketches of user interacting with Audiveris
 to introduce the most frequent scenarios in a lively manner.
@@ -68,8 +69,9 @@ So which symbols are "static" objects and which are "volatile" inters?:
     *   sentence
     *   word
     *   and so on and so forth.  
-        Hint: in the Java source code, they are all located in the `org.audiveris.omr.sig.inter` package 
-        and their class name ends with "Inter", but you are not required to read the source code...
+        Hint: in the Java source code, they are all located in the `org.audiveris.omr.sig.inter`
+        package and their class name ends with "Inter",
+        but you are not required to read the source code...
 
 \[TODO: Insert here the current set of Inter classes that are actually modifiable!\]
 
@@ -251,8 +253,8 @@ Glyphs and Inters can be selected in the same manners:
 *   When one or several glyphs are selected, a resulting compound glyph is automatically built and
     made available for inter creation with proper shape using the location and bounds of the 
     underlying glyph.   
-    Note that if the related staff cannot easily be determined by the context, you will be prompted to select
-    the staff above or the staff below.  
+    Note that if the related staff cannot easily be determined by the context, you will be prompted
+    to select the staff above or the staff below.  
 
     The target shape can be selected as follows:
 

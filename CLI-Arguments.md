@@ -27,25 +27,25 @@ Launching Audiveris with a `-help` argument will just display something like:
         Content of file to be extended in line
 
     Options:
-     -batch                                 : Run with no graphic user interface
-     -export                                : Export MusicXML
-     -force                                 : Force step/transcribe re-processing
-     -help                                  : Display general help then stops
-     -option key=value                      : Define an application constant
-     -output <output-folder>                : Define base output folder
-     -print                                 : Print out book
-     -run <qualified-class-name>            : Run provided class on valid sheets
-     -sample                                : Sample all book symbols
-     -save                                  : Save book
-     -sheets int[]                          : Select specific sheets numbers and
-                                              ranges (like 2-5)
-     -step [LOAD | BINARY | SCALE | GRID |  : Define a specific processing step
-     HEADERS | STEM_SEEDS | BEAMS |            
-     LEDGERS | HEADS | STEMS | REDUCTION |     
-     CUE_BEAMS | TEXTS | MEASURES | CHORDS     
-     | CURVES | SYMBOLS | LINKS | RHYTHMS      
-     | PAGE]                                   
-     -transcribe                            : Transcribe whole book
+    -annotate                              : (advanced) Annotate book symbols
+    -batch                                 : Run with no graphic user interface
+    -export                                : Export MusicXML
+    -force                                 : Force step/transcribe re-processing
+    -help                                  : Display general help then stop
+    -option key=value                      : Define an application constant
+    -output <output-folder>                : Define base output folder
+    -print                                 : Print out book
+    -run <qualified-class-name>            : (advanced) Run provided class on valid sheets
+    -sample                                : (advanced) Sample all book symbols
+    -save                                  : Save book on every successful batch step
+    -sheets int[]                          : Select specific sheets numbers and ranges (like 2-5)
+    -step [LOAD | BINARY | SCALE | GRID |  : Define a specific target step
+    HEADERS | STEM_SEEDS | BEAMS |            
+    LEDGERS | HEADS | STEMS | REDUCTION |     
+    CUE_BEAMS | TEXTS | MEASURES | CHORDS     
+    | CURVES | SYMBOLS | LINKS | RHYTHMS      
+    | PAGE]                                   
+    -transcribe                            : Transcribe whole book
 
     Input file extensions:
         .omr        : book file  (input/output)
@@ -141,7 +141,7 @@ will be put as a sibling file of the `.omr` file.
 
 ### `-print`
 
-Prints out the book content as a `".pdf"` file in the book folder.
+Prints out the book content as a `"-print.pdf"` file in the book folder.
 
 ### `-run`
 
@@ -158,10 +158,9 @@ These are meant to train the current (5.x) classifiers.
 
 ### `-save`
 
-Saves the current OMR processing as a `".omr"` book file in the book folder.
+Saves *every* successful batch step into the`".omr"` book file in the book folder.
 
-This option is useful only in batch mode. In interactive mode, the user is prompted for saving a
-book if some work is still unsaved on this book.
+This option is effective only in batch mode.
 
 ### `-sheets`
 
