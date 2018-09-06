@@ -17,6 +17,7 @@ Being updated for 5.1 release
 * [[Environment]]
 * [[Git Workflow]]
 * [[Dependencies]]
+* [[Create an Installer for Windows Systems]]
 
 **Data Model**
 * [[Project Structure]]
