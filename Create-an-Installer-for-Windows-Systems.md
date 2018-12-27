@@ -1,37 +1,82 @@
-For Windows systems an installer is provided that uses the NSIS installer system.
-## what you need
-The simplest way to get NSIS is to download the **HM NIS EDIT** from here:
-[http://hmne.sourceforge.net](http://hmne.sourceforge.net).
+# Windows installer
 
-Additionally you need the NSIS compiler that can be found here:
-https://sourceforge.net/projects/nsis/ 
+## Update notice
 
-After installation you can load the provided NSI-file from the Audiveris GIT repro (under path /dev):
-_**Installer.nsi**_
+Baruch wrote the first version of this documentation, when he started the development of a Windows
+installer for Audiveris software.
 
-## Setup the Installer IDE
-You need to create/modify the Compiler profile (you can simply use the default) in order to provide the version number for the creation of the setup file:
-
-**NSIS | edit compiler profile**
-opens the list of profiles. Select "**default**" and press "**edit profile**".
-In the following dialog window press "Add" in order to create a new compiler directive "VERSION", with the version ID as value.
+Later, his work was integrated into the gradle-based mainstream building process.
+This documentation was updated accordingly, and now describes the automated generation of two
+Audiveris Windows installers, one for 32-bit and one for 64-bit environments.
 
 ## Prerequisites
-### Binaries
-The installer expects the Audiveris binaries in the directory /build/distributions/Audiveris. During compilation using gradlew only a zipped file is created. It must be unpacked before running the NSIS compiler.
-Assure to have a clean build! To be sure you can run "./gradlew clean build" before building the code.
 
+### Installer sources
+
+You should have cloned the Audiveris repository via a command like:
+
+```sh
+  git clone https://github.com/Audiveris/audiveris.git
+```
+Then all sources are readily available:
+
+* `dev/installer-windows/Installer.nsi`  
+  This is the main input script for the NSIS compiler.
+* `dev/installer-windows/FileAssociationWithIcon.nsi`  
+  This is an external script to handle association between `.omr` files and Audiveris program.
+* `build.gradle`  
+  This is the global Audiveris building script which notably launches the NSIS compiler.
+
+### NSIS compiler
+
+If the NSIS compiler is not yet installed on your Windows machine, you can download it from
+[https://sourceforge.net/projects/nsis/](https://sourceforge.net/projects/nsis/).
+Current version as of this writing is `nsis-3.04-setup.exe`.
+
+Running this file installs the compiler.
+Please respect the default installation location (`C:\Program Files (x86)\` or `C:\Program Files\`)
+because the build script will try these locations unless the compiler can be found on path.
 
 ### Tesseract
-The tesseract data are expected in exact this directory of your PC:
-**C:\Program Files (x86)\tesseract-ocr\tessdata**
 
-If they are at a different place, you need to edit the NSI file.
+The build process will properly grab Tesseract software binaries.
 
-## Compilation
-Finally you should be able to start the compilation process by "NSIS | compile script".
-The compiled setup file will be in the same directory as the NSI file (normally: /dev)
+However, Tesseract language data files (which provide support for various languages such as
+`deu`, `eng`, `fra`, `ita`, etc) must be available precisely at
+`C:\Program Files (x86)\tesseract-ocr\tessdata`.
 
+Please make sure these are Tesseract **3.04** files (rather than more recent but non compatible 4.0)
 
+If they are at a different location, you will need to manually edit the `Installer.nsi` file.
 
+### Gradle
 
+We call gradle via its wrapper (`gradlew`), which takes care of grabbing and launching the proper
+gradle version.
+
+So, instead of calling gradle directly, we use:
+
+* `./gradlew` on Linux, Mac, Cygwin terminal on Windows
+* `gradle.bat` on a Windows terminal
+
+## Generating the installers
+
+Make sure you start from a clean status:
+```sh
+  ./gradlew clean
+```
+
+Then select one of the following gradle tasks:
+```sh
+  ./gradlew installer_windows-x86     # for the 32-bit installer
+```
+```sh
+  ./gradlew installer_windows-x86_64  # for the 64-bit installer
+```
+```sh
+  ./gradlew installers                # for both installers
+```
+
+The generated installers can then be found in the `build/installers/` folder, for example:
+* `build/installers/AudiverisSetup-5.1.0-windows-x86.exe`
+* `build/installers/AudiverisSetup-5.1.0-windows-x86_64.exe`
