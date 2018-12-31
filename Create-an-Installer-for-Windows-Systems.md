@@ -2,11 +2,11 @@
 
 ## Update notice
 
-Baruch wrote the first version of this documentation, when he started the development of a Windows
-installer for Audiveris software.
+Baruch wrote the first version of this documentation, when he developed a Windows installer for
+Audiveris 5.x software.
 
 Later, his work was integrated into the gradle-based mainstream building process.
-This documentation was updated accordingly, and now describes the automated generation of two
+This documentation was updated accordingly and now describes the automated generation of two
 Audiveris Windows installers, one for 32-bit and one for 64-bit environments.
 
 ## Prerequisites
@@ -25,7 +25,8 @@ Then all sources are readily available:
 * `dev/installer-windows/FileAssociationWithIcon.nsi`  
   This is an external script to handle association between `.omr` files and Audiveris program.
 * `build.gradle`  
-  This is the global Audiveris building script which notably launches the NSIS compiler.
+  This is the global Audiveris building script which notably launches the NSIS compiler with proper
+  parameters.
 
 ### NSIS compiler
 
@@ -35,7 +36,7 @@ Current version as of this writing is `nsis-3.04-setup.exe`.
 
 Running this file installs the compiler.
 Please respect the default installation location (`C:\Program Files (x86)\` or `C:\Program Files\`)
-because the build script will try these locations unless the compiler can be found on path.
+because the build script will try these locations unless the NSIS compiler can be found on path.
 
 ### Tesseract
 
