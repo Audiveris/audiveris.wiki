@@ -154,12 +154,14 @@ At this point, a new tab ("Annotations") appears to display all the annotations 
 page classifier.
 
 ![](/assets/annotations_tab.png)
+[[/assets/annotations_tab.png]]
 
 Move at least to the `GRID` step and now the usual "Data" tab appears.
 On the right side, in the boards column, there is a new board named "Patch Classifier".
 Select any point in the image on Data tab and observe the display of this patch classifier.
 
 ![](/assets/patch_head.png)
+[[/assets/patch_head.png]]
 
 Finally, you can complete the transcription.
 The annotations from the page classifier are taken into account to populate the final OMR data.
@@ -173,6 +175,7 @@ While in 5.x you could reset processing to `BINARY` step, now you can also reset
 step.
 
 ![](/assets/sheet_menu.png)
+[[/assets/sheet_menu.png]]
 
 <!-- List of references -->
 [detection-service]:    https://github.com/tuggeluk/Detection_Service

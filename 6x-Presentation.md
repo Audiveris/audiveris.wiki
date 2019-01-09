@@ -105,6 +105,7 @@ enough for the neural network to "grab" relevant context data.
 The classifier output is a vector of probabilities indexed by symbol shape.
 
 ![](/assets/patch_keySharp.png)
+[[/assets/patch_keySharp.png]]
 
 The picture above presents the patch classifier in action:
 
@@ -135,6 +136,7 @@ composed of:
 * Confidence (a value in 0..1 range).
 
 ![](/assets/page_annotations.png)
+[[/assets/page_annotations.png]]
 
 The picture above presents a few annotations drawn on input image.
 

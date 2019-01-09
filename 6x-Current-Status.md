@@ -40,8 +40,8 @@ side was abscissa-wise too far from the related stem.
 We had to relax several OMR engine checks to get these flags accepted.
 See the case below:
 
-[[/assets/flag_poor_bounds.png]] <!-- on Wiki site -->
 ![](/assets/flag_poor_bounds.png) <!-- locally -->
+[[/assets/flag_poor_bounds.png]] <!-- on Wiki site -->
 
 ## Chula example
 
@@ -68,23 +68,28 @@ Unfortunately this rest8th was mistaken for a rest16th, but it's worth noting th
 could never be resolved by Audiveris 5.x engine.
 
 ![](/assets/good_overlap.png)
+[[/assets/good_overlap.png]]
 
 Here below are the outputs of the patch classifier, for the flag and for the rest.
 They are both correct:
 
 ![](/assets/patch_flag8thUp.png)
+[[/assets/patch_flag8thUp.png]]
 ![](/assets/patch_rest8th.png)
+[[/assets/patch_rest8th.png]]
 
 
 Wrong classification can lead to invalid key signature, as follows, where one of the keyFlat
 symbols was mistaken for an accidentalFlat:
 
 ![](/assets/invalid_flat_key.png)
+[[/assets/invalid_flat_key.png]]
 
 Another problem is the non-detection on the two timeSig4 symbols, see below.
 This resulted in invalid times signatures (numerator without denominator)
 
 ![](/assets/invalid_time_sig.png)
+[[/assets/invalid_time_sig.png]]
 
 What should the OMR engine do when it encounters such invalid configurations?
 As of this writing, the "confidence" attribute provided with any detected symbol comes with the
@@ -109,7 +114,9 @@ Fortunately, here are the patch classifier outputs on the 2 problems listed abov
 Respectively the mistaken keyFlat and the missing timeSig4 symbols are correctly recognized:
 
 ![](/assets/patch_keyFlat.png)
+[[/assets/patch_keyFlat.png]]
 ![](/assets/patch_timeSig4.png)
+[[/assets/patch_timeSig4.png]]
 
 Also, we can compare the behavior of page and patch classifiers on less frequent symbols,
 as in this horizontal sequence of pedal symbols here below.
@@ -118,18 +125,23 @@ The page annotations show a correct keyboardPedalPed (though its bounds are stro
 shifted), a keyboardPedalUp mistaken for a restQuarter and a keyboardPedalPed not detected:
 
 ![](/assets/bad_pedals.png)
+[[/assets/bad_pedals.png]]
 
 On the same sequence, the patch classifier works much better:
 
 ![](/assets/patch_pedal1.png)
+[[/assets/patch_pedal1.png]]
 ![](/assets/patch_pedalUp.png)
+[[/assets/patch_pedalUp.png]]
 ![](/assets/patch_pedal2.png)
+[[/assets/patch_pedal2.png]]
 
 Is this to say that the patch classifier is our silver bullet?
 
 Well it has sometimes a weird behavior, the most problematic one relates to black note heads.
 
 ![](/assets/patch_wrong_head.png)
+[[/assets/patch_wrong_head.png]]
 
 Very often, standard black note heads are mistaken for *small* black note heads.
 It is so frequent, that we can suspect a bug somewhere.
@@ -138,9 +150,13 @@ Here below, we can observe in a horizontal sequence of natural / head / sharp / 
 that accidental symbols are well recognized by the patch classifier, but black note heads are not.
 
 ![](/assets/patch_natural.png)
+[[/assets/patch_natural.png]]
 ![](/assets/patch_head1.png)
+[[/assets/patch_head1.png]]
 ![](/assets/patch_sharp.png)
+[[/assets/patch_sharp.png]]
 ![](/assets/patch_head2.png)
+[[/assets/patch_head2.png]]
 
 In short, we can say that the patch classifier is promising but still needs to be worked upon.
 
