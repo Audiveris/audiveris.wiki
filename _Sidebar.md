@@ -25,12 +25,6 @@ Updated for 5.1 release
 * [[binary-xml]]
 * [[sheet#N-xml]]
 
-**Architecture**
-* [[TBD]]
-
-**Internals**
-* [[TBD]]
-
 ## 6.x prototype
 
 * [Presentation](6x-Presentation)
