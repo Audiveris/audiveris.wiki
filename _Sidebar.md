@@ -33,7 +33,7 @@ Updated for 5.1 release
 
 ## 6.x prototype
 
-* [[/6x/Presentation|Presentation]]
+* [[Presentation|/6x/Presentation]]
 * [Training](6x/Training)
 * [Running](6x/Running)
 * [Current Status](6x/Current-Status)
