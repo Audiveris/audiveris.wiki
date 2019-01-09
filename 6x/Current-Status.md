@@ -42,6 +42,7 @@ See the case below:
 
 ![](/assets/flag_poor_bounds.png)
 <img src="../assets/flag_poor_bounds.png">
+<img src="/assets/flag_poor_bounds.png">
 
 ## Chula example
 
