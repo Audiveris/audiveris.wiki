@@ -41,6 +41,8 @@ We had to relax several OMR engine checks to get these flags accepted.
 See the case below:
 
 ![](/assets/flag_poor_bounds.png)
+[[../assets/flag_poor_bounds.png]]
+[[/assets/flag_poor_bounds.png]]
 <img src="../assets/flag_poor_bounds.png">
 <img src="/assets/flag_poor_bounds.png">
 
