@@ -1,4 +1,4 @@
-Being updated for 5.1 release
+Updated for 5.1 release
 
 * [[Perspective]]
 
@@ -31,4 +31,9 @@ Being updated for 5.1 release
 **Internals**
 * [[TBD]]
 
-***
+## 6.x prototype
+
+* [Presentation](/6x/Presentation.md)
+* [Training](/6x/Training.md)
+* [Running](/6x/Running.md)
+* [Current Status](/6x/Current-Status.md)
