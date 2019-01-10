@@ -60,7 +60,7 @@ of good quality though not digitally rendered, rather simple.
   - pair of repeatDot's mistaken for flag32ndDown
   - keyFlat mistaken for accidentalFlat (2 times)
 
-18 errors for about 217 symbols gives an error rate of 8.3%, not so good.
+15 errors for about 217 symbols gives an error rate of 6.9%, not so good.
 (Audiveris 5.1 gives 3 errors (1.4%) on the same input)
 
 Note that a case of overlapping symbols (a flag and a rest) is well detected.
