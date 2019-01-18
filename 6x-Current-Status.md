@@ -3,11 +3,24 @@
 Purpose of this chapter is to present results of Audiveris 6.0 prototype, now that we have reached
 a first integration of page classifier into Audiveris and a demo of patch classifier.
 
-## Dichterliebe example
+We have not carried a thorough analysis on numerous scores.
+But we detail here a hand-full of score examples, which exhibits typical behaviors of 5.x and 6.0
+versions:
 
-Score input is available [here](https://github.com/Audiveris/audiveris/blob/master/data/examples/Dichterliebe01.pdf).
+| Example      | Main Characteristics |
+|--------------|----------------------|
+| [Dichterliebe](#Dichterliebe) | perfect synthetic |
+| [Chula](#Chula) | simple real scan |
+| [BachInvention5](#BachInvention5) | non-uniform illumination |
+| [Wunder](#Wunder) | poor-quality and crowded |
+
+## Dichterliebe
+
+![](/assets/Dichterliebe01-1.png) <!-- locally -->
+[[/assets/Dichterliebe01-1.png]] <!-- on Wiki site -->
 
 This score is part of Audiveris standard examples (by curtesy of Michael Good).
+Original PDF is available [here](https://github.com/Audiveris/audiveris/blob/master/data/examples/Dichterliebe01.pdf).
 It is a 2-page score, digitally rendered (perhaps by Finale?) and thus of perfect quality..
 
 * Page #1, 275 annotations reported, with 6 errors:
@@ -17,7 +30,6 @@ It is a 2-page score, digitally rendered (perhaps by Finale?) and thus of perfec
   - flag16thDown mistaken for flag32ndDown
   - flag16thDown mistaken for flag8thDown
   - "8" text mistaken for fingering2
-
 
 * Page #2, 361 annotations reported, with 12 errors:
   - accidentalSharp mistaken for accidentalNatural (3 times)
@@ -43,12 +55,16 @@ See the case below:
 ![](/assets/flag_poor_bounds.png) <!-- locally -->
 [[/assets/flag_poor_bounds.png]] <!-- on Wiki site -->
 
-## Chula example
+## Chula
 
-Score input is available [here](https://github.com/Audiveris/audiveris/blob/master/data/examples/chula.png).
+![](/assets/chula.png) <!-- locally -->
+[[/assets/chula.png]] <!-- on Wiki site -->
 
-This score is part of Audiveris examples, it's a scan of a real-world printed score,
-of good quality though not digitally rendered, rather simple.
+This score is part of Audiveris examples, available
+[here](https://github.com/Audiveris/audiveris/blob/master/data/examples/chula.png).
+
+It's a scan of a real-world printed score, of good quality though not digitally rendered,
+rather simple.
 
 * 214 annotations reported with 18 errors
   - timeSig4 not detected (2 times)
@@ -161,12 +177,15 @@ that accidental symbols are well recognized by the patch classifier, but black n
 
 In short, we can say that the patch classifier is promising but still needs to be worked upon.
 
-## Bach Invention 5 example
+## BachInvention5
 
-Score input is available [here](https://github.com/Audiveris/audiveris/blob/master/data/examples/BachInvention5.jpg).
+![](/assets/BachInvention5.jpg) <!-- locally -->
+[[/assets/BachInvention5.jpg]] <!-- on Wiki site -->
 
-This score is part of Audiveris examples, it's a scan of a real-world printed score,
-moderately complex but with a non-uniform illumination.
+This score is part of Audiveris examples, available
+[here](https://github.com/Audiveris/audiveris/blob/master/data/examples/BachInvention5.jpg).
+It is a scan of a real-world printed score, moderately complex but with a **non-uniform
+illumination**.
 
 This example is interesting to test whether the page classifier should be run on the initial (gray)
 image or on the binarized (black and white) image.
@@ -180,3 +199,132 @@ The result is clear:
 * On the binary (B&W) image, 490 symbols are detected, most staff headers are correctly detected.
 
 This is the reason why the binary image has been chosen as the default input for 6.0 classifiers.
+
+## Wunder
+
+![](/assets/Wunder.png) <!-- locally -->
+[[/assets/Wunder.png]] <!-- on Wiki site -->
+
+This example exhibits both **low quality** and **crowded** input.
+It is definitely a challenge for OMR programs.
+
+Here are the links for full OMR outputs:
+
+* [Wunder-5.pdf](https://github.com/Audiveris/audiveris/files/2774222/Wunder-5.pdf)
+file shows the outputs of 5.1 engine
+* [Wunder-6-annotations.pdf](https://github.com/Audiveris/audiveris/files/2774229/Wunder-6-annotations.pdf)
+file shows the annotations detected by 6.0 page classifier
+
+Let's now have a look at a few typical measures.
+
+### Measure 2
+
+This measure is very crowded, with an alteration sign which even got merged with the starting
+bar-line.
+
+![](/assets/m2.6.png) <!-- locally -->
+[[/assets/m2.6.png]] <!-- on Wiki site -->
+
+On 6.x annotations above:
+
+* One accidentalNatural sign is detected in first staff, the others are
+globally mistaken for a gClef.  
+* The left part of a decrescendo wedge is mistaken for a noteHeadWhole.  
+* An accidentalNatural in second staff is mistaken for a rest32nd.
+
+But all the other shapes in this measure are correctly recognized.
+
+![](/assets/m2.5.png) <!-- locally -->
+[[/assets/m2.5.png]] <!-- on Wiki site -->
+
+On 5.1 output above, both on first and second staves, a group of accidentals is mistaken for a
+noteheadWhole.
+
+This mistake happens frequently in 5.x, because of the way a noteheadWhole is recognized:
+
+* It uses template matching, checking black and white pixels within and around the template.  
+But, since this specific head is never linked to a stem (as opposed to all other note heads),
+it can't get any support from a stem nearby.
+* To alleviate this lack of potential support, the OMR engine "boosts" its grade artificially.
+This allows this candidate to compete with other heads, but has the side effect to augment the
+number of false positive noteheadWhole items.
+
+And since note heads are no longer called into question when other symbols are searched for,
+there is no search for accidental symbols in the corresponding areas.
+
+In this measure, the 6.0 page classifier behaves significantly better than 5.1 engine based on
+template matching and glyph classifier.
+
+### Measure 4
+
+![](/assets/m4.6.png) <!-- locally -->
+[[/assets/m4.6.png]] <!-- on Wiki site -->
+
+The page classifier works rather well on this measure.
+The only mistakes are:
+
+* On first staff an articAccentAbove mistaken for a noteheadWHole, and a false positive for a
+noteheadBlack.
+* On second staff, an augmentationDot not detected and a noteheadHalf mistaken for a (shifted)
+noteheadBlack.
+
+![](/assets/m4.5.png) <!-- locally -->
+[[/assets/m4.5.png]] <!-- on Wiki site -->
+
+On the same measure, the 5.1 engine totally missed the two accidentalSharp's in the left corner
+because of two noteheadHalf false positives.  
+And on the second staff, the false noteheadWhole stroke again, preventing the recognition of a
+rest8th and an accidentalSharp.
+Two augmentationDot symbols (bottom center) were missed while a small stain was taken as an
+augmentationDot (bottom right).
+
+Here again, the 5.1 engine did not shine...
+
+### Measure 20
+
+![](/assets/m20.6.png) <!-- locally -->
+[[/assets/m20.6.png]] <!-- on Wiki site -->
+
+Above, the page classifier made really few mistakes:
+
+* First staff, 2 flag8thUp mistaken for graceNoteAppoggiaturaStemUp.
+* Second staff, 1 articTenutoBelow mistaken for rest8th, and 2 other articTenutoBelow mistaken for
+noteHeadWhole symbols.
+* Third staff, 1 augmentationDot missed, 1 false positive noteHeadWhole.
+
+![](/assets/m20.5.png) <!-- locally -->
+[[/assets/m20.5.png]] <!-- on Wiki site -->
+
+On the same measure, the 5.1 engine was much worse:
+
+* First staff, 2 flag8thUp symbols missed.
+* Second staff, a disaster: 8 heads, 2 accidentalNatural and 3 articTenutoBelow missed!
+* Third staff, 1 noteheadHalf and its augmentationDot missed.
+
+## Early lessons
+
+Although it is still too early to draw general conclusions, we can nevertheless see from the
+examples studied that:
+
+* The (old) **5.1 engine** which combines template matching, glyph classifier and many ad hoc
+strategies gives generally good results on good-quality and rather clear scores but suffers a lot
+on degraded and crowded ones.
+* The (new) **6.0 page classifier** appears to be less dependent on score quality and complexity.
+It arrives second on good and clear scores but behaves better and surprisingly well on
+degraded and crowded ones.
+* The (new) **6.0 patch classifier** appears to be rather efficient if we except its frequent
+mistakes between noteheadBlack and noteheadBlackSmall symbols.
+
+From the perspective of Audiveris OMR software, we think that we have gone as far as possible
+with the old 5.1 engine regarding the precise task of symbol recognition.
+Next to the engine, the OMR software needs a full set of end-user interactive tools for score
+validation and correction, and one of the main goals of coming 5.2 version is to complete these
+UI tools.
+
+We believe that the next big engine improvements will come from the page and patch classifiers.
+We already have very promising prototypes, with well identified weaknesses to be worked upon:
+
+* Severely unbalanced training sets (page & patch)
+* Poor bounding boxes (page)
+* No confidence information (page)
+* Recurrent mistakes on black heads (patch)
