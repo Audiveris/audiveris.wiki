@@ -25,26 +25,31 @@ It is a 2-page score, digitally rendered (perhaps by Finale?) and thus of perfec
 
 Here are the outputs of page classifier:
 
-* Page #1, 275 annotations reported, with 6 errors:
+* Page #1, 275 annotations reported, with 9 errors:
   - Dot in "1." title mistaken for articStaccatoBelow
   - Dot in "Mai" title mistaken for articStaccatoAbove
+  - accidentalSharp mistaken for accidentalNatural
   - keyboardPedalPed "Ped" mark not detected
   - flag16thDown mistaken for flag32ndDown
+  - flag8thUp mistaken for graceNoteAppoggiaturaStemUp
   - flag16thDown mistaken for flag8thDown
   - "8" text mistaken for fingering2
+  - lyrics "da ist" (bar 9) mistaken for fingering1
 
-* Page #2, 361 annotations reported, with 12 errors:
-  - accidentalSharp mistaken for accidentalNatural (3 times)
+* Page #2, 361 annotations reported, with 16 errors:
+  - accidentalSharp mistaken for accidentalNatural (4 times)
   - flag8thUp mistaken for graceNoteAppoggiaturaStemUp
-  - flag8thDown mistaken for flag16thDown
+  - flag8thDown mistaken for flag16thDown (3 times)
   - flag16thDown mistaken for flag8thDown (2 times)
   - "le" text mistaken for fingering3
-  - "20" text mistaken for fingering2
+  - bar number "16" mistaken for fingering0
+  - bar number "20" mistaken for fingering2
   - fermataBelow not detected
   - keyboardPedalPed "Ped" mark not detected
   - keyboardPedalUp "*" mark not detected
 
-Total: 18 mistakes on a population of about 639 symbols gives an error rate at 2.8%.  
+Total: 25 mistakes on a population of about 639 symbols (636 annotations + 3 non-detected symbols)
+gives an error rate at 3.9%.  
 We can consider this result as pretty good.
 By comparison, Audiveris 5.1 exhibits 0 errors on the same input.
 
@@ -267,7 +272,7 @@ The only mistakes are:
 
 * On first staff an articAccentAbove mistaken for a noteheadWHole, and a false positive for a
 noteheadBlack.
-* On second staff, an augmentationDot not detected and 2 noteheadHalf's mistaken for 
+* On second staff, an augmentationDot not detected and 2 noteheadHalf's mistaken for
 noteheadBlack's (with one strongly shifted).
 
 ![](/assets/m4.5.png) <!-- locally -->
