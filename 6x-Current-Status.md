@@ -4,12 +4,12 @@ Purpose of this chapter is to present results of Audiveris 6.0 prototype, now th
 a first integration of page classifier into Audiveris and a demo of patch classifier.
 
 We have not carried a thorough analysis on numerous scores.
-But we detail here a hand-full of score examples, which exhibits typical behaviors of 5.x and 6.0
+But we detail here a hand-full of score examples, which exhibit typical behaviors of 5.x and 6.0
 versions:
 
 | Example      | Main Characteristics |
 |--------------|----------------------|
-| [Dichterliebe](#Dichterliebe) | perfect synthetic |
+| [Dichterliebe](#Dichterliebe) | perfect synthetic image |
 | [Chula](#Chula) | simple real scan |
 | [BachInvention5](#BachInvention5) | non-uniform illumination |
 | [Wunder](#Wunder) | poor-quality and crowded |
@@ -21,7 +21,9 @@ versions:
 
 This score is part of Audiveris standard examples (by curtesy of Michael Good).
 Original PDF is available [here](https://github.com/Audiveris/audiveris/blob/master/data/examples/Dichterliebe01.pdf).
-It is a 2-page score, digitally rendered (perhaps by Finale?) and thus of perfect quality..
+It is a 2-page score, digitally rendered (perhaps by Finale?) and thus of perfect quality.
+
+Here are the outputs of page classifier:
 
 * Page #1, 275 annotations reported, with 6 errors:
   - Dot in "1." title mistaken for articStaccatoBelow
@@ -49,8 +51,8 @@ By comparison, Audiveris 5.1 exhibits 0 errors on the same input.
 It is worth noting that, while symbol detection is OK, the accuracy of bounding boxes is rather poor.
 So much that several detected flags were initially rejected by the OMR engine because their left
 side was abscissa-wise too far from the related stem.
-We had to relax several OMR engine checks to get these flags accepted.
-See the case below:
+We had to relax several OMR engine checks to get these flags accepted.  
+See the case below, where the left side of the flag box should be aligned with the stem:
 
 ![](/assets/flag_poor_bounds.png) <!-- locally -->
 [[/assets/flag_poor_bounds.png]] <!-- on Wiki site -->
@@ -66,7 +68,7 @@ This score is part of Audiveris examples, available
 It's a scan of a real-world printed score, of good quality though not digitally rendered,
 rather simple.
 
-* 214 annotations reported with 18 errors
+* 214 annotations reported with 15 errors
   - timeSig4 not detected (2 times)
   - rest16th mistaken for rest64th
   - repeatDot mistaken for articStaccatoAbove (3 times)
@@ -103,7 +105,7 @@ symbols was mistaken for an accidentalFlat:
 [[/assets/invalid_flat_key.png]]
 
 Another problem is the non-detection on the two timeSig4 symbols, see below.
-This resulted in invalid times signatures (numerator without denominator)
+This resulted in invalid time signatures (numerator without denominator)
 
 ![](/assets/invalid_time_sig.png)
 [[/assets/invalid_time_sig.png]]
@@ -265,8 +267,8 @@ The only mistakes are:
 
 * On first staff an articAccentAbove mistaken for a noteheadWHole, and a false positive for a
 noteheadBlack.
-* On second staff, an augmentationDot not detected and a noteheadHalf mistaken for a (shifted)
-noteheadBlack.
+* On second staff, an augmentationDot not detected and 2 noteheadHalf's mistaken for 
+noteheadBlack's (with one strongly shifted).
 
 ![](/assets/m4.5.png) <!-- locally -->
 [[/assets/m4.5.png]] <!-- on Wiki site -->
