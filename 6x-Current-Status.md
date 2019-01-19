@@ -335,3 +335,4 @@ We already have very promising prototypes, with well identified weaknesses to be
 * Poor bounding boxes (page)
 * No confidence information (page)
 * Recurrent mistakes on black heads (patch)
+* Huge CPU needs at inference time (page)
