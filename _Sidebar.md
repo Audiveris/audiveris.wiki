@@ -31,3 +31,7 @@ Updated for 5.1 release
 * [Training](6x-Training)
 * [Running](6x-Running)
 * [Current Status](6x-Current-Status)
+
+## 6.x ideas 
+
+* [Ideas List](6x-Ideas-List)
