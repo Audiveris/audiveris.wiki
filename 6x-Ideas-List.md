@@ -16,7 +16,7 @@ To move beyond this proof of concept, we have identified two main tasks that cou
 in sequence or in parallel.
 One is the training of the new classifiers (page and patch), the other is their integration into
 Audiveris OMR.
-These are still ideas, to be refined and evaluated.
+These are still ideas, to be discussed and refined.
 
 ## Training task
 
