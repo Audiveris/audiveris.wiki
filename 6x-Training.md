@@ -82,6 +82,8 @@ See the "Annotate Book Symbols" section in
 Please refer to publication "Deep Watershed Detector for Music Object Recognition" available at
 [https://arxiv.org/abs/1805.10548](https://arxiv.org/abs/1805.10548)
 
+The related training code is available at [https://github.com/tuggeluk/DeepWatershedDetection](https://github.com/tuggeluk/DeepWatershedDetection)
+
 My understanding is that both (page and patch) classifiers were trained on DeepScores data.
 And both used ResNet101 as an implementation basis.
 
