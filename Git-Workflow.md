@@ -6,7 +6,7 @@ And for us as well, it can be used as a memory help! :smirk:
 
 ## Workflow
 
-We recommend to read this [Atlassian Tutorial], entitled "Comparing Workflows", which explains very
+We recommend to read the [Atlassian Tutorial], entitled "Comparing Workflows", which explains very
 clearly 4 different Git workflows.
 
 For Audiveris, we have chosen among these 4 Git workflows the one named [Gitflow Workflow].
