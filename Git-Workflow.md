@@ -2,7 +2,7 @@ This memo presents the workflow we try to follow in Audiveris development on top
 distributed version control system.
 
 This small work in progress is meant for any new contributor.
-And for us as well, if can be used as a memory help! :smirk:
+And for us as well, it can be used as a memory help! :smirk:
 
 ## Workflow
 
