@@ -26,16 +26,18 @@ From now on, we'll suppose you work from this audiveris *development* directory.
 ### Build
 Purpose is to compile the sources and assemble the final program.
 
-For this, you need the [gradle] build tool.
-
 You also need a suitable [Java SE Development Kit] for a **64-bit** environment 
 (a 32-bit environment would not work, because of the deep learning library)
 Note: a JRE is not enough, you need a **JDK** to get Java compilation tools.
 Select at least Java SE 7 (preferably **Java SE 8**).
 
-From the audiveris development directory, use the command:
+From the audiveris development directory, use the command in your Windows terminal:
 
-    $> gradle clean build
+    $> gradlew.bat clean build
+
+or this command in your Linux/Mac OS terminal:
+
+    $> ./gradlew clean build
 
 The gradle tool will review the software dependencies, automatically download the needed binaries
 and finally compile and assemble the program.
@@ -49,14 +51,26 @@ You need to have the data files of [Tesseract OCR] installed, with at least thes
 
 From the audiveris development directory, use the command:
 
-    $> gradle run
+    $> gradlew.bat run
+
+if you're running on Windows or
+
+    $> ./gradlew run
+
+if you're running on Linux/Mac OS.
 
 Gradle will note that everything is up-to-date and immediately launch the JVM with Audiveris. 
 By default Audiveris is launched with its basic user interface.
 
 Should you need to provide command line arguments to Audiveris, use a command like:
 
-    $> gradle run -PcmdLineArgs="your,arguments,here"
+    $> gradlew.bat run -PcmdLineArgs="your,arguments,here"
+
+if you're running on Windows or
+
+    $> ./gradlew run -PcmdLineArgs="your,arguments,here"
+
+if you're running on Linux/Mac OS.
 
 ## Optional Installation
 
