@@ -82,7 +82,7 @@ very large representative data sets, can beat former sophisticated software on a
 tasks.
 
 Back in summer 2016, we were beginning to play with Deeplearning4J when ZHAW
-(Zurich University of Applied Sciences got in touch with us.
+(Zurich University of Applied Sciences) got in touch with us.
 They proposed to use Audiveris as a platform for experiments using Deep Learning for recognition
 and classification.
 
@@ -116,7 +116,7 @@ the patch center location).
 
 Notice that, even though we had selected the center of a sharp "glyph", the classifier was able to
 assign a very high value at `keySharp` shape and a very low value at `accidentalSharp` shape.
-This is a good example of the "context effect".,
+This is a good example of the "context effect".
 ### Page Classifier
 
 The input for the page classifier is the **whole image**, properly scaled at interline 10.
