@@ -4,12 +4,15 @@ This document describes how to pre-process low resolution sheet music scans befo
 
 When attempting to process low-resolution images with Audiveris, one may encounter warnings and/or identification errors.
 
+![](/assets/enlarge_warning_interline_value.png)
 [[/assets/enlarge_warning_interline_value.png]]
 
+![](/assets/enlarge_failed_omr.png)
 [[/assets/enlarge_failed_omr.png]]
 
 It is possible to improve or even entirely overcome such obstacles using super-resolution processing software and services to enlarge the image before processing with Audiveris. e.g.
 
+![](/assets/enlarge_successful_omr.png)
 [[/assets/enlarge_successful_omr.png]]
 
 This document will detail an example using free, open-source software that is commonly distributed in Linux distributions. Alternatives for Macintosh and Windows will be mentioned as well.
@@ -57,4 +60,6 @@ Be advised even low-end GPUs will out-perform the CPU many times over.
 
 3. When executed to scaling exceeding 2x, _waifu2x-ncnn-vulkan_ will often terminate with `Segmentation fault (core dumped)` but would otherwise enlarge the images sufficiently well.
 
-4. _waifu2x-ncnn-vulkan_ comes with denoising capabilities that could be used combined or without scaling. i.e. A heavily degraded or poorly focused image might still be salvageable for OMR use so long as it's legible to humans.
+4. _waifu2x-ncnn-vulkan_ comes with denoising capabilities that can be used with or without scaling.
+That is, a severely degraded or poorly focused image may still be recoverable for OMR use
+as long as it is readable by humans.
