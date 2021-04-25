@@ -10,6 +10,7 @@ Updated for 5.1 release
 * [[Folders]]
 * [[Main Concepts]]
 * [[User Interface]]
+* [[Enlarging Low Resolution Scans]]
 
 ## For Developers
 
