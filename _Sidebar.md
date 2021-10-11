@@ -29,7 +29,6 @@ Updated for 5.1 release
 * [Documentation for test](test.html)
 * [link](https://github.com/Audiveris/audiveris/wiki/test.html)
 * [link2](https://rawcdn.githack.com/wiki/Audiveris/audiveris/test.html)
-* [link3](https://rawcdn.githack.com/Audiveris/audiveris/wiki/test.html)
 * [xsd](test-xsd)
 
 ## 6.x prototype
