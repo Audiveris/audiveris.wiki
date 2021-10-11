@@ -115,3 +115,6 @@ A (super-) book may also contain (sub-) books to recursively gather a sequence o
   </xs:complexType>
 </xs:schema>
 ```
+
+HTML: [html](https://github.com/Audiveris/audiveris/wiki/test.html)
+XSD: [xsd](https://github.com/Audiveris/audiveris/wiki/test.xsd)
