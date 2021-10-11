@@ -21,10 +21,12 @@ Updated for 5.1 release
 * [[Create an Installer for Windows Systems]]
 
 **Data Model**
-* [[Project Structure]]
+* [Project Structure](Project-Structure.md)
 * [[book-xml]]
 * [[binary-xml]]
 * [[sheet#N-xml]]
+* [Annotated test.xsd](test.xsd)
+* [Documentation for test](test.html)
 
 ## 6.x prototype
 
@@ -33,6 +35,6 @@ Updated for 5.1 release
 * [Running](6x-Running)
 * [Current Status](6x-Current-Status)
 
-## 6.x ideas 
+## 6.x ideas
 
 * [Ideas List](6x-Ideas-List)
