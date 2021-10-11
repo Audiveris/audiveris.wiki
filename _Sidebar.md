@@ -21,12 +21,14 @@ Updated for 5.1 release
 * [[Create an Installer for Windows Systems]]
 
 **Data Model**
-* [Project Structure](Project-Structure.md)
+* [Project Structure](Project-Structure)
 * [[book-xml]]
 * [[binary-xml]]
 * [[sheet#N-xml]]
 * [Annotated test.xsd](test.xsd)
 * [Documentation for test](test.html)
+* [link](https://github.com/Audiveris/audiveris/wiki/test.html)
+* [xsd](test-xsd)
 
 ## 6.x prototype
 
