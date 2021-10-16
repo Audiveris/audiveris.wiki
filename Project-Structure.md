@@ -19,8 +19,10 @@ It is nothing more than a **Zip** archive whose content can be easily browsed (a
 ![](/assets/izarc.png) <!-- locally -->
 [[/assets/izarc.png]] <!-- on Wiki site -->
 
-If you prefer, here is the result of *unzipping* this "Dichterliebe01.omr" example file
-into a dedicated folder:
+For your information, here below is the result of *unzipping* this "Dichterliebe01.omr" example file
+into a dedicated folder.    
+(NOTA: This is for illustration purpose only. You never have to do this since Audiveris accesses a
+project file as a Zip system and thus performs compression/expansion transparently on-the-fly)
 ```
 $ tree Dichterliebe01
 Dichterliebe01
@@ -86,8 +88,7 @@ instances.
 In the following class diagram, physical entities are displayed in blue, and logical entities in
 yellow.
 
-![](https://github.com/Audiveris/docs/raw/master/images/Book.png) <!-- locally -->
-[[https://github.com/Audiveris/docs/raw/master/images/Book.png]] <!-- on Wiki site -->
+![](https://github.com/Audiveris/docs/raw/master/images/Book.png)
 
 On the left side, the `book.xml` artifact represents the content of the *book.xml* part within an
 Audiveris project file, and is kept in memory.
