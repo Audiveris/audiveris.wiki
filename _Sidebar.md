@@ -23,13 +23,7 @@ Updated for 5.1 release
 **Data Model**
 * [Project Structure](Project-Structure)
 * [[book-xml]]
-* [[binary-xml]]
 * [[sheet#N-xml]]
-* [Annotated test.xsd](test.xsd)
-* [Documentation for test](test.html)
-* [link](https://github.com/Audiveris/audiveris/wiki/test.html)
-* [link2](https://raw.githack.com/wiki/Audiveris/audiveris/test.html)
-* [xsd](test-xsd)
 
 ## 6.x prototype
 
