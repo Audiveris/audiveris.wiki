@@ -6,9 +6,9 @@ Updated for 5.2 release
 
 * [[Installation]]
 * [[Launching]]
-* [CLI Arguments](CLI-Arguments.md)
+* [[CLI Arguments]]
 * [[Folders]]
-* [Main Concepts](Main-Concepts.md)
+* [[Main Concepts]]
 * [[User Interface]]
 * [[Enlarging Low Resolution Scans]]
 
@@ -17,8 +17,8 @@ Updated for 5.2 release
 * [[Environment]]
 * [[Git Workflow]]
 * [[Dependencies]]
-* [Windows Installer](Create-an-Installer-for-Windows-Systems.md)
-* [Schemas Documentation](schemas-documentation.md)
+* [Windows Installer](Create-an-Installer-for-Windows-Systems)
+* [Schemas Documentation](Schemas-Documentation)
 
 ## 6.x prototype
 
