@@ -1,4 +1,4 @@
-Updated for 5.1 release
+Updated for 5.2 release
 
 * [[Perspective]]
 
@@ -6,24 +6,19 @@ Updated for 5.1 release
 
 * [[Installation]]
 * [[Launching]]
-* [[CLI Arguments]]
+* [CLI Arguments](CLI-Arguments.md)
 * [[Folders]]
-* [[Main Concepts]]
+* [Main Concepts](Main-Concepts.md)
 * [[User Interface]]
 * [[Enlarging Low Resolution Scans]]
 
 ## For Developers
 
-**Development**
 * [[Environment]]
 * [[Git Workflow]]
 * [[Dependencies]]
-* [[Create an Installer for Windows Systems]]
-
-**Data Model**
-* [Project Structure](Project-Structure)
-* [[book-xml]]
-* [[sheet#N-xml]]
+* [Windows Installer](Create-an-Installer-for-Windows-Systems.md)
+* [Schemas Documentation](schemas-documentation.md)
 
 ## 6.x prototype
 
