@@ -1,6 +1,6 @@
 
 Here is the alphabetical list of all external software components that are *direct* dependencies of 
-Audiveris V5.
+Audiveris.
 The precise component version can be found in the `dependencies` section of `build.gradle` project
 file.
 
@@ -11,10 +11,17 @@ file.
 * License: [MIT]
 * Features: Parsing of command line options and arguments.
 
+# Bravura
+* Artifact: `Bravura.otf`
+* Version: 1.392
+* Home: [https://github.com/steinbergmedia/bravura](https://github.com/steinbergmedia/bravura)
+* License: [SIL Open Font License]
+* Features: A SMuFL-compliant musical font. Used for musical symbol display and template matching.
+
 # BSAF
 * Group: `org.jdesktop.bsaf`
 * Artifact: `bsaf`
-* Home: [https://kenai.com/projects/bsaf/pages/Home](https://kenai.com/projects/bsaf/pages/Home)
+* Home: Kenai no longer exists, home was [https://kenai.com/projects/bsaf/pages/Home](https://kenai.com/projects/bsaf/pages/Home)
 * License: [LGPL v2.1]
 * Features: A rather light framework for Java Swing-based applications (Graphical UI and lifecycle).
 
@@ -40,6 +47,13 @@ Used to implement the Audiveris glyph classifier.
 * License: [Apache]
 * Features: Publish-subscribe API with annotations. Audiveris uses EventBus for UI events only.
 
+# GitHub API
+* Group: `org.kohsuke`
+* Artifact: `github-api`
+* Home: [https://github-api.kohsuke.org/](https://github-api.kohsuke.org/)
+* License: [MIT]
+* Features: GitHub API for Java. Used to periodically check for new Audiveris release.
+
 # ImageJ
 * Group: `net.imagej`
 * Artifact: `ij`
@@ -60,12 +74,11 @@ Used to implement the Audiveris glyph classifier.
     * Home: [http://www.oracle.com/technetwork/java/javase/tech/jai-142803.html](http://www.oracle.com/technetwork/java/javase/tech/jai-142803.html)
     * License: [JRL]
     * Features: Java Advanced Imaging API Core. Used for some image processing.
-* Group: `net.java.dev.jai-imageio`
-    * Artifact: `jai-imageio-core-standalone`
+* Group: `com.github.jai-imageio`
+    * Artifact: `jai-imageio-core`
     * Home: [https://github.com/jai-imageio/jai-imageio-core](https://github.com/jai-imageio/jai-imageio-core)
     * License: [BSD]
     * Features: Java Advanced Imaging Image I/O Tools API Core (standalone fork, without JPEG 2000).
-    Used for few image I/O cases not addressed by Java Image I/O (such as `.png` format).
 
 # Jama
 * Group: `gov.nist.math`
@@ -82,6 +95,13 @@ To be replaced by [ND4J](#nd4j), because this is the package needed by [DeepLear
 * License: [Apache], [GPL v2] or later, [GPL v2 classpath]
 * Features: Bridge between Java and native code. Used to interact with
 [Tesseract](https://github.com/tesseract-ocr/tesseract) Optical Character Recognition engine.
+
+# JAXB
+* Group: `javax.xml.bind`
+* Artifact: `jaxb-api`
+* Home: [http://www.oracle.com/](http://www.oracle.com/)
+* License: [CDDL]
+* Features: Java Architecture for XML Binding. Used for un/marshalling Java from/to XML.
 
 # JCIP
 * Group: `net.jcip`
@@ -163,7 +183,7 @@ Needed by [DeepLearning4J](#deeplearning4j), and used by Audiveris for some arra
 * Features: Simple Logging Facade for Java. This decouples from the underlying logging utility.
 
 # Tesseract and Leptonica
-* Group: `org.bytedeco.javacpp-presets`
+* Group: `org.bytedeco`
 * Artifact: `tesseract`
     * Home: [https://github.com/tesseract-ocr/tesseract](https://github.com/tesseract-ocr/tesseract)
     * License: [Apache]
@@ -178,6 +198,7 @@ Needed by [DeepLearning4J](#deeplearning4j), and used by Audiveris for some arra
 [AGPL v3]:          https://opensource.org/licenses/AGPL-3.0
 [Apache]:           https://opensource.org/licenses/Apache-2.0
 [BSD]:              https://opensource.org/licenses/bsd-license.html
+[CDDL]:				https://opensource.org/licenses/cddl1.txt
 [GPL v3]:           https://opensource.org/licenses/GPL-3.0
 [GPL v2]:           https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html
 [GPL v2 classpath]: https://www.gnu.org/software/classpath/license.html
@@ -187,4 +208,5 @@ Needed by [DeepLearning4J](#deeplearning4j), and used by Audiveris for some arra
 [LGPL v3]:          https://opensource.org/licenses/LGPL-3.0
 [MIT]:              https://opensource.org/licenses/MIT
 [Public Domain]:    http://creativecommons.org/licenses/publicdomain
+[SIL Open Font License]:	http://scripts.sil.org/OFL
 [WTFPL]:            http://www.wtfpl.net
