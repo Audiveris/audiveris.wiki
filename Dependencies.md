@@ -75,20 +75,6 @@ Used to implement the Audiveris glyph classifier.
 * License: [AGPL v3]
 * Features: Tools for PDF creation, editing and inspection. Used to print out in PDF format.
 
-# JAI
-<!--
-* Group: `javax.media`
-    * Artifact: `jai-core`
-    * Home: [http://www.oracle.com/technetwork/java/javase/tech/jai-142803.html](http://www.oracle.com/technetwork/java/javase/tech/jai-142803.html)
-    * License: [JRL]
-    * Features: Java Advanced Imaging API Core. Used for some image processing.
--->    
-* Group: `com.github.jai-imageio`
-* Artifact: `jai-imageio-core`
-* Home: [https://github.com/jai-imageio/jai-imageio-core](https://github.com/jai-imageio/jai-imageio-core)
-* License: [BSD]
-* Features: Java Advanced Imaging Image I/O Tools API Core (standalone fork, without JPEG 2000).
-
 <!--
 # JAI-core
 * Group: `javax.media`
@@ -98,7 +84,7 @@ Used to implement the Audiveris glyph classifier.
 * Features: Java Advanced Imaging API Core. Used for some image processing.
 -->
 
-# JAI-imageio-core
+# Jai-imageio-core
 * Group: `com.github.jai-imageio`
 * Artifact: `jai-imageio-core`
 * Home: [https://github.com/jai-imageio/jai-imageio-core](https://github.com/jai-imageio/jai-imageio-core)
