@@ -32,6 +32,7 @@ file.
 * License: [Apache]
 * Features: A library of utilities to assist with developing IO functionality. 
 
+<!--
 # DeepLearning4J
 * Group: `org.deeplearning4j`
 * Artifact: `deeplearning4j-core`
@@ -39,6 +40,12 @@ file.
 * License: [Apache]
 * Features: Deep-learning library written for Java and Scala.
 Used to implement the Audiveris glyph classifier.
+-->
+
+# Django-crystal-small
+* Home: [https://github.com/ambv/django-crystal-small](https://github.com/ambv/django-crystal-small)
+* License: [LGPL]
+* Features: a handy Django-specific bundle of icons originally crafted by Everaldo Coelho and contributors. Audiveris `dev/icons` folder contains a few of these icons for buttons / menu items.
 
 # EventBus
 * Group: `org.bushe`
@@ -69,16 +76,34 @@ Used to implement the Audiveris glyph classifier.
 * Features: Tools for PDF creation, editing and inspection. Used to print out in PDF format.
 
 # JAI
+<!--
 * Group: `javax.media`
     * Artifact: `jai-core`
     * Home: [http://www.oracle.com/technetwork/java/javase/tech/jai-142803.html](http://www.oracle.com/technetwork/java/javase/tech/jai-142803.html)
     * License: [JRL]
     * Features: Java Advanced Imaging API Core. Used for some image processing.
+-->    
 * Group: `com.github.jai-imageio`
-    * Artifact: `jai-imageio-core`
-    * Home: [https://github.com/jai-imageio/jai-imageio-core](https://github.com/jai-imageio/jai-imageio-core)
-    * License: [BSD]
-    * Features: Java Advanced Imaging Image I/O Tools API Core (standalone fork, without JPEG 2000).
+* Artifact: `jai-imageio-core`
+* Home: [https://github.com/jai-imageio/jai-imageio-core](https://github.com/jai-imageio/jai-imageio-core)
+* License: [BSD]
+* Features: Java Advanced Imaging Image I/O Tools API Core (standalone fork, without JPEG 2000).
+
+<!--
+# JAI-core
+* Group: `javax.media`
+* Artifact: `jai-core`
+* Home: [http://www.oracle.com/technetwork/java/javase/tech/jai-142803.html](http://www.oracle.com/technetwork/java/javase/tech/jai-142803.html)
+* License: [JRL]
+* Features: Java Advanced Imaging API Core. Used for some image processing.
+-->
+
+# JAI-imageio-core
+* Group: `com.github.jai-imageio`
+* Artifact: `jai-imageio-core`
+* Home: [https://github.com/jai-imageio/jai-imageio-core](https://github.com/jai-imageio/jai-imageio-core)
+* License: [BSD]
+* Features: Java Advanced Imaging Image I/O Tools API Core (standalone fork, without JPEG 2000).
 
 # Jama
 * Group: `gov.nist.math`
@@ -145,6 +170,7 @@ To be replaced by [ND4J](#nd4j), because this is the package needed by [DeepLear
 * Home: [Intarsys Consulting GmbH](https://wiki.intarsys.de/display/Opensource)
 * License: [GPL v3]
 * Features: Rendering of PDF documents. Used for converting input PDFs to grayscale images.
+To be replaced by Apache PDFBox in Audiveris 5.4.
 
 # Logback Classic
 * Group: `ch.qos.logback`
@@ -153,6 +179,7 @@ To be replaced by [ND4J](#nd4j), because this is the package needed by [DeepLear
 * License: [LGPL v2.1]
 * Features: Native implementation of [SLF4J](#slf4j) logging API.
 
+<!--
 # ND4J
 * Group: `org.nd4j`
 * Artifact: `nd4j-native`
@@ -160,6 +187,14 @@ To be replaced by [ND4J](#nd4j), because this is the package needed by [DeepLear
 * License: [Apache]
 * Features: Native backend for N-Dimensional arrays for Java.
 Needed by [DeepLearning4J](#deeplearning4j), and used by Audiveris for some array computation.
+-->
+
+# PDFBox
+* Group: `org.apache.pdfbox`
+* Artifact: `pdfbox`
+* Home: [Apache PDFBox](https://pdfbox.apache.org/)
+* License: [Apache]
+* Features: An open source Java tool for working with PDF documents. Used for converting input PDFs to grayscale images. Replaces former use of JPodRenderer.
 
 # ProxyMusic
 * Group: `org.audiveris`
