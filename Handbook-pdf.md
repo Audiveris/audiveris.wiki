@@ -81,3 +81,11 @@ by a local generator, ``pdf-build.sh`` accepts an optional parameter, named "**l
 
 Path to the resulting file is docs/pdf/build/**Audiveris_Handbook.pdf**
 which can then be pushed into Audiveris [releases](https://github.com/Audiveris/audiveris/releases) on GitHub.
+
+## Appendix
+
+### pdf-build.sh
+https://github.com/Audiveris/audiveris/blob/652c73d9474e87dfd806c96bf5f5ff0479775a69/docs/pdf/pdf-build.sh
+
+### pdf-nav-style.css
+https://github.com/Audiveris/audiveris/blob/652c73d9474e87dfd806c96bf5f5ff0479775a69/docs/pdf/pdf-nav-style.css
