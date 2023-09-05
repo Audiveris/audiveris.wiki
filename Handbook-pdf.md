@@ -87,6 +87,5 @@ which can then be pushed into Audiveris [releases](https://github.com/Audiveris/
 ### pdf-build.sh
 https://github.com/Audiveris/audiveris/blob/652c73d9474e87dfd806c96bf5f5ff0479775a69/docs/pdf/pdf-build.sh
 
-https://github.com/Audiveris/audiveris/blob/652c73d9474e87dfd806c96bf5f5ff0479775a69/docs/pdf/pdf-build.sh#L1-L91
 ### pdf-nav-style.css
 https://github.com/Audiveris/audiveris/blob/652c73d9474e87dfd806c96bf5f5ff0479775a69/docs/pdf/pdf-nav-style.css
