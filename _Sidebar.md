@@ -18,6 +18,7 @@ Updated for 5.3 release
 * [[Git Workflow]]
 * [[Dependencies]]
 * [Windows Installer](Create-an-Installer-for-Windows-Systems)
+* [Generation of Handbook PDF](Handbook-pdf)
 * [Schemas Documentation](Schemas-Documentation)
 
 ## 6.x prototype
