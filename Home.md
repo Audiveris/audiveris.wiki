@@ -1,5 +1,5 @@
 
-[[https://github.com/Audiveris/docs/blob/master/images/SplashLogo.png|Audiveris Logo]]
+[[https://github.com/Audiveris/docs/blob/master/images/SplashLogo.png|Audiveris Logo]] This logo was crafted by [Katka](http://www.facebook.com/katkastreetart/).
 
 **Audiveris OMR** is an *Optical Music Recognition* engine for the Common Western Music Notation
 working on printed music sheets to convert them into a machine readable form.
