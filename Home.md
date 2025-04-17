@@ -1,8 +1,8 @@
 
 [[https://github.com/Audiveris/docs/blob/master/images/SplashLogo.png|Audiveris Logo]] This logo was crafted by [Katka](http://www.facebook.com/katkastreetart/).
 
-[!WARNING] 
-This wiki was written several years ago. Since then, the Audiveris Handbook has been created, reproducing and updating most of the original pages of this wiki, which should now be considered obsolete.
+>[!WARNING] 
+>This wiki was written several years ago. Since then, the Audiveris Handbook has been created, reproducing and updating most of the original pages of this wiki, which should now be considered obsolete.
 
 **Audiveris OMR** is an *Optical Music Recognition* engine for the Common Western Music Notation
 working on printed music sheets to convert them into a machine readable form.
