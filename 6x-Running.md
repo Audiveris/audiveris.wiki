@@ -21,7 +21,7 @@ The prerequisites are the same as for 5.1 release, see the related
 ["Building from sources"](https://bacchushlg.gitbooks.io/audiveris-5-1/content/install/sources.html)
 section in Audiveris handbook.  
 Mind the fact that you will be able to build the prototype only on a **64-bit** architecture.
-This is due to new dependencies: ``deeplearning4j`` relies on ``nd4j`` (n-dimensional arrays)
+This is due to new dependencies: `deeplearning4j` relies on `nd4j` (n-dimensional arrays)
 whose native binaries are available only in 64-bit (whether you run under Windows, Linux or MacOS).
 
 ## Page classifier
