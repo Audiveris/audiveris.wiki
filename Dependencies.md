@@ -1,8 +1,8 @@
 
 Here is the alphabetical list of all external software components that are *direct* dependencies of 
 Audiveris.
-The precise component version can be found in the `dependencies` section of `build.gradle` project
-file.
+The precise component version can be found in the `dependencies` section
+of the `app/build.gradle` project file.
 
 # Args4J
 * Group: `args4j`
@@ -24,6 +24,13 @@ file.
 * Home: Kenai no longer exists, home was [https://kenai.com/projects/bsaf/pages/Home](https://kenai.com/projects/bsaf/pages/Home)
 * License: [LGPL v2.1]
 * Features: A rather light framework for Java Swing-based applications (Graphical UI and lifecycle).
+
+# Commonmark
+* Group: `org.commonmark`
+* Artifact: `commonmark`
+* Home: [https://commonmark.org/](https://commonmark.org/)
+* License: [BSD]
+* Features: A library for parsing Markdown to an AST, modifying the AST and rendering it to HTML or Markdown. 
 
 # Commons-io
 * Group: `org.apache.directory.studio`
@@ -84,12 +91,16 @@ Used to implement the Audiveris glyph classifier.
 * Features: Java Advanced Imaging API Core. Used for some image processing.
 -->
 
-# Jai-imageio-core
+# ImageIO
 * Group: `com.github.jai-imageio`
 * Artifact: `jai-imageio-core`
-* Home: [https://github.com/jai-imageio/jai-imageio-core](https://github.com/jai-imageio/jai-imageio-core)
-* License: [BSD]
-* Features: Java Advanced Imaging Image I/O Tools API Core (standalone fork, without JPEG 2000).
+  * Home: [https://github.com/jai-imageio/jai-imageio-core](https://github.com/jai-imageio/jai-imageio-core)
+  * License: [BSD]
+  * Features: Java Advanced Imaging Image I/O Tools API Core (standalone fork, without JPEG 2000).
+* Artifact: `jai-imageio-jpeg2000`
+  * Home: [https://github.com/jai-imageio/jai-imageio-jpeg2000](https://github.com/jai-imageio/jai-imageio-jpeg2000)
+  * License: [BSD]
+  * Features: JPEG2000 support for Java Advanced Imaging Image I/O Tools API core.
 
 # Jama
 * Group: `gov.nist.math`
@@ -109,10 +120,19 @@ To be replaced by [ND4J](#nd4j), because this is the package needed by [DeepLear
 
 # JAXB
 * Group: `javax.xml.bind`
-* Artifact: `jaxb-api`
-* Home: [http://www.oracle.com/](http://www.oracle.com/)
-* License: [CDDL]
-* Features: Java Architecture for XML Binding. Used for un/marshalling Java from/to XML.
+  * Artifact: `jaxb-api`
+  * Home: [http://www.oracle.com/](http://www.oracle.com/)
+  * License: [CDDL]
+  * Features: Java Architecture for XML Binding. Used for un/marshalling Java from/to XML.
+* Group: `com.sun.xml.bind`
+  * Artifact: `jaxb-core`
+    * Home: [http://www.oracle.com/](http://www.oracle.com/)
+    * License: [BSD]
+    * Features: JAXB Core module.
+  * Artifact: `jaxb-impl`
+    * Home: [http://www.oracle.com/](http://www.oracle.com/)
+    * License: [BSD]
+    * Features: Old JAXB Runtime module.
 
 # JCIP
 * Group: `net.jcip`
@@ -131,32 +151,24 @@ To be replaced by [ND4J](#nd4j), because this is the package needed by [DeepLear
 # JGoodies
 * Group: `com.jgoodies`
 * Artifact: `jgoodies-forms`
-    * Home: [http://www.jgoodies.com/freeware/libraries/forms/](http://www.jgoodies.com/freeware/libraries/forms/)
-    * License: [BSD]
-    * Features: Layout of standardized Swing panels.
+  * Home: [http://www.jgoodies.com/freeware/libraries/forms/](http://www.jgoodies.com/freeware/libraries/forms/)
+  * License: [BSD]
+  * Features: Layout of standardized Swing panels.
 * Artifact: `jgoodies-looks`
-    * Home: [http://www.jgoodies.com/freeware/libraries/looks/](http://www.jgoodies.com/freeware/libraries/looks/)
-    * License: [BSD]
-    * Features: Multiple Look & Feel definitions for Swing.
+  * Home: [http://www.jgoodies.com/freeware/libraries/looks/](http://www.jgoodies.com/freeware/libraries/looks/)
+  * License: [BSD]
+  * Features: Multiple Look & Feel definitions for Swing.
 
 # JGrapht
 * Group: `org.jgrapht`
 * Artifact: `jgrapht-core`
-    * Home: [http://jgrapht.org/](http://jgrapht.org/)
-    * License: [LGPL v2.1]
-    * Features: Java class library for graph-theory data structures and algorithms. Used for SIG mainly.
+  * Home: [http://jgrapht.org/](http://jgrapht.org/)
+  * License: [LGPL v2.1]
+  * Features: Java class library for graph-theory data structures and algorithms. Used for SIG mainly.
 * Artifact: `jgrapht-ext`
-    * Home: [http://jgrapht.org/](http://jgrapht.org/)
-    * License: [LGPL v2.1]
-    * Features: Extensions for `jgrapht`. Only used for unitary tests.
-
-# JPodRenderer
-* Group: `de.intarsys.opensource`
-* Artifact: `jPodRenderer`
-* Home: [Intarsys Consulting GmbH](https://wiki.intarsys.de/display/Opensource)
-* License: [GPL v3]
-* Features: Rendering of PDF documents. Used for converting input PDFs to grayscale images.
-To be replaced by Apache PDFBox in Audiveris 5.4.
+  * Home: [http://jgrapht.org/](http://jgrapht.org/)
+  * License: [LGPL v2.1]
+  * Features: Extensions for `jgrapht`. Only used for unitary tests.
 
 # Logback Classic
 * Group: `ch.qos.logback`
@@ -206,13 +218,13 @@ Needed by [DeepLearning4J](#deeplearning4j), and used by Audiveris for some arra
 # Tesseract and Leptonica
 * Group: `org.bytedeco`
 * Artifact: `tesseract`
-    * Home: [https://github.com/tesseract-ocr/tesseract](https://github.com/tesseract-ocr/tesseract)
-    * License: [Apache]
-    * Features: OCR engine library. Used for all text recognition.
+  * Home: [https://github.com/tesseract-ocr/tesseract](https://github.com/tesseract-ocr/tesseract)
+  * License: [Apache]
+  * Features: OCR engine library. Used for all text recognition.
 * Artifact: `leptonica`
-    * Home: [http://www.leptonica.com/](http://www.leptonica.com/)
-    * License: [http://www.leptonica.com/about-the-license.html](http://www.leptonica.com/about-the-license.html)
-    * Features: Image processing and image analysis. Used by Tesseract.
+  * Home: [http://www.leptonica.com/](http://www.leptonica.com/)
+  * License: [http://www.leptonica.com/about-the-license.html](http://www.leptonica.com/about-the-license.html)
+  * Features: Image processing and image analysis. Used by Tesseract.
 
 <!-- Licenses -->
 
@@ -220,6 +232,7 @@ Needed by [DeepLearning4J](#deeplearning4j), and used by Audiveris for some arra
 [Apache]:           https://opensource.org/licenses/Apache-2.0
 [BSD]:              https://opensource.org/licenses/bsd-license.html
 [CDDL]:				https://opensource.org/licenses/cddl1.txt
+[ECLIPSE]:          https://www.eclipse.org/org/documents/edl-v10.php
 [GPL v3]:           https://opensource.org/licenses/GPL-3.0
 [GPL v2]:           https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html
 [GPL v2 classpath]: https://www.gnu.org/software/classpath/license.html
