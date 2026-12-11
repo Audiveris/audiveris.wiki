@@ -61,12 +61,19 @@ Used to implement the Audiveris glyph classifier.
 * License: [Apache]
 * Features: Publish-subscribe API with annotations. Audiveris uses EventBus for UI events only.
 
+# FlatLaf
+* Group: `com.formdev`
+* Artifact: `flatlaf`
+* Home: [https://www.formdev.com/flatlaf/](https://www.formdev.com/flatlaf/)
+* License: [Apache]
+* Features: Modern open-source cross-platform Look and Feel for Java Swing desktop applications.
+
 # GitHub API
 * Group: `org.kohsuke`
 * Artifact: `github-api`
 * Home: [https://github-api.kohsuke.org/](https://github-api.kohsuke.org/)
 * License: [MIT]
-* Features: GitHub API for Java. Used to periodically check for new Audiveris release.
+* Features: GitHub API for Java. Used to download Tesseract OCR language data files and to periodically check for new Audiveris release.
 
 # ImageJ
 * Group: `net.imagej`
@@ -110,6 +117,20 @@ Used to implement the Audiveris glyph classifier.
 * Features: Basic linear algebra package for Java. Used by Audiveris for matrix computation.
 To be replaced by [ND4J](#nd4j), because this is the package needed by [DeepLearning4J](#deeplearning4j).
 
+# Java diff utils
+* Group: `io.github.java-diff-utils`
+* Artifact: `java-diff-utils`
+* Home: [https://java-diff-utils.github.io/java-diff-utils/](https://java-diff-utils.github.io/java-diff-utils/)
+* License: [Apache]
+* Features: OpenSource library for performing the comparison operations between texts. Used in Audiveris regression tests.
+
+# Java Native Access
+* Group: `net.java.dev.jna`
+* Artifact: `jna`
+* Home: [https://github.com/java-native-access/jna](https://github.com/java-native-access/jna)
+* License: [Apache]
+* Features: Easy access to native shared libraries without using the Java Native Interface (JNI).
+
 # JavaCPP
 * Group: `org.bytedeco`
 * Artifact: `javacpp`
@@ -151,13 +172,15 @@ To be replaced by [ND4J](#nd4j), because this is the package needed by [DeepLear
 # JGoodies
 * Group: `com.jgoodies`
 * Artifact: `jgoodies-forms`
-  * Home: [http://www.jgoodies.com/freeware/libraries/forms/](http://www.jgoodies.com/freeware/libraries/forms/)
-  * License: [BSD]
-  * Features: Layout of standardized Swing panels.
+* Home: [http://www.jgoodies.com/freeware/libraries/forms/](http://www.jgoodies.com/freeware/libraries/forms/)
+* License: [BSD]
+* Features: Layout of standardized Swing panels.
+<!--
 * Artifact: `jgoodies-looks`
   * Home: [http://www.jgoodies.com/freeware/libraries/looks/](http://www.jgoodies.com/freeware/libraries/looks/)
   * License: [BSD]
   * Features: Multiple Look & Feel definitions for Swing.
+-->  
 
 # JGrapht
 * Group: `org.jgrapht`
@@ -231,7 +254,7 @@ Needed by [DeepLearning4J](#deeplearning4j), and used by Audiveris for some arra
 [AGPL v3]:          https://opensource.org/licenses/AGPL-3.0
 [Apache]:           https://opensource.org/licenses/Apache-2.0
 [BSD]:              https://opensource.org/licenses/bsd-license.html
-[CDDL]:				https://opensource.org/licenses/cddl1.txt
+[CDDL]:				      https://opensource.org/licenses/cddl1.txt
 [ECLIPSE]:          https://www.eclipse.org/org/documents/edl-v10.php
 [GPL v3]:           https://opensource.org/licenses/GPL-3.0
 [GPL v2]:           https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html
